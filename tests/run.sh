@@ -760,6 +760,20 @@ test_write_health_state_round_trips_values() {
     assert_match 'UTC$' "$LAST_HEALTH_TIMESTAMP" "write_health_state should record a UTC timestamp"
 }
 
+test_health_summary_key_ignores_ages() {
+    # shellcheck source=/dev/null
+    . "$REPO_DIR/scripts/lib.sh"
+
+    assert_eq "$(health_summary_key "claude engine stalled: last success 805h ago (threshold 13h)")" \
+        "$(health_summary_key "claude engine stalled: last success 806h ago (threshold 13h)")" \
+        "an age that ticks up should not count as a new failure"
+    if [ "$(health_summary_key "claude engine stalled: last success 805h ago")" = \
+        "$(health_summary_key "codex engine stalled: last success 805h ago")" ]; then
+        printf 'ASSERTION FAILED: a different failure should change the key\n' >&2
+        exit 1
+    fi
+}
+
 setup_sync_repo() {
     local project_dir
     project_dir="$(mktemp -d)"
@@ -922,6 +936,7 @@ main() {
     run_test test_effort_from_id
     run_test test_write_status_round_trips_values
     run_test test_write_health_state_round_trips_values
+    run_test test_health_summary_key_ignores_ages
     run_test test_sync_refuses_lookalike_dirty_path
     run_test test_sync_refuses_lookalike_rename
     run_test test_sync_allows_dirty_outputs

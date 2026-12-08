@@ -93,7 +93,7 @@ fi
 
 if [ "$CURRENT_HEALTH_STATUS" = "error" ]; then
     log "ERROR: $CURRENT_HEALTH_SUMMARY"
-    if [ "$PREVIOUS_HEALTH_STATUS" != "error" ] || [ "$PREVIOUS_HEALTH_SUMMARY" != "$CURRENT_HEALTH_SUMMARY" ]; then
+    if [ "$PREVIOUS_HEALTH_STATUS" != "error" ] || [ "$(health_summary_key "$PREVIOUS_HEALTH_SUMMARY")" != "$(health_summary_key "$CURRENT_HEALTH_SUMMARY")" ]; then
         "$SCRIPT_DIR/notify.sh" error \
             "$PROJECT_NAME healthcheck failed" \
             "$CURRENT_HEALTH_SUMMARY" || true
