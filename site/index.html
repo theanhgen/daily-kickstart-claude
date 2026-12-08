@@ -24,16 +24,16 @@
   <link rel="alternate" type="application/atom+xml" title="Daily Haiku" href="feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="main-layout">
-    <div id="main-content"></div>
-    <div id="main-insight" class="insight"></div>
-    <nav class="nav-stack">
-      <a class="nav-link" href="archive.html">Archive</a>
-      <a class="nav-link" href="experimental.html">Experimental</a>
+  <main class="home" id="home">
+    <div class="facing"><div class="dots" id="home-dots" aria-hidden="true"></div></div>
+    <section class="poem" id="main-content" aria-live="polite"></section>
+    <nav class="nav">
+      <a class="textlink" href="archive.html">Archive</a>
+      <a class="textlink" href="experimental.html">Experimental</a>
     </nav>
   </main>
   <script src="main.js"></script>

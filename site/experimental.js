@@ -23,12 +23,6 @@ function fmtUtc(ts) {
   return `${day}, ${time.slice(0, 5)} UTC`;
 }
 
-function badges(item) {
-  return `<span class="source-badge">${esc(item.provider)}</span>`
-    + `<span class="bench-model">${esc(benchName(item.model, item.provider))}</span>`
-    + `<span class="source-badge" title="reasoning effort">${esc(item.effort || "default")}</span>`;
-}
-
 // ── Word cloud ──
 // One text colour per family, [light, dark], fixed BY NAME so a word keeps its colour
 // when the families reshuffle. Covers every lineage the multireview runner names, so
@@ -144,15 +138,17 @@ function renderCloud(cloud) {
     + `<td class="num">${w.models}</td><td>${esc(w.owner || "—")}</td></tr>`).join("");
   return `
     <div class="month-group">
-      <h2 class="month-heading">Word cloud</h2>
-      <span class="month-count">${cloud.words.length} most-used words · ${cloud.haikus} haikus · last 14 days · size = uses, big families damped so none drowns out the rest · colour = the family that leans on it; tap a family to light up its words</span>
+      <h2 class="month-heading">Words the models reach for</h2>
+      <span class="month-count cap">${cloud.words.length} most-used words · ${cloud.haikus} haikus · last 14 days</span>
+      <span class="note">Size is how often a word is used, with big families damped so none drowns out the rest. A coloured dot marks
+        the family that leans on the word; grey dots, words every family shares. Tap a family to light up its words.</span>
       <div class="cloud-legend">${keys}</div>
       <div class="bench-cloud">${spans}</div>
       <p class="cloud-detail" aria-live="polite">Hover or tap a word.</p>
-      <details class="bench-dead">
+      <details class="bench-dead fold inner">
         <summary>The words as a table</summary>
-        <div class="bench-table-wrap">
-          <table class="bench-table">
+        <div class="scroll">
+          <table class="sheet">
             <thead><tr><th>Word</th><th class="num">Uses</th><th class="num">Models</th><th>Leans</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
@@ -167,17 +163,21 @@ function renderLatest(data) {
   const asked = run.ok + run.failed;
   const skipped = run.skipped ? ` · ${run.skipped} skipped after 3 errors in a row` : "";
   const probed = run.probed ? ` · ${run.probed} probed after 3 errors in a row` : "";
-  const rows = data.haikus.map(h => `
-    <div class="haiku-entry">
-      ${h.lines.map(l => `<p>${esc(l)}</p>`).join("")}
-      <div class="entry-meta">${badges(h)}</div>
-    </div>`).join("");
+  const rows = data.haikus.map(h => {
+    const fam = famAttrs(familyClass(h.lineage));
+    const mk = fam.vars ? ` style="background:var(--fam-l)${fam.vars}"` : "";
+    return `
+    <div class="row"><span class="mk ${fam.cls}"${mk}></span><span>${esc(benchName(h.model, h.provider))}</span>`
+      + `<span>${esc(h.provider)} · <span title="reasoning effort">${esc(h.effort || "default")}</span></span>`
+      + `<span class="h">${h.lines.map(esc).join("  /  ")}</span></div>`;
+  }).join("");
   // Folded by default: the word cloud is the page, the run's haikus are detail.
   return `
     <details class="month-group bench-fold">
-      <summary><span class="bench-fold-title">Latest run</span>
-        <span class="month-count">${run.ok} of ${asked} answered · ${fmtUtc(run.started)}${skipped}${probed}</span></summary>
-      <div class="month-entries">${rows}</div>
+      <summary><h2><span class="bench-fold-title">The latest run</span></h2>
+        <span class="month-count cap">${run.ok} of ${asked} answered · ${fmtUtc(run.started)}${skipped}${probed}</span></summary>
+      <span class="note">Each model's answer, as it came back.</span>
+      <div class="log">${rows}</div>
     </details>`;
 }
 
@@ -191,20 +191,21 @@ function renderModels(data) {
       <td>${esc(m.effort || "default")}</td>
       <td class="num">${m.asked}×</td>
       <td class="num">${m.ok}</td>
-      <td>${m.last_ok ? fmtUtc(m.last_ok) : "—"}</td>
+      <td class="c">${m.last_ok ? fmtUtc(m.last_ok) : "—"}</td>
     </tr>`).join("");
   const dead = silent.length ? `
-    <details class="bench-dead">
+    <details class="bench-dead fold inner">
       <summary>${silent.length} more listed model${silent.length === 1 ? "" : "s"} never answered</summary>
       <p>${silent.map(m => esc(m.model)).join(" · ")}</p>
     </details>` : "";
   // Folded like the latest run: the word cloud is the page.
   return `
     <details class="month-group bench-fold">
-      <summary><span class="bench-fold-title">Models</span>
-        <span class="month-count">${answered.length} answered · last ${data.window_days} days · ${data.runs_in_window} runs</span></summary>
-      <div class="bench-table-wrap">
-        <table class="bench-table">
+      <summary><h2><span class="bench-fold-title">The Models</span></h2>
+        <span class="month-count cap">${answered.length} answered · last ${data.window_days} days · ${data.runs_in_window} runs</span></summary>
+      <span class="note">Every model that answered at least once in the window.</span>
+      <div class="scroll">
+        <table class="sheet">
           <thead><tr><th>Model</th><th>Provider</th><th title="reasoning level named by the model id; default = none requested">Effort</th><th class="num" title="times asked in the window">Used</th><th class="num">Answered</th><th>Last answer</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
@@ -220,66 +221,60 @@ function renderModels(data) {
 // section shows where they part. It is a comparison, not a correction: neither number
 // has been checked against a reader, so the archive's mood still comes from the lexicon.
 function fmtScore(v) {
-  return (v > 0 ? "+" : v < 0 ? "\u2212" : "\u00b1") + Math.abs(v).toFixed(2);
+  return (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(2);
 }
 
-function moodEntry(h) {
-  const conf = h.conf === null ? "" : ` <span class="mood-conf">conf ${h.conf.toFixed(2)}</span>`;
+// The archive's cyanometer (site/main.js swatchOf): 1 cool … 9 warm over ±0.6.
+function swatchOf(score) {
+  const s = Math.max(-0.6, Math.min(0.6, score));
+  return Math.round((s + 0.6) / 1.2 * 8) + 1;
+}
+function scaleHTML(on) {
+  let o = '<div class="scale small" role="img" aria-label="mood ' + on + ' of 9">';
+  for (let i = 1; i <= 9; i++)
+    o += '<span class="sw' + (i === on ? " on" : "") + '"><i style="background:var(--s' + i + ')"></i><b>' + i + "</b></span>";
+  return o + "</div>";
+}
+
+// when: optional lines -> "HH:MM utc" lookup from haiku.json; the comparison file
+// carries no timestamps.
+function moodEntry(h, when = null) {
+  const t = when && when.get(h.lines.join("/").toLowerCase());
+  const conf = h.conf === null || h.conf === undefined ? "" : ` · confidence ${h.conf.toFixed(2)}`;
   return `
-    <div class="haiku-entry">
-      ${h.lines.map(l => `<p>${esc(l)}</p>`).join("")}
-      <div class="entry-meta mood-scores">
-        <span class="source-badge">${esc(h.source || "untagged")}</span>
-        <span class="mood-pair"><span class="mood-tag">word list</span> ${fmtScore(h.lex)}</span>
-        <span class="mood-pair"><span class="mood-tag">model</span> ${fmtScore(h.jev)}</span>
-        ${conf}
-      </div>
+    <div class="pair">
+      <div class="v">${h.lines.map(l => `<p>${esc(l)}</p>`).join("")}
+        <span class="cap"><span class="ink-${esc(h.source || "claude")}">${esc(h.source || "untagged")}</span>${t ? " · " + esc(t) : ""}${conf}</span></div>
+      <div class="s"><span class="cap">word list</span>${scaleHTML(swatchOf(h.lex))}<span class="cap">model</span>${scaleHTML(swatchOf(h.jev))}</div>
     </div>`;
 }
 
-function renderMood(data) {
+function renderMood(data, when = null) {
   if (!data || !data.n) return "";
   const s = data.summary;
-  const cells = [
-    `${data.n} haikus scored both ways`,
-    `same warm/cool/even label ${s.agree_pct}%`,
-    `correlation r ${s.r.toFixed(2)}`,
-    `word list mean ${fmtScore(s.lex_mean)} \u00b7 model mean ${fmtScore(s.jev_mean)}`,
+  const facts = [
+    [`${s.agree_pct}%`, "same warm, cool or even label"],
+    [`r ${s.r.toFixed(2)}`, "correlation"],
+    [`${swatchOf(s.lex_mean)} → ${swatchOf(s.jev_mean)}`, "mean mood, list → model (of 9)"],
   ];
-  if (s.flat_n) {
-    cells.push(`of ${s.flat_n} haikus the word list scored exactly 0, the model calls `
-      + `${s.flat_moved} warm or cool`);
-  }
+  if (s.flat_n) facts.push([`${s.flat_moved} of ${s.flat_n}`, "the list scored 0, the model moved"]);
+  const entries = xs => xs.map(h => moodEntry(h, when)).join("");
   return `
-    <details class="month-group bench-fold">
-      <summary><span class="bench-fold-title">Mood: a word list vs a model</span>
-        <span class="month-count">${data.n} haikus \u00b7 agree on ${s.agree_pct}% \u00b7 r ${s.r.toFixed(2)}</span></summary>
-      <div class="month-entries">
-        <p class="bench-intro">
-          The archive's mood score comes from a curated warm/cool word list, which counts
-          words and cannot see how they combine. Here the same ${data.n} haikus are scored
-          again by a model that reads the whole image, and the two are set side by side.
-          Neither has been checked against a human reader, so this is a disagreement, not a
-          verdict \u2014 the archive still uses the word list.
-        </p>
-        <div class="stats-strip">
-          ${cells.map(c => `<span class="stat-cell">${c}</span>`).join("")}
-        </div>
-        <p class="stat-note">Scored ${esc(data.generated)} with ${esc(data.model)}.</p>
-        <h3 class="mood-head">Where the model reads warmer</h3>
-        <p class="stat-note">A thaw the word list counts as frost: it scores
-          <em>silent</em> and <em>frost</em> and never reads <em>melts</em>.</p>
-        ${data.jev_warmer.map(moodEntry).join("")}
-        <h3 class="mood-head">Where the model reads cooler</h3>
-        <p class="stat-note">Warm words, cold poem \u2014 the list has no way to hear a
-          closing line take it back.</p>
-        ${data.jev_cooler.map(moodEntry).join("")}
-        <h3 class="mood-head">Where the model is least sure</h3>
-        <p class="stat-note">The model reports its own confidence; these are the haikus it
-          scored with the least of it.</p>
-        ${data.unsure.map(moodEntry).join("")}
-      </div>
-    </details>`;
+    <h2>Mood: a word list against a model</h2>
+    <span class="cap">${data.n.toLocaleString("en")} haiku · scored ${esc(String(data.generated).slice(0, 10))} with ${esc(data.model)}</span>
+    <span class="note">The archive's mood comes from a warm and cool word list, which counts words and cannot hear how they
+      combine. A model that reads the whole poem scored the same haiku again. Neither has been checked against a reader,
+      so this is a disagreement, not a verdict; the archive still uses the word list.</span>
+    <div class="facts">${facts.map(([a, b]) => `<div><b>${a}</b><span class="cap">${b}</span></div>`).join("")}</div>
+    <h3>Where the model reads warmer</h3>
+    <span class="note">A thaw the word list counts as frost: it scores <em>silent</em> and <em>frost</em> and never reads <em>melts</em>.</span>
+    ${entries(data.jev_warmer)}
+    <h3>Where the model reads cooler</h3>
+    <span class="note">Warm words, cold poem: the list cannot hear a closing line take it back.</span>
+    ${entries(data.jev_cooler)}
+    <h3>Where the model is least sure</h3>
+    <span class="note">The model reports its own confidence; these are the haiku it scored with the least of it.</span>
+    ${entries(data.unsure)}`;
 }
 
 function renderBench(data) {
@@ -328,7 +323,7 @@ if (typeof window !== "undefined") (async () => {
       });
     }
     const count = document.getElementById("bench-count");
-    if (count) count.textContent = `${data.models.filter(m => m.ok > 0).length} models`;
+    if (count) count.textContent = `experimental · ${data.models.filter(m => m.ok > 0).length} models answered`;
   } catch {
     el.innerHTML = `<p class="bench-empty">No bench runs published yet.</p>`;
   }
@@ -340,13 +335,21 @@ if (typeof window !== "undefined") (async () => {
   try {
     const res = await fetch("mood-bench.json");
     if (!res.ok) throw new Error(String(res.status));
-    el.innerHTML = renderMood(await res.json());
+    const data = await res.json();
+    // Write times come from the archive; without it the captions simply omit them.
+    let when = null;
+    try {
+      const hs = await (await fetch("haiku.json")).json();
+      when = new Map(hs.map(h => [h.lines.join("/").toLowerCase(),
+        `${fmtUtc(h.timestamp).replace(" UTC", "")} utc`.toLowerCase()]));
+    } catch {}
+    el.innerHTML = renderMood(data, when);
   } catch {
     el.innerHTML = "";   // no comparison published: show nothing, not an error
   }
 })();
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { esc, benchName, fmtUtc, renderBench, renderMood, moodEntry, fmtScore, familyClass, cloudSize, wordDetail, renderCloud,
+  module.exports = { esc, benchName, fmtUtc, renderBench, renderMood, moodEntry, fmtScore, swatchOf, familyClass, cloudSize, wordDetail, renderCloud,
     cloudLegend, familyDetail };
 }
