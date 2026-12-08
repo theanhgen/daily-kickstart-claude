@@ -28,7 +28,13 @@ SHARE_DIR = os.path.join(SITE_DIR, "h")
 # Canonical origin for absolute OG urls (project Pages live under a base path).
 SITE_URL = os.environ.get("SITE_URL", "https://theanhgen.github.io/daily-kickstart-claude").rstrip("/")
 
-ACCENT = {"claude": (200, 98, 43), "codex": (42, 125, 98), "agy": (79, 91, 213)}
+# Engine inks and the 9-step mood scale (cyanometer), light theme: mirror
+# --claude/--codex/--agy and --s1..--s9 in site/style.css.
+INK = {"claude": (196, 80, 42), "codex": (28, 122, 104), "agy": (52, 70, 184)}
+SWATCH = [(36, 64, 111), (51, 89, 143), (82, 121, 174), (138, 167, 203), (220, 214, 200),
+          (232, 201, 154), (223, 170, 102), (208, 132, 63), (182, 92, 38)]
+PAPER, INK_TEXT, MUTED = (243, 239, 230), (28, 26, 23), (111, 104, 93)
+MOOD_SPAN = 0.6   # matches MOOD_SPAN in main.js
 
 TIMESTAMP_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) UTC(?:\s+\[(\w+)\])?")
 
@@ -124,6 +130,101 @@ def pretty_date(date_str):
     return datetime.strptime(date_str, "%Y-%m-%d").strftime("%B %-d, %Y")
 
 
+# ── Mood: the word list lives in site/main.js; read it from there so the card
+# and the permalink page can never disagree with the site. ──
+
+def _mood_lexicon(path=os.path.join(SITE_DIR, "main.js")):
+    with open(path) as f:
+        src = f.read()
+
+    def words(name):
+        m = re.search(r"const " + name + r" = new Set\((.*?)\.split\(\" \"\)\)", src, re.S)
+        if not m:
+            raise SystemExit(f"ERROR: {name} not found in {path}")
+        return set("".join(re.findall(r'"([^"]*)"', m.group(1))).split())
+
+    k = re.search(r"const MOOD_K = (\d+)", src)
+    return words("MOOD_WARM"), words("MOOD_COOL"), words("MOOD_NEG"), int(k.group(1)) if k else 2
+
+
+_LEXICON = None
+
+
+def mood_score(lines):
+    """Port of moodRaw(h).score in main.js: shrunk net warm-minus-cool lean."""
+    global _LEXICON
+    if _LEXICON is None:
+        _LEXICON = _mood_lexicon()
+    warm, cool, neg, k = _LEXICON
+    net = scored = 0
+    for line in lines:
+        neg_left = 0
+        for w in re.findall(r"[a-z']+", line.lower()):
+            if w in neg:
+                neg_left = 3
+                continue
+            s = 1 if w in warm else -1 if w in cool else 0
+            if s:
+                net += -s if neg_left > 0 else s
+                scored += 1
+            if neg_left > 0:
+                neg_left -= 1
+    return net / (scored + k) if scored else 0.0
+
+
+def swatch_of(score):
+    """1 (cool) .. 9 (warm); mirrors swatchOf in main.js (JS rounds .5 up)."""
+    s = max(-MOOD_SPAN, min(MOOD_SPAN, score))
+    return int((s + MOOD_SPAN) / (2 * MOOD_SPAN) * 8 + 0.5) + 1
+
+
+def swatch_word(n):
+    return "cool" if n <= 3 else "warm" if n >= 7 else "even"
+
+
+# The day's dots, as on the home page (dotCluster in main.js).
+DOT_POS = [(100, 4), (78, 34), (56, 30), (94, 74), (40, 68), (70, 114), (30, 124),
+           (88, 144), (50, 154), (20, 34), (10, 94), (66, 64)]
+
+
+def dot_points(day, mark=None):
+    """day: that date's haikus, newest first. Returns (points, hub)."""
+    pts = [{"x": DOT_POS[i % len(DOT_POS)][0], "y": DOT_POS[i % len(DOT_POS)][1],
+            "e": h["source"] or "claude", "me": h is mark}
+           for i, h in enumerate(reversed(day))]
+    if not pts:
+        return [], None
+    cx = sum(p["x"] for p in pts) / len(pts)
+    cy = sum(p["y"] for p in pts) / len(pts)
+    hub = min(pts, key=lambda p: (p["x"] - cx) ** 2 + (p["y"] - cy) ** 2)
+    return pts, hub
+
+
+def dots_svg(day, mark=None):
+    pts, hub = dot_points(day, mark)
+    if not pts:
+        return ""
+    out = ['<svg width="120" height="170" viewBox="0 0 120 170">']
+    for p in pts:
+        if p is not hub:
+            out.append(f'<line x1="{p["x"]}" y1="{p["y"]}" x2="{hub["x"]}" y2="{hub["y"]}" '
+                       f'stroke="var(--{p["e"]})" stroke-width=".8"/>')
+    for p in pts:
+        out.append(f'<circle cx="{p["x"]}" cy="{p["y"]}" r="5.5" fill="var(--{p["e"]})"/>')
+        if p["me"]:
+            out.append(f'<circle cx="{p["x"]}" cy="{p["y"]}" r="9" fill="none" '
+                       f'stroke="var(--{p["e"]})" stroke-width=".8"/>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def scale_html(on):
+    cells = "".join(
+        f'<span class="sw{" on" if i == on else ""}"><i style="background:var(--s{i})"></i><b>{i}</b></span>'
+        for i in range(1, 10))
+    return f'<div class="scale" role="img" aria-label="mood {on} of 9">{cells}</div>'
+
+
 # Per-engine originality headline, mirroring the same-named line in main.js's
 # heroLines: the share/most-unique engine vs the most-repetitive one. Only
 # engines with enough haikus are ranked. Returns None if fewer than two qualify.
@@ -166,55 +267,88 @@ def load_fonts():
     except Exception:
         return None
     bundled = os.path.join(SITE_DIR, "assets", "fonts")
-    italic = _font_path([
-        os.path.join(bundled, "DMSerifDisplay-Italic.ttf"),
-        "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
-    ])
-    regular = _font_path([
-        os.path.join(bundled, "DMSerifDisplay-Regular.ttf"),
-        "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
-    ])
-    if not italic or not regular:
-        return None
-    return {"italic": italic, "regular": regular}
+    fonts = {
+        "serif": _font_path([os.path.join(bundled, "NotoSerif-Regular.ttf"),
+                             "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"]),
+        "serif_bold": _font_path([os.path.join(bundled, "NotoSerif-SemiBold.ttf"),
+                                  "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"]),
+        "mono": _font_path([os.path.join(bundled, "NotoSansMono-Regular.ttf"),
+                            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"]),
+    }
+    return fonts if all(fonts.values()) else None
 
 
-def render_card(h, path, fonts):
+def _spaced(d, xy, text, font, fill, tracking):
+    """Draw text with extra letter-spacing (Pillow has none); returns the end x."""
+    x, y = xy
+    for ch in text:
+        d.text((x, y), ch, font=font, fill=fill)
+        x += d.textlength(ch, font=font) + tracking
+    return x
+
+
+def render_card(h, path, fonts, day=None):
+    """1200x630 share card in the site's look: the poem on paper, a mono caption
+    with the write time, the engine in its ink, the 9-step mood scale, and the
+    day's dots facing the poem with this haiku's dot ringed."""
     from PIL import Image, ImageDraw, ImageFont
-    W, Hh = 1200, 630
-    bg, fg, muted = (250, 249, 247), (26, 26, 26), (150, 150, 150)
-    accent = ACCENT.get(h["source"] or "claude", muted)
-    img = Image.new("RGB", (W, Hh), bg)
+    W, Hh, S = 1200, 630, 2          # drawn at 2x, then downsampled for clean edges
+    src = h["source"] or "claude"
+    img = Image.new("RGB", (W * S, Hh * S), PAPER)
     d = ImageDraw.Draw(img)
+    F = lambda key, px: ImageFont.truetype(fonts[key], px * S)
 
-    # Auto-fit the haiku so the widest line never overflows the safe width.
-    maxw, size = W - 220, 76
-    while size > 28:
-        f = ImageFont.truetype(fonts["italic"], size)
-        widest = max(d.textlength(l, font=f) for l in h["lines"])
-        if widest <= maxw and size * 1.55 * 3 <= Hh - 240:
+    left = 112 * S
+    cap = F("mono", 15)
+    _spaced(d, (left, 84 * S), f"daily haiku \u00b7 written {h['timestamp'][11:16]} utc", cap, MUTED, 3 * S)
+    d.text((left, 146 * S), pretty_date(h["date"]), font=F("serif_bold", 38), fill=INK_TEXT)
+    _spaced(d, (left, 206 * S), src, F("serif", 25), INK[src], 8 * S)
+
+    size = 46
+    while size > 30:
+        f = F("serif", size)
+        if max(d.textlength(l, font=f) for l in h["lines"]) <= 720 * S:
             break
         size -= 2
-    f = ImageFont.truetype(fonts["italic"], size)
-    lh = size * 1.55
-    total = lh * 3
-    top = (Hh - total) / 2
+    f = F("serif", size)
+    y = 268 * S
+    for line in h["lines"][:3]:
+        d.text((left, y), line, font=f, fill=INK_TEXT)
+        y += int(size * 1.5 * S)
 
-    y = top
-    for l in h["lines"]:
-        w = d.textlength(l, font=f)
-        d.text(((W - w) / 2, y), l, font=f, fill=fg)
-        y += lh
+    # Mood scale.
+    on = swatch_of(mood_score(h["lines"]))
+    sx, sy, sw, gap = left, 518 * S, 24 * S, 4 * S
+    num = F("mono", 11)
+    for i in range(1, 10):
+        x0 = sx + (i - 1) * (sw + gap)
+        d.rectangle([x0, sy, x0 + sw, sy + sw], fill=SWATCH[i - 1])
+        if i == on:
+            o = 3 * S
+            d.rectangle([x0 - o, sy - o, x0 + sw + o, sy + sw + o], outline=INK_TEXT, width=int(1.5 * S))
+        t = str(i)
+        d.text((x0 + (sw - d.textlength(t, font=num)) / 2, sy + sw + 5 * S), t, font=num,
+               fill=INK_TEXT if i == on else MUTED)
+    _spaced(d, (sx + 9 * (sw + gap) + 18 * S, sy + 4 * S), f"mood {on} of 9 \u00b7 {swatch_word(on)}", cap, MUTED, 3 * S)
 
-    # Attribution (bottom-center).
-    label = f"{h['source'] or 'claude'}   ·   {pretty_date(h['date'])}"
-    fl = ImageFont.truetype(fonts["regular"], 26)
-    lw = d.textlength(label, font=fl)
-    d.text(((W - lw) / 2, Hh - 96), label, font=fl, fill=accent)
+    # The day's dots, scaled into the right-hand space.
+    pts, hub = dot_points(day or [h], mark=h if day else None)
+    if not day:
+        pts[0]["me"] = True
+    k, ox, oy = 1.9 * S, 850 * S, 150 * S
+    P = lambda p: (ox + p["x"] * k, oy + p["y"] * k)
+    for p in pts:
+        if p is not hub:
+            d.line([P(p), P(hub)], fill=INK[p["e"]], width=int(1.5 * S))
+    for p in pts:
+        x, y_ = P(p)
+        r = 5.5 * k
+        d.ellipse([x - r, y_ - r, x + r, y_ + r], fill=INK[p["e"]])
+        if p["me"]:
+            r = 9 * k
+            d.ellipse([x - r, y_ - r, x + r, y_ + r], outline=INK[p["e"]], width=int(1.5 * S))
 
-    img.save(path, "PNG")
+    img.resize((W, Hh), Image.LANCZOS).save(path, "PNG")
 
 
 # ── Permalink page ──
@@ -244,24 +378,31 @@ PAGE = """<!DOCTYPE html>
 <meta name="twitter:image" content="{img}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap">
 <link rel="stylesheet" href="{site}/style.css">
-<style>.haiku p{{white-space:normal}}</style>
 </head>
 <body>
-<main class="main-layout">
-<span class="haiku-kicker">{date}</span>
-<div class="haiku loaded">{lines}</div>
-<div class="haiku-rule" style="background:var(--{src}-text)"></div>
-<div class="haiku-meta"><span class="source-badge source-{src}">{src}</span></div>
-<a class="nav-link" href="{site}/">&#8592; Today's haiku</a>
+<main class="home permalink-page">
+<div class="facing" style="--fh:{dots_h}px"><div class="dots" aria-hidden="true">{dots}</div></div>
+<section class="poem">
+<span class="cap time">written {time} utc &middot; {day_n} haiku that day</span>
+<h1>{date}</h1>
+<div class="cycle"><div class="one">
+<a class="byline ink-{src}" href="{site}/archive.html#day-{day}" title="This day in the archive">{src}</a>
+<div class="verse">{lines}</div>
+<div class="mood">{scale}<span class="cap">mood {mood} of 9 &middot; {mood_word}</span></div>
+</div></div>
+</section>
+<nav class="nav"><a class="textlink" href="{site}/">Today's haiku</a><a class="textlink" href="{site}/archive.html">Archive</a></nav>
 </main>
 </body>
 </html>
 """
 
 
-def write_permalink(h, fonts):
+def write_permalink(h, fonts, day=None):
+    """day: every haiku written on h's date, newest first (for the dots)."""
+    day = day or [h]
     s = slug(h)
     src = h["source"] or "claude"
     out_dir = os.path.join(SHARE_DIR, s)
@@ -274,14 +415,17 @@ def write_permalink(h, fonts):
         title=html.escape(f"A haiku by {src}", quote=True),
         desc=desc, url=url, img=img, site=SITE_URL,
         date=html.escape(pretty_date(h["date"]), quote=True),
-        lines=lines_html, src=src,
+        lines=lines_html, src=src, day=h["date"], time=h["timestamp"][11:16], day_n=len(day),
+        dots=dots_svg(day, mark=h), dots_h=max(dot_points(day)[0], key=lambda p: p["y"])["y"] + 52,
+        scale=scale_html(swatch_of(mood_score(h["lines"]))),
+        mood=swatch_of(mood_score(h["lines"])), mood_word=swatch_word(swatch_of(mood_score(h["lines"]))),
     )
     with open(os.path.join(out_dir, "index.html"), "w") as f:
         f.write(page)
 
     png = os.path.join(out_dir, "og.png")
     if fonts and not os.path.exists(png):   # cache: skip already-rendered images
-        render_card(h, png, fonts)
+        render_card(h, png, fonts, day)
     return os.path.exists(png)
 
 
@@ -367,9 +511,12 @@ def main(inject_og=True):
     if not fonts:
         print("WARNING: Pillow/serif font unavailable — skipping preview images (pages still emitted)")
 
+    by_day = {}
+    for h in haikus:
+        by_day.setdefault(h["date"], []).append(h)
     rendered = 0
     for h in haikus:
-        if write_permalink(h, fonts):
+        if write_permalink(h, fonts, by_day[h["date"]]):
             rendered += 1
     print(f"Wrote {len(haikus)} permalink pages -> {SHARE_DIR} ({rendered} with images)")
 

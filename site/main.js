@@ -16,49 +16,6 @@ async function loadModels() {
   }
 }
 
-// The model's mood scores (scripts/mood-bench.py export -> mood-jev.json) — optional,
-// like models.json: the Sentiment card offers its word list / model toggle only when
-// this loads, so a missing file means no toggle rather than a broken one.
-async function loadJev() {
-  try {
-    const res = await fetch("mood-jev.json");
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
-  }
-}
-
-// The reader's last choice on the Sentiment toggle. A convenience only: storage can
-// be blocked or empty, and the card must read correctly on the word list regardless.
-const MOOD_SOURCE_KEY = "moodSource";
-function storedMoodSource() {
-  try { return localStorage.getItem(MOOD_SOURCE_KEY) === "model" ? "model" : "lexicon"; }
-  catch { return "lexicon"; }
-}
-
-function formatDate(dateStr) {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-US", {
-    year: "numeric", month: "long", day: "numeric",
-  });
-}
-
-// Archive rows sit under a month heading and, in a cycle, inside a ~215px
-// column — the long form ("September 27, 2026") wraps to two lines there.
-function formatDateShort(dateStr) {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-US", {
-    year: "numeric", month: "short", day: "numeric",
-  });
-}
-
-function formatMonth(monthKey) {
-  const [y, m] = monthKey.split("-").map(Number);
-  return new Date(y, m - 1, 1).toLocaleDateString("en-US", {
-    year: "numeric", month: "long",
-  });
-}
 
 function tsMs(ts) {
   return new Date(ts.replace(" ", "T").replace(" UTC", "Z")).getTime();
@@ -107,177 +64,6 @@ function haikuLines(h) {
 function slugOf(h) {
   const stamp = h.timestamp.slice(0, 19).replace(/-/g, "").replace(/:/g, "").replace(" ", "-");
   return `${stamp}-${h.source || "claude"}`;
-}
-
-function permalink(h) {
-  return `<a class="permalink" href="h/${slugOf(h)}/" title="Permalink">#</a>`;
-}
-
-// Provider badge plus this haiku's own warm↔cool mood score (-1..+1). The score
-// is faded when it rests on fewer than two lexicon words — low confidence, so it
-// should read as tentative rather than as a precise measurement.
-function sourceBadge(h) {
-  if (!h.source) return "";
-  const m = moodRaw(h);
-  const weak = m.scored < 2 ? " mood-weak" : "";
-  const title = `${m.scored} scored word${m.scored === 1 ? "" : "s"}`;
-  return `<span class="source-badge source-${h.source}">${h.source}</span>`
-    + `<span class="mood${weak}" title="${title}">${m.score > 0 ? "+" : ""}${m.score.toFixed(2)}</span>`;
-}
-
-function renderMain(haikus) {
-  const container = document.getElementById("main-content");
-  const first = groupCycle(haikus.slice(0, 3))[0];
-
-  if (first.type === "cycle") {
-    container.innerHTML = `
-      <div class="main-cycle cols-${first.haikus.length}">
-        ${first.haikus.map(h => `
-        <div class="pair-col">
-          <div class="haiku loaded">${haikuLines(h)}</div>
-          <div class="haiku-meta">${sourceBadge(h)}${permalink(h)}</div>
-        </div>`).join("")}
-      </div>
-      <div class="haiku-date">${formatDate(first.haikus[0].date)}</div>`;
-  } else {
-    const h = first.haiku;
-    container.innerHTML = `
-      <span class="haiku-kicker">${formatDate(h.date)}</span>
-      <div class="haiku loaded">${haikuLines(h)}</div>
-      <div class="haiku-rule"></div><div class="haiku-meta">${sourceBadge(h)}${permalink(h)}</div>`;
-  }
-}
-
-function renderArchive(haikus) {
-  const count = document.getElementById("haiku-count");
-  if (count) count.textContent = `${haikus.length} haikus`;
-
-  const byMonth = {};
-  for (const h of haikus) {
-    const key = h.date.slice(0, 7);
-    (byMonth[key] ??= []).push(h);
-  }
-
-  // First entry of each day carries an id anchor the dates rail scrolls to.
-  const seenDays = new Set();
-  document.getElementById("archive-content").innerHTML = Object.entries(byMonth)
-    .map(([monthKey, entries]) => {
-      const items = groupCycle(entries);
-      const rows = items.map(item => {
-        const date = item.type === "cycle" ? item.haikus[0].date : item.haiku.date;
-        const anchor = seenDays.has(date) ? "" : (seenDays.add(date), ` id="day-${date}"`);
-        const attrs = `data-monthkey="${date.slice(0, 7)}" data-daykey="${date}"`;
-        if (item.type === "cycle") {
-          return `
-            <div class="haiku-entry haiku-entry-cycle cols-${item.haikus.length}" ${attrs}${anchor}>
-              ${item.haikus.map(h => `
-              <div class="pair-col">
-                ${haikuLines(h)}
-                <div class="entry-meta">
-                  <span class="time">${formatDateShort(h.date)}</span>
-                  ${sourceBadge(h)}${permalink(h)}
-                </div>
-              </div>`).join("")}
-            </div>`;
-        }
-        const h = item.haiku;
-        return `
-          <div class="haiku-entry" ${attrs}${anchor}>
-            ${haikuLines(h)}
-            <div class="entry-meta">
-              <span class="time">${formatDateShort(h.date)}</span>
-              ${sourceBadge(h)}${permalink(h)}
-            </div>
-          </div>`;
-      }).join("");
-      return `
-        <div class="month-group" id="mo-${monthKey}" data-monthkey="${monthKey}">
-          <h2 class="month-heading">${formatMonth(monthKey)}</h2>
-          <span class="month-count">${entries.length} haiku</span>
-          <div class="month-entries">${rows}</div>
-        </div>`;
-    }).join("");
-}
-
-// Right-margin scroll index: a month·year rail plus a dates rail showing the
-// active month's days. Both track scroll position; clicking a label jumps to it.
-// Desktop-only (CSS hides it under 1024px, where there's no room beside content).
-function renderArchiveRails(haikus) {
-  const rails = document.getElementById("archive-rails");
-  const content = document.getElementById("archive-content");
-  if (!rails || !content || !haikus.length) return;
-
-  const groups = [...content.querySelectorAll(".month-group")];
-  if (!groups.length) return;
-
-  // Unique days per month, in the same newest-first order as the archive.
-  const daysByMonth = {};
-  content.querySelectorAll(".haiku-entry[id]").forEach(e => {
-    (daysByMonth[e.dataset.monthkey] ??= []).push(
-      { day: Number(e.dataset.daykey.slice(8)), id: e.id });
-  });
-
-  const monthLabel = key => {
-    const [y, m] = key.split("-").map(Number);
-    const mo = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "short" });
-    return `<span class="m">${mo}</span><span class="y">${y}</span>`;
-  };
-
-  rails.innerHTML =
-    `<nav class="col rail-months">${groups.map(g =>
-      `<a data-target="${g.id}" data-monthkey="${g.dataset.monthkey}">${monthLabel(g.dataset.monthkey)}</a>`).join("")}</nav>
-     <div class="col rail-dates"></div>`;
-
-  const railMonths = rails.querySelector(".rail-months");
-  const railDates = rails.querySelector(".rail-dates");
-
-  const jump = id => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  railMonths.querySelectorAll("a").forEach(a =>
-    a.addEventListener("click", e => { e.preventDefault(); jump(a.dataset.target); }));
-
-  let datesForKey = null;
-  const buildDates = key => {
-    if (datesForKey === key) return;
-    datesForKey = key;
-    railDates.innerHTML = (daysByMonth[key] || []).map(o =>
-      `<a data-target="${o.id}" data-daykey="${o.id.slice(4)}">${o.day}</a>`).join("");
-    railDates.querySelectorAll("a").forEach(a =>
-      a.addEventListener("click", e => {
-        e.preventDefault();
-        document.getElementById(a.dataset.target)?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }));
-  };
-
-  const activeMonthKey = () => {
-    const line = innerHeight * 0.3;
-    let key = groups[0].dataset.monthkey;
-    for (const g of groups) if (g.getBoundingClientRect().top <= line) key = g.dataset.monthkey;
-    return key;
-  };
-  const activeDayKey = () => {
-    const line = innerHeight * 0.35;
-    let dk = null;
-    for (const e of content.querySelectorAll(".haiku-entry")) {
-      if (e.getBoundingClientRect().top <= line) dk = e.dataset.daykey; else break;
-    }
-    return dk;
-  };
-
-  const update = () => {
-    const mk = activeMonthKey();
-    buildDates(mk);
-    railMonths.querySelectorAll("a").forEach(a =>
-      a.classList.toggle("active", a.dataset.monthkey === mk));
-    const dk = activeDayKey();
-    railDates.querySelectorAll("a").forEach(a =>
-      a.classList.toggle("active", a.dataset.daykey === dk));
-  };
-
-  let raf;
-  const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
-  update();
 }
 
 // ── Live archive analysis — recomputed from the data on every load ──
@@ -472,11 +258,11 @@ function heroLines(s) {
     out.push(`${strict.src} keeps the 5-7-5 rule ${strict.pct}% of the time; ${loose.src} bends it to ${loose.pct}%.`);
   }
   if (s.moodAll)
-    out.push(`Across ${s.total} haikus the mood lands ${s.moodAll.label} (${s.moodAll.score > 0 ? "+" : ""}${s.moodAll.score} ±${s.moodAll.ci}, cool-to-warm).`);
+    out.push(`Across ${s.total.toLocaleString("en")} haikus the mood lands ${s.moodAll.label}, at ${swatchOf(s.moodAll.score)} of 9.`);
   if (s.mood.length >= 2) {
     const warm = s.mood[0], cool = s.mood[s.mood.length - 1];
     if (warm.label === "warm" && cool.label === "cool")
-      out.push(`Their moods split — ${cool.src} writes cool (${cool.score} ±${cool.ci}); ${warm.src} warm (+${warm.score} ±${warm.ci}).`);
+      out.push(`Their moods split: ${cool.src} writes cool, at ${swatchOf(cool.score)} of 9; ${warm.src} warm, at ${swatchOf(warm.score)} of 9.`);
   }
   return out;
 }
@@ -518,31 +304,6 @@ function moodTrend(haikus, days, moodFn = moodOf) {
   return out;
 }
 
-// Centered rolling mean over ±win days — smooths daily jitter so three
-// overlaid engine lines stay legible without hiding the real trend.
-function smooth(series, win) {
-  return series.map(p => {
-    let s = 0, c = 0;
-    for (const q of series) if (Math.abs(q.day - p.day) <= win) { s += q.mean; c++; }
-    return { day: p.day, mean: s / c };
-  });
-}
-
-// Monotone-ish smooth path (Catmull-Rom → cubic bézier), like a recharts
-// type="monotone" line. Dense smoothed data keeps overshoot negligible.
-function smoothPath(pts) {
-  if (pts.length < 2) return "";
-  if (pts.length === 2) return `M${pts[0].px},${pts[0].py} L${pts[1].px},${pts[1].py}`;
-  let d = `M${pts[0].px.toFixed(1)},${pts[0].py.toFixed(1)}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-    const c1x = p1.px + (p2.px - p0.px) / 6, c1y = p1.py + (p2.py - p0.py) / 6;
-    const c2x = p2.px - (p3.px - p1.px) / 6, c2y = p2.py - (p3.py - p1.py) / 6;
-    d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2.px.toFixed(1)},${p2.py.toFixed(1)}`;
-  }
-  return d;
-}
-
 // Model ids get long (claude-haiku-4-5-20251001); show the memorable middle.
 function shortModel(engine, id) {
   return id.replace(new RegExp(`^${engine}-`), "").replace(/-20\d{6}$/, "");
@@ -554,325 +315,333 @@ function modelLabel(engine, id, effort) {
   return shortModel(engine, id) + (effort ? ` · ${effort}` : "");
 }
 
-// Footer trend copy: the change in the all-engine daily mean, last 30 vs prior
-// 30 days. Either window is null when no day in it carries a haiku — on an
-// archive younger than ~60 days the prior window always is — and a missing
-// comparison is not a zero one, so withhold the direction and the arrow rather
-// than rendering a measured-looking "warming +0.00 ↗". Same house rule as
-// moodAgg, which withholds a lean until its CI clears the deadband.
-function trendFoot(recent, prior) {
-  if (recent == null || prior == null) return "Not enough history yet to compare 30-day windows";
-  const delta = recent - prior;
-  const up = delta >= 0;
-  const icon = up
-    ? `<svg viewBox="0 0 24 24" class="trend-icon"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`
-    : `<svg viewBox="0 0 24 24" class="trend-icon"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>`;
-  return `Mood ${up ? "warming" : "cooling"} ${up ? "+" : "−"}${Math.abs(delta).toFixed(2)} over the last 30 days ${icon}`;
+
+// ── Mood as a cyanometer: nine numbered swatches, 1 cool … 9 warm ──
+// The word-list score runs −1…+1 but almost all of it sits inside ±0.6, so the
+// scale spans ±0.6 and clamps past it. 5 is even.
+const MOOD_SPAN = 0.6;
+function swatchOf(score) {
+  const s = Math.max(-MOOD_SPAN, Math.min(MOOD_SPAN, score));
+  return Math.round((s + MOOD_SPAN) / (2 * MOOD_SPAN) * 8) + 1;
+}
+function swatchWord(n) { return n <= 3 ? "cool" : n >= 7 ? "warm" : "even"; }
+function scaleHTML(on, cls = "") {
+  let o = '<div class="scale' + (cls ? " " + cls : "") + '" role="img" aria-label="' + (on ? "mood " + on + " of 9" : "mood scale, 1 cool to 9 warm") + '">';
+  for (let i = 1; i <= 9; i++)
+    o += '<span class="sw' + (i === on ? " on" : "") + '"><i style="background:var(--s' + i + ')"></i><b>' + i + "</b></span>";
+  return o + "</div>";
+}
+const mean = xs => xs.reduce((s, x) => s + x, 0) / xs.length;
+
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
+  "August", "September", "October", "November", "December"];
+const utcTime = h => h.timestamp.slice(11, 16);
+
+// ── Home: today's poem (or the latest cycle's), with the day's dots facing it ──
+// Dot positions for up to 12 haikus in a day; each dot joins the one nearest
+// the middle by a thin line in its own ink.
+const DOT_POS = [[100, 4], [78, 34], [56, 30], [94, 74], [40, 68], [70, 114], [30, 124],
+  [88, 144], [50, 154], [20, 34], [10, 94], [66, 64]];
+function dotCluster(dayHaikus, mark = null) {
+  const pts = dayHaikus.slice().reverse().map((h, i) =>
+    ({ x: DOT_POS[i % DOT_POS.length][0], y: DOT_POS[i % DOT_POS.length][1], e: h.source || "claude", me: h === mark }));
+  if (!pts.length) return { svg: "", height: 0 };
+  const cx = mean(pts.map(p => p.x)), cy = mean(pts.map(p => p.y));
+  const hub = pts.reduce((b, p) => Math.hypot(p.x - cx, p.y - cy) < Math.hypot(b.x - cx, b.y - cy) ? p : b, pts[0]);
+  let s = '<svg width="120" height="170" viewBox="0 0 120 170">';
+  for (const p of pts) if (p !== hub)
+    s += '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + hub.x + '" y2="' + hub.y + '" stroke="var(--' + p.e + ')" stroke-width=".8"/>';
+  for (const p of pts) {
+    s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="5.5" fill="var(--' + p.e + ')"/>';
+    if (p.me) s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="9" fill="none" stroke="var(--' + p.e + ')" stroke-width=".8"/>';
+  }
+  return { svg: s + "</svg>", height: Math.max(...pts.map(p => p.y)) + 52 };
 }
 
-// A shadcn/recharts-style card: bordered card, header (title + legend),
-// horizontal-only gridlines, smooth monotone curves in each engine's own
-// colour, month ticks, a hover tooltip, and a footer trend line. All three
-// engines share one −0.8…+0.8 axis so they compare directly.
-function renderTrend(haikus, modelChanges, jev = null, source = "lexicon") {
-  const el = document.getElementById("archive-trend");
-  if (!el) return;
-  const days = 90;
-  // The same card drawn from either scorer: the word list (moodOf) or the model's
-  // one-off scores, looked up by timestamp. Everything below — lines, legend,
-  // tooltip, 30-day footer — reads moodFn, so the toggle swaps all of it at once.
-  const useModel = source === "model" && jev && jev.scores;
-  const moodFn = useModel ? (h => jev.scores[h.timestamp] ?? null) : moodOf;
-  const trend = moodTrend(haikus, days, moodFn);
-  // Calendar-date anchor (UTC midnight) so startMs aligns day buckets to dates,
-  // matching moodTrend and keeping the footer/marker floor-bucketing correct.
-  const anchor = haikus.reduce((m, h) => Math.max(m, dateMs(h)), 0);
-  const startMs = anchor - (days - 1) * DAY_MS;
-  const W = 620, H = 170, PL = 8, PR = 8, PT = 12, PB = 22, R = 0.8;
-  const x = d => PL + (days < 2 ? 0 : d / (days - 1)) * (W - PL - PR);
-  const y = v => PT + (1 - (Math.max(-R, Math.min(R, v)) + R) / (2 * R)) * (H - PT - PB);
+function poemBlock(h) {
+  const sw = swatchOf(moodOf(h));
+  return '<div class="one"><a class="byline ink-' + (h.source || "claude") + '" href="h/' + slugOf(h) + '/" title="This haiku on its own page">'
+    + (h.source || "claude") + '</a><div class="verse">' + haikuLines(h) + '</div><div class="mood">' + scaleHTML(sw)
+    + '<span class="cap">mood ' + sw + " of 9 &middot; " + swatchWord(sw) + "</span></div></div>";
+}
 
-  // Horizontal gridlines only (CartesianGrid vertical={false}); zero emphasised.
-  let grid = "";
-  for (const g of [0.4, 0, -0.4]) {
-    grid += `<line x1="${PL}" y1="${y(g).toFixed(1)}" x2="${W - PR}" y2="${y(g).toFixed(1)}" class="${g === 0 ? "spark-zero" : "spark-grid"}"/>`
-      + `<text x="${PL}" y="${(y(g) - 3).toFixed(1)}" class="spark-glabel">${g > 0 ? "+" : ""}${g}</text>`;
+function renderMain(haikus) {
+  const container = document.getElementById("main-content");
+  const first = groupCycle(haikus.slice(0, 3))[0];
+  const set = first.type === "cycle" ? first.haikus : [first.haiku];
+  const h = set[0];
+  const day = haikus.filter(x => x.date === h.date);
+  const [, m, d] = h.date.split("-").map(Number);
+  const home = document.getElementById("home");
+  if (home && set.length > 1) home.classList.add(set.length === 2 ? "two" : "three");
+  const engines = set.length === 3 ? "one cycle, three engines &middot; " : set.length === 2 ? "one cycle, two engines &middot; " : "";
+  container.innerHTML =
+    '<span class="cap time">written ' + utcTime(set[set.length - 1]) + " utc &middot; " + engines + day.length + " haiku that day</span>"
+    + "<h1>" + MONTH_NAMES[m - 1] + " " + d + '</h1><div class="cycle">' + set.map(poemBlock).join("") + "</div>"
+    + '<p class="insight" id="main-insight"></p>';
+  const dots = document.getElementById("home-dots");
+  if (dots) {
+    const c = dotCluster(day);
+    dots.innerHTML = c.svg;
+    dots.parentElement.style.setProperty("--fh", c.height + "px");
   }
+}
 
-  // Month ticks along the x-axis.
-  let xticks = "";
-  let lastMonth = -1;
-  for (let d = 0; d < days; d++) {
-    const dt = new Date(startMs + d * DAY_MS);
-    if (dt.getMonth() !== lastMonth) {
-      lastMonth = dt.getMonth();
-      if (d > 2 && d < days - 2)
-        xticks += `<text x="${x(d).toFixed(1)}" y="${H - 6}" class="spark-xlabel" text-anchor="middle">${dt.toLocaleDateString("en-US", { month: "short" })}</text>`;
-    }
-  }
+// ── Archive ──
 
-  // One smooth line per engine, in its own colour; plus a per-day value lookup
-  // (nearest smoothed point) the hover tooltip reads from. When an engine goes
-  // silent for a stretch, break the line rather than bridging the gap with a
-  // fabricated segment — a run of points more than GAP_DAYS apart (the ±3
-  // smoothing window: points never blended together shouldn't be joined) starts
-  // a new segment. Isolated points render as a dot so mid-gap islands stay
-  // visible instead of vanishing.
-  const GAP_DAYS = 3;
-  let lines = "";
-  const legend = [], lookup = {};
-  for (const src of ENGINES) {
-    const raw = trend.get(src);
-    const ser = smooth(raw, 3);
-    const segments = [];
-    for (const p of ser) {
-      const last = segments[segments.length - 1];
-      if (last && p.day - last[last.length - 1].day <= GAP_DAYS) last.push(p);
-      else segments.push([p]);
-    }
-    // Per-day value lookup the tooltip reads from. Fill only within a segment's
-    // coverage — points, plus linear interpolation between consecutive ones —
-    // and leave gap days null, so the tooltip reports a value exactly where a
-    // line/dot is drawn and nothing across a gap.
-    const arr = new Array(days).fill(null);
-    for (const seg of segments) {
-      for (let k = 0; k < seg.length; k++) {
-        const p = seg[k];
-        if (p.day >= 0 && p.day < days) arr[p.day] = p.mean;
-        if (k > 0) {
-          const a = seg[k - 1];
-          for (let d = a.day + 1; d < p.day; d++)
-            if (d >= 0 && d < days) arr[d] = a.mean + (p.mean - a.mean) * (d - a.day) / (p.day - a.day);
-        }
-      }
-    }
-    lookup[src] = arr;
-    if (!raw.length) continue;
-    legend.push({ src, last: raw[raw.length - 1].mean });
-    for (const seg of segments) {
-      if (seg.length >= 2)
-        lines += `<path d="${smoothPath(seg.map(p => ({ px: x(p.day), py: y(p.mean) })))}" fill="none" stroke="var(--${src}-text)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-      else
-        lines += `<circle cx="${x(seg[0].day).toFixed(1)}" cy="${y(seg[0].mean).toFixed(1)}" r="2" fill="var(--${src}-text)"/>`;
-    }
-    const lp = ser[ser.length - 1];
-    lines += `<circle cx="${x(lp.day).toFixed(1)}" cy="${y(lp.mean).toFixed(1)}" r="2.5" fill="var(--${src}-text)"/>`;
-  }
-
-  // Model-change markers — model.log's whole purpose: attribute mood shifts
-  // to model swaps. A dashed vertical line in the engine's colour on the day
-  // its model changed; details land in the hover tooltip for that day.
-  let markers = "";
-  const markerByDay = {};
-  for (const c of modelChanges || []) {
-    if (!ENGINES.includes(c.engine)) continue;
-    const t = tsMs(c.ts);
-    if (t < startMs || t > anchor + DAY_MS) continue;
-    const day = Math.max(0, Math.min(days - 1, Math.floor((t - startMs) / DAY_MS)));
-    (markerByDay[day] ??= []).push(c);
-    const mx = x(day).toFixed(1);
-    markers += `<line x1="${mx}" y1="${PT}" x2="${mx}" y2="${H - PB}" class="model-marker" stroke="var(--${c.engine}-text)"/>`;
-  }
-
-  const leg = legend.map(l =>
-    `<span class="trend-key"><i style="background:var(--${l.src}-text)"></i>${l.src} ${l.last > 0 ? "+" : ""}${l.last.toFixed(2)}</span>`).join("");
-
-  // Footer trend: change in the all-engine daily mean, last 30 vs prior 30 days.
-  const allByDay = new Map();
+function engineWords(haikus, src, n = 4) {
+  const words = h => h.lines.join(" ").toLowerCase().match(/[a-z']{4,}/g) || [];
+  const all = new Map(), mine = new Map();
+  let k = 0;
   for (const h of haikus) {
-    if (!h.source) continue;
-    const t = tsMs(h.timestamp);
-    if (t < startMs) continue;
-    const v = moodFn(h);
-    if (v == null) continue;
-    const d = Math.floor((t - startMs) / DAY_MS);
-    if (!allByDay.has(d)) allByDay.set(d, []);
-    allByDay.get(d).push(v);
+    const ws = words(h);
+    for (const w of ws) all.set(w, (all.get(w) || 0) + 1);
+    if (h.source === src) { k++; for (const w of ws) mine.set(w, (mine.get(w) || 0) + 1); }
   }
-  const dayMean = d => { const a = allByDay.get(d); return a ? a.reduce((s, v) => s + v, 0) / a.length : null; };
-  const windowMean = (lo, hi) => {
-    let s = 0, c = 0;
-    for (let d = lo; d < hi; d++) { const m = dayMean(d); if (m != null) { s += m; c++; } }
-    return c ? s / c : null;
-  };
-  const recent = windowMean(days - 30, days), prior = windowMean(days - 60, days - 30);
-  const foot = trendFoot(recent, prior);
-  const fmt = ms => new Date(ms).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-
-  // The model's caveats go in the footer, not the header: a longer header wraps the
-  // legend onto its own row, and the chart would jump every time the toggle flips.
-  const through = jev && jev.through ? ` through ${fmt(tsMs(jev.through))}` : "";
-  const toggle = jev && jev.scores ? `
-          <div class="mood-toggle" role="group" aria-label="Mood source">
-            <button type="button" data-source="lexicon" aria-pressed="${!useModel}">word list</button>
-            <button type="button" data-source="model" aria-pressed="${!!useModel}">model</button>
-          </div>` : "";
-  const sub = "cool below the line · warm above · shared −0.8…+0.8 scale"
-    + (useModel ? ` · model-scored${through} · <a href="experimental.html">how they differ</a>` : "");
-
-  el.innerHTML =
-    `<div class="chart-card">
-      <div class="chart-head">
-        <div><div class="chart-title">Sentiment</div><div class="chart-desc">daily mood · ${fmt(startMs)} – ${fmt(anchor)}</div>${toggle}</div>
-        <div class="trend-legend">${leg}</div>
-      </div>
-      <div class="chart-body">
-        <svg viewBox="0 0 ${W} ${H}" class="trend-chart">${grid}${xticks}${markers}${lines}
-          <line class="chart-cursor" x1="0" y1="${PT}" x2="0" y2="${H - PB}" style="display:none"/>
-        </svg>
-        <div class="chart-tip" hidden></div>
-      </div>
-      <div class="chart-foot"><div class="chart-foot-main">${foot}</div><div class="chart-foot-sub">${sub}</div></div>
-    </div>`;
-
-  // Hover tooltip + cursor. Map the pointer through the SVG's own rect and the
-  // viewBox scale — the same coordinate space the lines and cursor draw in — so
-  // the crosshair sits exactly on a data column, edges included. (A separately
-  // positioned overlay drifts because chart-body's padding offsets its frame.)
-  for (const b of el.querySelectorAll(".mood-toggle button")) {
-    b.addEventListener("click", () => {
-      const next = b.dataset.source;
-      try { localStorage.setItem(MOOD_SOURCE_KEY, next); } catch {}
-      renderTrend(haikus, modelChanges, jev, next);
-      // The card was rebuilt; put keyboard focus back on the button just pressed.
-      el.querySelector(`.mood-toggle [data-source="${next}"]`)?.focus();
-    });
-  }
-
-  const svg = el.querySelector(".trend-chart");
-  const cursor = el.querySelector(".chart-cursor");
-  const tip = el.querySelector(".chart-tip");
-  const body = el.querySelector(".chart-body");
-  // Read the value only where the line/dot is actually drawn (lookup is null
-  // through gaps), so the tooltip never shows an engine that has no data here.
-  const valAt = (src, day) => lookup[src][day];
-  body.addEventListener("pointermove", e => {
-    const sr = svg.getBoundingClientRect();
-    const vbx = (e.clientX - sr.left) / sr.width * W;          // pointer → viewBox x
-    const f = Math.max(0, Math.min(1, (vbx - PL) / (W - PL - PR)));
-    const day = Math.round(f * (days - 1));
-    const cx = x(day);                                         // snap to the data column
-    cursor.setAttribute("x1", cx); cursor.setAttribute("x2", cx);
-    cursor.style.display = "";
-    const rows = ENGINES.map(src => ({ src, v: valAt(src, day) }))
-      .filter(r => r.v != null)
-      .sort((a, b) => b.v - a.v)   // warmest provider on top
-      .map(r => `<div class="tip-row"><span class="tip-name"><i style="background:var(--${r.src}-text)"></i>${r.src}</span><b>${r.v > 0 ? "+" : ""}${r.v.toFixed(2)}</b></div>`)
-      .join("");
-    const marks = (markerByDay[day] || [])
-      .map(c => `<div class="tip-row tip-model"><span class="tip-name"><i style="background:var(--${c.engine}-text)"></i>${c.engine}</span><b>${esc(modelLabel(c.engine, c.from, c.from_effort))} → ${esc(modelLabel(c.engine, c.to, c.to_effort))}</b></div>`)
-      .join("");
-    tip.innerHTML = `<div class="tip-date">${fmt(startMs + day * DAY_MS)}</div>${rows}${marks}`;
-    tip.hidden = false;
-    const br = body.getBoundingClientRect();
-    const tw = tip.offsetWidth;
-    const cursorScreenX = sr.left + cx / W * sr.width;         // centre tip on the crosshair, not the raw pointer
-    tip.style.left = Math.max(0, Math.min(br.width - tw, cursorScreenX - br.left - tw / 2)) + "px";
-  });
-  body.addEventListener("pointerleave", () => { tip.hidden = true; cursor.style.display = "none"; });
+  if (!k) return [];
+  const share = k / haikus.length;
+  return [...mine].filter(([, c]) => c >= 12).map(([w, c]) => [w, c / all.get(w) / share])
+    .sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]);
 }
 
-function renderInsights(haikus, modelChanges) {
+function renderArchiveHead(haikus, s) {
+  const first = haikus[haikus.length - 1].date;
+  const n = haikus.length.toLocaleString("en");
+  const count = document.getElementById("haiku-count");
+  if (count) count.textContent = "archive · " + n + " haiku since " + first;
+  const since = new Date(first + "T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  const intro = document.getElementById("archive-intro");
+  if (intro) intro.innerHTML = "Three engines, <i>claude</i>, <i>codex</i> and <i>agy</i>, each write a haiku four times a day "
+    + "on a small computer on a shelf. Since " + since + " they have written " + n + ". Below: how each of them writes, "
+    + "how their mood drifts, every day as a square, and the full log.";
+  const table = document.getElementById("archive-stats");
+  if (!table) return;
+  const orig = Object.fromEntries(s.originality.map(o => [o.src, o.pct]));
+  const syl = Object.fromEntries(ENGINES.map(src => {
+    const es = haikus.filter(h => h.source === src);
+    return [src, es.length ? Math.round(100 * es.filter(is575).length / es.length) : 0];
+  }));
+  let t = '<thead><tr><th>Engine</th><th class="n">Haiku</th><th>Mood</th><th></th><th class="n">Never repeated</th><th class="n">Keeps 5-7-5</th><th>Its own words</th></tr></thead><tbody>';
+  for (const src of ENGINES) {
+    const es = haikus.filter(h => h.source === src);
+    if (!es.length) continue;
+    const sw = swatchOf(mean(es.map(moodOf)));
+    t += '<tr><td class="eng ink-' + src + '">' + src + '</td><td class="n">' + es.length.toLocaleString("en") + "</td><td>"
+      + scaleHTML(sw, "small") + '</td><td class="n">' + sw + " &middot; " + swatchWord(sw) + '</td><td class="n">' + orig[src]
+      + '%</td><td class="n">' + syl[src] + "%</td><td><i>" + esc(engineWords(haikus, src).join(", ")) + "</i></td></tr>";
+  }
+  table.innerHTML = t + "</tbody>";
+}
+
+const wrapWidth = () => {
+  const w = document.querySelector(".wrap");
+  return w ? w.clientWidth - (innerWidth <= 720 ? 44 : 80) : 900;
+};
+
+function renderField(haikus) {
+  const svg = document.getElementById("archive-field");
+  if (!svg) return;
+  const fw = Math.min(900, wrapWidth()), P = 7.5, perRow = Math.max(1, Math.floor(fw / P));
+  const chron = haikus.slice().reverse();
+  let f = "";
+  chron.forEach((h, i) => {
+    f += '<circle cx="' + ((i % perRow) * P + P / 2).toFixed(1) + '" cy="' + (Math.floor(i / perRow) * P + P / 2).toFixed(1)
+      + '" r="2.5" fill="var(--' + (h.source || "claude") + ')"/>';
+  });
+  svg.setAttribute("width", fw);
+  svg.setAttribute("height", Math.ceil(chron.length / perRow) * P + 2);
+  svg.innerHTML = f;
+  const days = new Set(haikus.map(h => h.date)).size;
+  document.getElementById("field-cap").textContent = days + " days · " + haikus.length.toLocaleString("en") + " dots";
+}
+
+// Observation sheet: a fine ruled grid straight on the paper, the 9 mood steps
+// as the y axis, one dot per engine per day (mean of the trailing 7 days),
+// each series named in its ink at its end, model swaps as dashed lines.
+function renderTrend(haikus, modelChanges) {
+  const el = document.getElementById("archive-trend");
+  if (!el || !haikus.length) return;
+  const mob = innerWidth <= 720;
+  const nd = mob ? 45 : 90;
+  const W = Math.min(900, wrapWidth()), H = mob ? 240 : 300, L = mob ? 40 : 64, R = mob ? 62 : 96, T = 14, B = 30;
+  const trend = moodTrend(haikus, nd + 6);   // 6 extra days feed the first window
+  const anchor = haikus.reduce((m, h) => Math.max(m, dateMs(h)), 0);
+  const startMs = anchor - (nd - 1) * DAY_MS;
+  const x = i => L + i * (W - L - R) / (nd - 1);
+  const y = v => T + (1 - (Math.max(-MOOD_SPAN, Math.min(MOOD_SPAN, v)) + MOOD_SPAN) / (2 * MOOD_SPAN)) * (H - T - B);
+  let c = "";
+  for (let i = 0; i < nd; i += 3)
+    c += '<line x1="' + x(i).toFixed(1) + '" x2="' + x(i).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--rule)" stroke-width=".5"/>';
+  for (let k = -6; k <= 6; k++) {
+    const yy = y(k / 10).toFixed(1);
+    c += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--rule)" stroke-width="' + (k === 0 ? 1.4 : k % 3 ? 0.5 : 1) + '"/>';
+  }
+  const band = (H - T - B) / 8;
+  for (let n = 1; n <= 9; n++) {
+    const yy = y(-MOOD_SPAN + (n - 1) * 2 * MOOD_SPAN / 8);
+    c += '<rect x="' + (L - 14) + '" y="' + (yy - band / 2).toFixed(1) + '" width="7" height="' + band.toFixed(1) + '" fill="var(--s' + n + ')"/>';
+    if (!mob || n % 2) c += '<text x="' + (L - 18) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end" font-size="8.5" fill="var(--muted)">' + n + "</text>";
+  }
+  for (let i = 0; i < nd; i++) {
+    const dt = new Date(startMs + i * DAY_MS);
+    if (dt.getUTCDate() === 1)
+      c += '<text x="' + x(i).toFixed(1) + '" y="' + (H - B + 16) + '" font-size="9" fill="var(--muted)" text-anchor="middle">'
+        + MONTH_NAMES[dt.getUTCMonth()].slice(0, 3).toLowerCase() + " 1</text>";
+  }
+  for (const ch of modelChanges || []) {
+    if (!ENGINES.includes(ch.engine)) continue;
+    const i = Math.floor((tsMs(ch.ts) - startMs) / DAY_MS);
+    if (i < 0 || i >= nd) continue;
+    c += '<line x1="' + x(i).toFixed(1) + '" x2="' + x(i).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--' + ch.engine
+      + ')" stroke-width=".8" stroke-dasharray="3 3"><title>' + esc(ch.engine + ": " + modelLabel(ch.engine, ch.from, ch.from_effort)
+      + " → " + modelLabel(ch.engine, ch.to, ch.to_effort)) + "</title></line>";
+  }
+  // Each series is named in its ink right after its last dot, inside the grid.
+  // Of a few spots around that dot, take the one that covers the fewest dots
+  // of the other series and no label already placed.
+  const series = {}, labs = [];
+  for (const src of ENGINES) {
+    const daily = trend.get(src);   // day 0 = startMs - 6 days
+    const pts = [];
+    for (let i = 0; i < nd; i++) {
+      const win = daily.filter(p => p.day >= i && p.day <= i + 6);
+      if (!win.length) continue;
+      const n = win.reduce((s, p) => s + p.n, 0);
+      pts.push([x(i), y(win.reduce((s, p) => s + p.mean * p.n, 0) / n), win.reduce((s, p) => s + p.mean * p.n, 0) / n]);
+    }
+    series[src] = pts;
+    for (const [px, py] of pts)
+      c += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (mob ? 1.6 : 1.9) + '" fill="var(--' + src + ')"/>';
+  }
+  const lw = mob ? 58 : 64, lh = 12;
+  const placed = [];
+  for (const src of ENGINES) {
+    const pts = series[src];
+    if (!pts.length) continue;
+    const [px, py, v] = pts[pts.length - 1];
+    const spots = [[px + 6, py - lh / 2], [px + 6, py - lh - 4], [px + 6, py + 4], [px - lw - 6, py - lh - 4], [px - lw - 6, py + 4]];
+    let best = null;
+    for (const [bx, by0] of spots) {
+      const bx2 = Math.min(Math.max(bx, L + 2), W - R + 40 - lw);
+      const by = Math.min(Math.max(by0, T), H - B - lh);
+      let cost = 0;
+      for (const o of ENGINES) if (o !== src)
+        for (const [qx, qy] of series[o]) if (qx > bx2 - 3 && qx < bx2 + lw + 3 && qy > by - 3 && qy < by + lh + 3) cost++;
+      for (const p of placed) if (bx2 < p.x + p.w && bx2 + lw > p.x && by < p.y + lh + 2 && by + lh + 2 > p.y) cost += 100;
+      if (!best || cost < best.cost) best = { x: bx2, y: by, w: lw, cost };
+    }
+    placed.push(best);
+    labs.push({ src, x: best.x, y: best.y + lh - 2, v });
+  }
+  for (const l of labs) {
+    const n = swatchOf(l.v), dx = mob ? 36 : 40;
+    c += '<text x="' + l.x.toFixed(1) + '" y="' + l.y.toFixed(1) + '" font-size="' + (mob ? 10 : 11) + '" fill="var(--' + l.src
+      + ')" font-family="Noto Serif, Georgia, serif" font-style="italic">' + l.src + "</text>"
+      + '<rect x="' + (l.x + dx).toFixed(1) + '" y="' + (l.y - 8).toFixed(1) + '" width="9" height="9" fill="var(--s' + n + ')"/>'
+      + '<text x="' + (l.x + dx + 12).toFixed(1) + '" y="' + l.y.toFixed(1) + '" font-size="9" fill="var(--muted)">' + n + "</text>";
+  }
+  el.innerHTML = '<svg width="' + W + '" height="' + H + '" style="display:block;max-width:100%" role="img" aria-label="Mood per engine, last '
+    + nd + ' days">' + c + "</svg>";
+  document.getElementById("trend-cap").textContent = "last " + nd + " days · 7-day mean";
+  const sc = document.getElementById("trend-scale");
+  if (sc) sc.innerHTML = scaleHTML(0);
+}
+
+function rippleSVG(monthHaikus) {
+  let s = '<svg width="58" height="40" viewBox="0 0 58 40" aria-hidden="true">';
+  [8, 16, 24, 32, 40].forEach((r, k) =>
+    s += '<path d="M0 ' + (40 - r) + " A" + r + " " + r + " 0 0 1 " + r + ' 40" fill="none" stroke="var(--s' + (1 + k * 2) + ')" stroke-width="1.6"/>');
+  ENGINES.forEach((src, k) => {
+    const a = monthHaikus.filter(h => h.source === src);
+    if (!a.length) return;
+    const ring = Math.round((swatchOf(mean(a.map(moodOf))) - 1) / 2);   // 0..4, cool inside
+    const r = 8 + ring * 8, ang = (25 + k * 22) * Math.PI / 180, rad = 1.4 + Math.sqrt(a.length) / 2.4;
+    s += '<circle cx="' + (r * Math.sin(ang)).toFixed(1) + '" cy="' + (40 - r * Math.cos(ang)).toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="var(--' + src + ')"/>';
+  });
+  return s + "</svg>";
+}
+
+function renderMonths(haikus, byDay) {
+  const el = document.getElementById("archive-months");
+  if (!el) return;
+  const keys = [...new Set(haikus.map(h => h.date.slice(0, 7)))].sort();
+  let out = "";
+  for (const key of keys) {
+    const [yy, mm] = key.split("-").map(Number);
+    const n = new Date(Date.UTC(yy, mm, 0)).getUTCDate();
+    const off = (new Date(Date.UTC(yy, mm - 1, 1)).getUTCDay() + 6) % 7;   // weeks start Monday
+    const mh = haikus.filter(h => h.date.startsWith(key));
+    let g = "";
+    for (let i = 0; i < off; i++) g += '<i class="x"></i>';
+    for (let d = 1; d <= n; d++) {
+      const k = key + "-" + String(d).padStart(2, "0");
+      const hs = byDay.get(k);
+      g += hs ? '<a href="#day-' + k + '" style="background:var(--s' + swatchOf(mean(hs.map(moodOf))) + ')" title="' + k + ", "
+          + hs.length + " haiku, mood " + swatchOf(mean(hs.map(moodOf))) + ' of 9" aria-label="' + k + '"></a>'
+        : '<i title="' + k + '"></i>';
+    }
+    out += '<div class="mon"><header><h3><a href="#mo-' + key + '">' + MONTH_NAMES[mm - 1] + '</a><small class="cap">' + yy + " &middot; " + mh.length
+      + "</small></h3>" + rippleSVG(mh) + '</header><div class="grid7">' + g + "</div></div>";
+  }
+  for (let i = 0; i < (4 - keys.length % 4) % 4; i++) out += '<div class="mon"></div>';
+  el.innerHTML = out;
+  const days = new Set(haikus.map(h => h.date)).size;
+  document.getElementById("days-cap").textContent = keys.length + " months · " + days + " days";
+}
+
+function renderLog(haikus) {
+  const el = document.getElementById("archive-content");
+  if (!el) return;
+  const seenDay = new Set();
+  let month = "", out = "";
+  for (const h of haikus) {
+    const key = h.date.slice(0, 7);
+    if (key !== month) {
+      month = key;
+      const [yy, mm] = key.split("-").map(Number);
+      out += '<h3 class="mh" id="mo-' + key + '">' + MONTH_NAMES[mm - 1] + " " + yy + "</h3>";
+    }
+    const id = seenDay.has(h.date) ? "" : (seenDay.add(h.date), ' id="day-' + h.date + '"');
+    const src = h.source || "claude";
+    out += '<div class="row"' + id + '><span class="mk bg-' + src + '"></span><span>' + h.date + "</span><span>" + utcTime(h)
+      + '</span><span class="ink-' + src + '">' + src + "</span><span>mood " + swatchOf(moodOf(h)) + '</span><a class="h" href="h/'
+      + slugOf(h) + '/">' + esc(h.lines.join("  /  ")) + "</a></div>";
+  }
+  el.innerHTML = out;
+  document.getElementById("log-cap").textContent = "all " + haikus.length.toLocaleString("en") + ", newest first";
+}
+
+function renderArchive(haikus, modelChanges) {
   if (!haikus.length) return;
   const s = computeStats(haikus);
-
-  const main = document.getElementById("main-insight");
-  if (main) {
-    const lines = heroLines(s);
-    const now = new Date();
-    const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-    main.textContent = lines[doy % lines.length];   // rotates daily over live insights
-  }
-
-  const strip = document.getElementById("archive-stats");
-  if (strip) {
-    const cells = [
-      `${s.uniqueWords} unique words · ${s.total} haikus`,
-      `most-loved image — ${s.topWord[0]}`,
-    ];
-    if (s.dist) {
-      cells.push(`claude’s world — ${s.dist.a.join(" · ")}`);
-      cells.push(`codex’s world — ${s.dist.b.join(" · ")}`);
-    }
-    if (s.ranked.length >= 2) {
-      const warming = s.originality.filter(o => o.n < MIN_ENGINE_HAIKUS);
-      cells.push(`originality — ${s.ranked.map(o => `${o.src} ${o.pct}%`).join(" · ")}`
-        + (warming.length ? ` (${warming.map(o => `${o.src} ${o.n}`).join(", ")} warming up)` : ""));
-    }
-    if (s.mood.length >= 2) {
-      cells.push(`mood (cool −1…+1 warm, 95% CI) — ${s.mood.map(m => `${m.src} ${m.score > 0 ? "+" : ""}${m.score}±${m.ci}`).join(" · ")}`);
-    }
-    if (s.syllable.length >= 2) {
-      cells.push(`5-7-5 discipline (estimated) — ${s.syllable.map(o => `${o.src} ${o.pct}%`).join(" · ")}`);
-    }
-    // Only note the basis when some haikus are still unattributed.
-    const note = s.dist && s.attributed < s.total
-      ? `<span class="stat-note">among ${s.attributed} attributed haikus</span>` : "";
-    strip.innerHTML = cells.map(c => `<span class="stat-cell">${c}</span>`).join("") + note;
-  }
-
+  const byDay = new Map();
+  for (const h of haikus) (byDay.get(h.date) || byDay.set(h.date, []).get(h.date)).push(h);
+  renderArchiveHead(haikus, s);
+  renderField(haikus);
   renderTrend(haikus, modelChanges);
-  if (document.getElementById("archive-trend"))
-    loadJev().then(jev => { if (jev) renderTrend(haikus, modelChanges, jev, storedMoodSource()); });
-}
-
-// Fit a whole cycle to ONE shared font size so every haiku in it matches.
-// Lines never wrap (CSS nowrap); we shrink all of them uniformly by the
-// worst-case column, so they stay on exactly three rows without overlapping.
-// Measure against each COLUMN's width — the inner block grows to the text,
-// so it can't be the reference.
-function fitCycle(cycle) {
-  const ps = cycle.querySelectorAll("p");
-  if (!ps.length) return;
-  ps.forEach(p => { p.style.fontSize = ""; });          // reset to CSS default
-  let scale = 1;
-  cycle.querySelectorAll(".pair-col").forEach(col => {
-    const cs = getComputedStyle(col);
-    const avail = col.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    if (avail <= 0) return;
-    col.querySelectorAll("p").forEach(p => {
-      if (p.scrollWidth > avail) scale = Math.min(scale, avail / p.scrollWidth);
-    });
+  renderMonths(haikus, byDay);
+  renderLog(haikus);
+  // A day linked from elsewhere (#day-…) only exists once the log is drawn.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  let w = innerWidth, t;
+  addEventListener("resize", () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      if (innerWidth === w) return;
+      w = innerWidth;
+      renderField(haikus);
+      renderTrend(haikus, modelChanges);
+    }, 150);
   });
-  if (scale < 1) {
-    const base = parseFloat(getComputedStyle(ps[0]).fontSize);
-    const size = Math.max(9, base * scale * 0.96);
-    ps.forEach(p => { p.style.fontSize = size + "px"; });
-  }
 }
 
-// Archive: every haiku gets ONE shared font size, whether the day had one
-// haiku or three. Multi-haiku days sit in narrow side-by-side columns, so find
-// the single worst-case overflow across the whole page (cycle columns are the
-// tightest) and shrink every entry — singles included — to that same size.
-function fitArchive() {
-  const content = document.getElementById("archive-content");
-  if (!content) return;
-  const ps = content.querySelectorAll(".haiku-entry p");
-  if (!ps.length) return;
-  ps.forEach(p => { p.style.fontSize = ""; });          // reset to CSS default
-  let scale = 1;
-  // Measure each line against its own column: a pair-col for multi-haiku days,
-  // the full-width entry for single-haiku days.
-  content.querySelectorAll(".haiku-entry:not(.haiku-entry-cycle), .haiku-entry-cycle .pair-col").forEach(col => {
-    const cs = getComputedStyle(col);
-    const avail = col.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    if (avail <= 0) return;
-    col.querySelectorAll("p").forEach(p => {
-      if (p.scrollWidth > avail) scale = Math.min(scale, avail / p.scrollWidth);
-    });
-  });
-  if (scale < 1) {
-    const base = parseFloat(getComputedStyle(ps[0]).fontSize);
-    const size = Math.max(9, base * scale * 0.96);
-    ps.forEach(p => { p.style.fontSize = size + "px"; });
-  }
-}
-
-// Main page fits each cycle on its own; the archive fits all days to one size.
-function fitCycles() {
-  document.querySelectorAll(".main-cycle").forEach(fitCycle);
-  fitArchive();
+function renderInsight(haikus) {
+  const main = document.getElementById("main-insight");
+  if (!main || !haikus.length) return;
+  const lines = heroLines(computeStats(haikus));
+  const now = new Date();
+  const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+  main.textContent = lines[doy % lines.length];   // rotates daily over live insights
 }
 
 // Bootstrap only in a browser; under node the pure helpers are require()d by
@@ -880,14 +649,8 @@ function fitCycles() {
 if (typeof window !== "undefined") (async () => {
   try {
     const [haikus, models] = await Promise.all([loadHaikus(), loadModels()]);
-    if (document.getElementById("main-content")) renderMain(haikus);
-    if (document.getElementById("archive-content")) { renderArchive(haikus); renderArchiveRails(haikus); }
-    renderInsights(haikus, models);
-    fitCycles();
-    // Re-fit once web fonts load — first pass measures with fallback metrics.
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCycles);
-    let t;
-    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fitCycles, 150); });
+    if (document.getElementById("main-content")) { renderMain(haikus); renderInsight(haikus); }
+    if (document.getElementById("archive-content")) renderArchive(haikus, models);
   } catch {
     const el = document.getElementById("main-content") || document.getElementById("archive-content");
     if (el) el.innerHTML = "<p>—</p>";
@@ -895,5 +658,6 @@ if (typeof window !== "undefined") (async () => {
 })();
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { esc, slugOf, formatDateShort, syllables, lineSyllables, is575, moodRaw, moodAgg, tokens, shortModel, modelLabel, trendFoot, moodTrend };
+  module.exports = { esc, slugOf, syllables, lineSyllables, is575, moodRaw, moodAgg, tokens, shortModel, modelLabel, moodTrend,
+    swatchOf, swatchWord, scaleHTML, groupCycle, dotCluster, engineWords, heroLines, computeStats };
 }

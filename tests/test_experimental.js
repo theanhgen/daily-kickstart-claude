@@ -33,7 +33,7 @@ test("renderBench escapes haiku text and shows effort, counts and silent models"
   assert.match(html, /1 of 3 answered · Sep 18, 06:00 UTC · 1 probed after 3 errors in a row/);
   // The latest run is folded away; the word cloud leads the page.
   assert.equal((html.match(/<details class="month-group bench-fold">/g) || []).length, 2);   // latest run + models
-  assert.match(html, /Models<\/span>\s*<span class="month-count">1 answered · last 14 days · 2 runs/);
+  assert.match(html, /The Models<\/span><\/h2>\s*<span class="month-count cap">1 answered · last 14 days · 2 runs/);
   assert.match(html, /title="reasoning effort">high</);
   assert.match(html, /<td class="num">2×<\/td>\s*<td class="num">2<\/td>/);   // used, answered
   assert.match(html, /1 more listed model never answered/);

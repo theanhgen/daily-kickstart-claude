@@ -1,7 +1,7 @@
 // Unit tests for site/main.js pure helpers (node --test tests/test_main.js).
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { esc, slugOf, syllables, lineSyllables, is575, shortModel, modelLabel, trendFoot, moodTrend } = require("../site/main.js");
+const { esc, slugOf, syllables, lineSyllables, is575, shortModel, modelLabel, moodTrend, swatchOf, swatchWord, dotCluster, heroLines, computeStats } = require("../site/main.js");
 
 test("esc neutralizes HTML in haiku content", () => {
   assert.equal(esc("<img src=x onerror=alert(1)>"), "&lt;img src=x onerror=alert(1)&gt;");
@@ -50,25 +50,6 @@ test("shortModel strips engine prefix and date suffix", () => {
 
 // A fork younger than ~60 days has no prior 30-day window; the footer used to
 // read "Mood warming +0.00 over the last 30 days ↗" off that missing window.
-test("trendFoot withholds a direction when a window has no data", () => {
-  for (const [recent, prior] of [[0.26, null], [null, 0.06], [null, null]]) {
-    const foot = trendFoot(recent, prior);
-    assert.match(foot, /Not enough history/);
-    assert.doesNotMatch(foot, /warming|cooling/);
-    assert.doesNotMatch(foot, /trend-icon/);       // no arrow to imply one
-  }
-});
-
-test("trendFoot reports the direction when both windows have data", () => {
-  const warm = trendFoot(0.221, 0.063);
-  assert.match(warm, /Mood warming \+0\.16 over the last 30 days/);
-  assert.match(warm, /trend-icon/);
-  const cool = trendFoot(0.063, 0.221);
-  assert.match(cool, /Mood cooling −0\.16 over the last 30 days/);
-  // A genuine zero delta is still a measurement, not missing history.
-  assert.match(trendFoot(0.1, 0.1), /Mood warming \+0\.00 over the last 30 days/);
-});
-
 test("modelLabel adds the effort only when model.log recorded one", () => {
   assert.equal(modelLabel("codex", "gpt-5.6-sol", "low"), "gpt-5.6-sol · low");
   assert.equal(modelLabel("claude", "claude-haiku-4-5-20251001", undefined), "haiku-4-5");
@@ -93,4 +74,40 @@ test("moodTrend defaults to the word-list scorer", () => {
   const haikus = [{ date: "2026-09-01", timestamp: "2026-09-01 06:00:00 UTC", source: "codex",
     lines: ["warm golden sun", "bright joy", "gentle light"] }];
   assert.ok(moodTrend(haikus, 3).get("codex")[0].mean > 0);
+});
+
+test("swatchOf maps the word-list score onto the 9-step cyanometer", () => {
+  assert.equal(swatchOf(0), 5);
+  assert.equal(swatchOf(-0.6), 1);
+  assert.equal(swatchOf(0.6), 9);
+  assert.equal(swatchOf(-1), 1);            // clamps past the span
+  assert.equal(swatchOf(1), 9);
+  assert.equal(swatchOf(0.15), 6);
+  assert.deepEqual([1, 3, 4, 6, 7, 9].map(swatchWord), ["cool", "cool", "even", "even", "warm", "warm"]);
+});
+
+test("hero lines give mood as a swatch step, never a signed decimal", () => {
+  const hs = [];
+  for (let i = 0; i < 40; i++) {
+    hs.push({ source: "claude", lines: ["warm sun bright gold", "soft light", "spring bloom"], timestamp: "2026-06-01 06:00:00 UTC", date: "2026-06-01" });
+    hs.push({ source: "codex", lines: ["cold snow dark night", "frost silence", "winter mist"], timestamp: "2026-06-01 06:00:01 UTC", date: "2026-06-01" });
+  }
+  const lines = heroLines(computeStats(hs));
+  const moodLines = lines.filter(l => /mood/i.test(l));
+  assert.ok(moodLines.length >= 2);
+  for (const l of moodLines) {
+    assert.match(l, /of 9/);
+    assert.doesNotMatch(l, /[+−-]\d\.\d/);
+  }
+});
+
+test("dotCluster joins every dot to the middle one in its own ink", () => {
+  const day = ["claude", "codex", "agy", "claude"].map((source, i) => ({ source, lines: ["a", "b", "c"], timestamp: `2026-06-01 0${i}:00:00 UTC` }));
+  const { svg, height } = dotCluster(day, day[1]);
+  assert.equal((svg.match(/<circle [^>]*r="5.5"/g) || []).length, 4);
+  assert.equal((svg.match(/<line /g) || []).length, 3);
+  assert.match(svg, /<line [^>]*stroke="var\(--codex\)"|<circle [^>]*r="9"[^>]*stroke="var\(--codex\)"/);
+  assert.equal((svg.match(/r="9"/g) || []).length, 1);   // the marked haiku
+  assert.ok(height > 0);
+  assert.deepEqual(dotCluster([]), { svg: "", height: 0 });
 });

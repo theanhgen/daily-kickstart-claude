@@ -106,8 +106,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: site/h
-          key: og-images-v2-${{ hashFiles('haiku.txt') }}
-          restore-keys: og-images-v2-
+          key: og-images-v3-${{ hashFiles('haiku.txt') }}
+          restore-keys: og-images-v3-
 
       - uses: actions/setup-python@v5
         with:

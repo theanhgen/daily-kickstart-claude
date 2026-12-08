@@ -11,23 +11,35 @@
   <link rel="alternate" type="application/atom+xml" title="Daily Haiku" href="feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="archive-layout">
-    <div class="archive-header">
-      <h1>Archive</h1>
-      <div class="archive-header-right">
-        <span class="haiku-count" id="haiku-count"></span>
-        <a class="nav-link" href="feed.xml">Feed</a>
-        <a class="nav-link" href="index.html">&#8592; Today</a>
-      </div>
+  <div class="wrap">
+    <div class="top">
+      <span class="cap" id="haiku-count">archive</span>
+      <nav><a class="textlink" href="experimental.html">Experimental</a><a class="textlink" href="feed.xml">Feed</a><a class="textlink" href="index.html">Back to today</a></nav>
     </div>
-    <div id="archive-stats" class="stats-strip"></div>
-    <div id="archive-trend" class="trend"></div>
-    <div id="archive-content"></div>
-    <nav class="rails" id="archive-rails" aria-hidden="true"></nav>
+    <h1 class="t">An almanac of<span>daily haiku</span></h1>
+    <p class="intro" id="archive-intro"></p>
+    <div class="scroll"><table class="sheet" id="archive-stats"></table></div>
+
+    <h2>Every haiku, one dot</h2><span class="cap" id="field-cap"></span>
+    <span class="note">Read left to right, row by row, from the first haiku to the last.</span>
+    <svg id="archive-field" style="display:block;max-width:100%" role="img" aria-label="Every haiku as a dot in its engine's colour, oldest first"></svg>
+
+    <h2>How the mood drifts</h2><span class="cap" id="trend-cap"></span>
+    <span class="note">One dot per engine per day, each the mean of the week before it. Dashed lines mark the days an engine changed model.</span>
+    <div id="archive-trend"></div>
+    <div class="scalebig"><span class="cap">cool</span><div id="trend-scale"></div><span class="cap">warm</span></div>
+
+    <h2>Days</h2><span class="cap" id="days-cap"></span>
+    <span class="note">Each square is a day, coloured by its mood; tap one to find it in the log. In the ripple beside each month, the rings run from cool (inside, blue) to warm (outside, amber); each engine is a dot on the ring of its mood that month, bigger for more haiku.</span>
+    <div class="months" id="archive-months"></div>
+
+    <h2>The log</h2><span class="cap" id="log-cap"></span>
+    <span class="note">Every haiku, newest first. Each line opens its own page.</span>
+    <div class="log" id="archive-content"></div>
   </div>
   <script src="main.js"></script>
   <script src="webmcp.js" defer></script>

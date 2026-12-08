@@ -320,5 +320,27 @@ class ModelChangeEffortTest(ModelChangePlaceholderTest):
                          [("gpt-5.6-sol", "gpt-6-astra", "low", "low")])
 
 
+class MoodTest(unittest.TestCase):
+    """mood_score/swatch_of mirror moodRaw/swatchOf in site/main.js."""
+
+    def test_lexicon_is_read_from_main_js(self):
+        warm, cool, neg, k = bs._mood_lexicon()
+        self.assertIn("dawn", warm)
+        self.assertIn("frost", cool)
+        self.assertIn("never", neg)
+        self.assertEqual(k, 2)
+
+    def test_scores_match_main_js(self):
+        # Values from node: require('./site/main.js').moodRaw({lines}).score
+        self.assertAlmostEqual(bs.mood_score(["Soft snow falls at dusk", "Quiet pines hold winter light",
+                                              "Night breathes cold and still"]), -4 / 12)
+        self.assertEqual(bs.mood_score(["one two", "three", "four"]), 0.0)
+        self.assertAlmostEqual(bs.mood_score(["not cold", "warm sun", ""]), 3 / 5)   # negation flips
+
+    def test_swatch_steps(self):
+        self.assertEqual([bs.swatch_of(v) for v in (-1, -0.6, -0.3, 0, 0.15, 0.6, 1)], [1, 1, 3, 5, 6, 9, 9])
+        self.assertEqual([bs.swatch_word(n) for n in (3, 4, 6, 7)], ["cool", "even", "even", "warm"])
+
+
 if __name__ == "__main__":
     unittest.main()
