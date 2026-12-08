@@ -22,6 +22,7 @@ SITE_DIR = os.path.join(PROJECT_DIR, "site")
 OUTPUT_FILE = os.path.join(SITE_DIR, "haiku.json")
 MODELS_FILE = os.path.join(SITE_DIR, "models.json")
 FEED_FILE = os.path.join(SITE_DIR, "feed.xml")
+SITEMAP_FILE = os.path.join(SITE_DIR, "sitemap.xml")
 INDEX_FILE = os.path.join(SITE_DIR, "index.html")
 SHARE_DIR = os.path.join(SITE_DIR, "h")
 
@@ -376,6 +377,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{img}">
+<script type="application/ld+json">{jsonld}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap">
@@ -400,6 +402,27 @@ PAGE = """<!DOCTYPE html>
 """
 
 
+def haiku_jsonld(h, url, img):
+    """schema.org data for one haiku page, so search engines can read it as a
+    poem with a date and a maker rather than a page of three short lines."""
+    src = h["source"] or "claude"
+    data = {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "genre": "haiku",
+        "name": h["lines"][0],
+        "text": "\n".join(h["lines"]),
+        "inLanguage": "en",
+        "datePublished": rfc3339(h["timestamp"]),
+        "url": url,
+        "image": img,
+        "creator": {"@type": "SoftwareApplication", "name": src},
+        "isPartOf": {"@type": "WebSite", "name": "Daily Haiku", "url": f"{SITE_URL}/"},
+    }
+    # "</" inside a <script> would end it early; JSON allows "<\/" for it.
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
 def write_permalink(h, fonts, day=None):
     """day: every haiku written on h's date, newest first (for the dots)."""
     day = day or [h]
@@ -410,9 +433,11 @@ def write_permalink(h, fonts, day=None):
     url = f"{SITE_URL}/h/{s}/"
     img = f"{url}og.png"
     desc = html.escape(" / ".join(h["lines"]), quote=True)
+    title = f"“{h['lines'][0]}” — a haiku by {src}, {pretty_date(h['date'])}"
     lines_html = "".join(f"<p>{html.escape(l, quote=True)}</p>" for l in h["lines"])
     page = PAGE.format(
-        title=html.escape(f"A haiku by {src}", quote=True),
+        title=html.escape(title, quote=True),
+        jsonld=haiku_jsonld(h, url, img),
         desc=desc, url=url, img=img, site=SITE_URL,
         date=html.escape(pretty_date(h["date"]), quote=True),
         lines=lines_html, src=src, day=h["date"], time=h["timestamp"][11:16], day_n=len(day),
@@ -469,6 +494,28 @@ def build_feed(haikus):
         + "\n".join(entries) + "\n</feed>\n")
 
 
+# ── Sitemap ──
+
+SITEMAP_PAGES = ("", "archive.html", "experimental.html")
+
+
+def build_sitemap(haikus):
+    """Every page a search engine should know about: the three top pages plus
+    one permalink per haiku. Submit {SITE_URL}/sitemap.xml in Search Console
+    and Bing Webmaster Tools: a robots.txt under the project path is never read."""
+    latest = haikus[0]["date"] if haikus else None
+    urls = []
+    for p in SITEMAP_PAGES:
+        lastmod = f"<lastmod>{latest}</lastmod>" if latest else ""
+        urls.append(f"<url><loc>{html.escape(f'{SITE_URL}/{p}')}</loc>{lastmod}</url>")
+    for h in haikus:
+        urls.append(f"<url><loc>{html.escape(f'{SITE_URL}/h/{slug(h)}/')}</loc>"
+                    f"<lastmod>{h['date']}</lastmod></url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "\n".join(urls) + "\n</urlset>\n")
+
+
 # ── Main ──
 
 def set_meta(page, attr, key, value):
@@ -491,6 +538,10 @@ def main(inject_og=True):
     with open(FEED_FILE, "w") as f:
         f.write(build_feed(haikus))
     print(f"Built Atom feed ({min(len(haikus), FEED_SIZE)} entries) -> {FEED_FILE}")
+
+    with open(SITEMAP_FILE, "w") as f:
+        f.write(build_sitemap(haikus))
+    print(f"Built sitemap ({len(haikus) + len(SITEMAP_PAGES)} urls) -> {SITEMAP_FILE}")
 
     # An empty archive is legitimate — a fresh fork or a clone before the first
     # run has no haikus yet — and the JSON/feed written above are already valid

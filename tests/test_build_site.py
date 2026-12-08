@@ -341,6 +341,32 @@ class MoodTest(unittest.TestCase):
         self.assertEqual([bs.swatch_of(v) for v in (-1, -0.6, -0.3, 0, 0.15, 0.6, 1)], [1, 1, 3, 5, 6, 9, 9])
         self.assertEqual([bs.swatch_word(n) for n in (3, 4, 6, 7)], ["cool", "even", "even", "warm"])
 
+class SeoTest(unittest.TestCase):
+    H = {"timestamp": "2026-06-01 06:00:01 UTC", "date": "2026-06-01",
+         "source": "codex", "lines": ["one </script>", "two", "three"]}
+
+    def test_sitemap_lists_top_pages_and_permalinks(self):
+        import xml.etree.ElementTree as ET
+        root = ET.fromstring(bs.build_sitemap([self.H]))
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locs = [e.text for e in root.findall("s:url/s:loc", ns)]
+        self.assertIn(f"{bs.SITE_URL}/", locs)
+        self.assertIn(f"{bs.SITE_URL}/archive.html", locs)
+        self.assertIn(f"{bs.SITE_URL}/h/20260601-060001-codex/", locs)
+        self.assertEqual(len(locs), 4)
+
+    def test_empty_sitemap_still_valid(self):
+        import xml.etree.ElementTree as ET
+        ET.fromstring(bs.build_sitemap([]))
+
+    def test_jsonld_is_parseable_and_cannot_close_script(self):
+        out = bs.haiku_jsonld(self.H, "u", "i")
+        self.assertNotIn("</", out)
+        data = json.loads(out)
+        self.assertEqual(data["text"], "one </script>\ntwo\nthree")
+        self.assertEqual(data["creator"]["name"], "codex")
+        self.assertEqual(data["datePublished"], "2026-06-01T06:00:01Z")
+
 
 if __name__ == "__main__":
     unittest.main()

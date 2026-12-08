@@ -41,5 +41,6 @@ site/haiku.json
 site/models.json
 site/free-models.json
 site/feed.xml
+site/sitemap.xml
 site/h/
 .agent-context/

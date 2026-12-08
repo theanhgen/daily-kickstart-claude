@@ -157,7 +157,7 @@ jobs:
         run: |
           base="${PAGE_URL%/}"
           files=(index.html)
-          for f in haiku.json models.json feed.xml mood-jev.json mood-bench.json free-models.json; do
+          for f in haiku.json models.json feed.xml sitemap.xml mood-jev.json mood-bench.json free-models.json; do
             [ -f "site/$f" ] && files+=("$f")
           done
           missing=()
