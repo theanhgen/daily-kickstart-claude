@@ -1,0 +1,222 @@
+{
+  "project": "daily-kickstart",
+  "board": "https://claude.ai/artifact/MpD8UFxwuMVG9qsStoy4XS",
+  "picked": "2026-12-08",
+  "status": "confirmed",
+  "draft_by": "agent 2026-12-08 from the owner's round 1 picks and the board's reasons; owner to confirm or rewrite the checks",
+  "surfaces": [
+    "home",
+    "archive",
+    "all"
+  ],
+  "picks": [
+    {
+      "id": 14266081,
+      "name": "December / little cup",
+      "applies_to": "home: haiku",
+      "replaces": "one haiku in DM Serif Display italic up to 1.9rem, every line centred",
+      "take": "One short poem with a plain serif heading and silence around it; verse small, in a book roman.",
+      "must": [
+        "the haiku is set in a book serif roman (upright, not italic), at most about 1.4x the body text size",
+        "the three lines are left-aligned to one edge as a block (the block itself may sit near the middle of the page)",
+        "a short heading in the same serif sits above the verse (the date), heavier or slightly larger than the verse",
+        "the area around the poem is empty: no rules, badges or links within the poem block"
+      ],
+      "must_not": [
+        "the verse in DM Serif Display or any display italic",
+        "each line centred on its own"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/14266081.jpg"
+    },
+    {
+      "id": 38782886,
+      "name": "At a Waterfall, Reykjavik",
+      "applies_to": "home: byline",
+      "replaces": "engine shown as a small bordered mono badge (agy) under a coloured rule",
+      "take": "Title, then a letterspaced byline, then the verse: hierarchy by spacing.",
+      "must": [
+        "the engine name appears as a letterspaced serif byline between the heading and the verse",
+        "clear vertical gaps separate heading, byline and verse"
+      ],
+      "must_not": [
+        "a bordered or filled badge box around the engine name"
+      ],
+      "open": [
+        "tinted paper background or plain paper"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/38782886.webp"
+    },
+    {
+      "id": 721152,
+      "name": "Dots facing the poem",
+      "applies_to": "home: engine mark",
+      "replaces": "the short coloured rule under the haiku",
+      "take": "One small cluster of solid dots as the only ornament, in the engine inks.",
+      "must": [
+        "a small cluster of solid round dots sits apart from the verse block (in the margin or facing space); the cluster is the only ornament",
+        "the dots are in engine ink colours",
+        "each dot is joined to the dot nearest the middle of the cluster by a thin line in that dot's own ink (owner's call, 2026-12-08)"
+      ],
+      "must_not": [
+        "a coloured rule or line ornament under the haiku"
+      ],
+      "open": [
+        "what the dots encode (today's haiku per engine, the cycle of the day)"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/721152.png",
+      "owner_notes": [
+        "2026-12-08: owner asked for thin lines connecting the dots to the middle dot, in the colour of each dot"
+      ]
+    },
+    {
+      "id": 5185443,
+      "name": "Connection is completed. 01:50",
+      "applies_to": "all: machine captions",
+      "replaces": "uppercase tracked mono labels (DECEMBER 6, 2026 / ARCHIVE) and a mono prose insight sentence",
+      "take": "Machine data as small, widely letterspaced mono captions in sentence case, with a time.",
+      "must": [
+        "times and machine data (time written, engine, counts) are set as small, widely letterspaced mono captions in sentence or lower case",
+        "each poem shown carries its generation time as such a caption (e.g. 20:02 UTC)"
+      ],
+      "must_not": [
+        "prose sentences (the mood insight, intros) set in mono",
+        "uppercase tracked mono used for headings or navigation"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/5185443.png"
+    },
+    {
+      "id": 25824272,
+      "name": "Small Seasons guide",
+      "applies_to": "archive: header",
+      "replaces": "mono ARCHIVE header, 5 lines of dense mono stats",
+      "take": "Short serif title with a coloured second line, a serif intro paragraph, then a plain table.",
+      "must": [
+        "the archive opens with a short serif title, its second line in one accent ink, followed by space and a serif intro paragraph",
+        "per-engine figures are a plain serif table with small bold column headings and hairline rows, no boxes"
+      ],
+      "must_not": [
+        "lines of dense mono statistics at the top of the page"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/25824272.png"
+    },
+    {
+      "id": 13228059,
+      "name": "Tableau Muet (1834)",
+      "applies_to": "archive: calendar",
+      "replaces": "month groups shown only as vertical lists of haiku entries, plus a side scroll rail",
+      "take": "Each month a panel of square day cells, filled with flat colour; empty days stay paper.",
+      "must": [
+        "each month is a panel of square cells, one cell per day, in a week grid",
+        "each day's cell is filled with one flat colour from that day's data; days without haiku stay blank paper",
+        "month panels sit side by side in a grid, framed by thin dark rules"
+      ],
+      "must_not": [
+        "a month shown only as a vertical list of entries"
+      ],
+      "open": [
+        "what the fill encodes (mood swatch of the day, or leading engine)",
+        "whether the entry lists stay under the calendar"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/13228059.jpg"
+    },
+    {
+      "id": 11029872,
+      "name": "Crosstab printout",
+      "applies_to": "archive: haiku log",
+      "replaces": "list entries: small italic haiku, date, bordered badge, score",
+      "take": "The list of haiku as a continuous printout with ink marks over it.",
+      "must": [
+        "the haiku list reads as a continuous printout: aligned mono columns (date, time, engine, mood) on a faintly ruled ground",
+        "each row carries a small coloured ink mark for its engine, laid over the printout"
+      ],
+      "must_not": [
+        "bordered badge boxes for engines in the list"
+      ],
+      "open": [
+        "haiku text in serif or mono inside the printout"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/11029872.jpg"
+    },
+    {
+      "id": 8768437,
+      "name": "Plotted ink dots",
+      "applies_to": "all: engine colours",
+      "replaces": "web colours claude #a95322 / codex #2a7d62 / agy #4f5bd5 with tinted badge backgrounds",
+      "take": "Engine colours as printing inks on warm paper; many haiku read as a dense field of ink dots.",
+      "must": [
+        "the three engine colours read as flat printing inks (vermilion, teal, ultramarine family) on a warm paper ground",
+        "where all haiku are shown together they appear as a dense field of small ink dots, one per haiku"
+      ],
+      "must_not": [
+        "pale tinted backgrounds behind engine names"
+      ],
+      "open": [
+        "exact hues"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/8768437.jpg"
+    },
+    {
+      "id": 1404172,
+      "name": "Ripple frames",
+      "applies_to": "archive: month mark",
+      "replaces": "nothing: new",
+      "take": "The same small ripple diagram repeated per period, its dots shifting: small multiples, and the pond.",
+      "must": [
+        "each month carries the same small diagram of concentric arcs (ripples), drawn in thin lines",
+        "solid dots on the arcs change from month to month with the data"
+      ],
+      "open": [
+        "what dot position and size encode"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/1404172.jpg"
+    },
+    {
+      "id": 17730281,
+      "name": "Observation sheet",
+      "applies_to": "archive: mood chart",
+      "replaces": "rounded grey card with shadow holding the sentiment chart",
+      "take": "The mood chart as an observer's sheet: fine ruled grid, small labels, directly on paper.",
+      "must": [
+        "the mood chart sits directly on the page ground on a fine ruled grid with small axis labels",
+        "series labels are written next to the lines inside the plot, not in a legend box"
+      ],
+      "must_not": [
+        "a rounded card, shadow or tinted panel around the chart"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/17730281.jpg"
+    },
+    {
+      "id": 6140687,
+      "name": "Dotted plotted lines",
+      "applies_to": "archive: mood lines",
+      "replaces": "smooth continuous SVG curves",
+      "take": "Each series plotted as separate dots along faint ruled lines.",
+      "must": [
+        "each engine's mood series is drawn as a line of separate dots, one per day"
+      ],
+      "must_not": [
+        "smooth continuous strokes for the mood series"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/6140687.jpg"
+    },
+    {
+      "id": 4408551,
+      "name": "Cyanometer",
+      "applies_to": "all: mood score",
+      "replaces": "mood shown only as a signed number (−0.33)",
+      "take": "Mood as a graded series of numbered swatches, cool to warm, that a reading is matched against.",
+      "must": [
+        "the mood scale is a row (or ring) of graded, numbered colour swatches from cool to warm",
+        "a haiku's or day's mood is shown by marking its swatch on that scale"
+      ],
+      "must_not": [
+        "mood given only as a signed decimal number"
+      ],
+      "open": [
+        "swatch hues and how many steps"
+      ],
+      "image": "/Users/nguyentheanh/.cache/arena-research/daily-kickstart-20261208/board/img/4408551.jpg"
+    }
+  ],
+  "confirmed": "2026-12-08"
+}
