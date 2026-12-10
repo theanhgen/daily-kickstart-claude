@@ -96,9 +96,41 @@ load_notify_config() {
     fi
 }
 
+# Run a command without the project lock's fd. Bash `exec {fd}>` fds are
+# not close-on-exec, so anything a command leaves running (a CLI helper, a
+# grandchild that outlives the timeout: --foreground signals only the direct
+# child, or a detached `git gc --auto`) would inherit the fd and keep holding
+# the flock after this script exits, refusing every later run as already
+# running.
+without_lock_fd() {
+    if [ -n "$LOCK_FD" ]; then
+        (
+            eval "exec ${LOCK_FD}>&-"
+            # shellcheck disable=SC2030  # local to this subshell on purpose
+            LOCK_FD=""
+            "$@"
+        )
+    else
+        "$@"
+    fi
+}
+
+# git commit/rebase/stash can start a detached `git gc --auto`; keep the lock
+# fd out of it like any other child.
+git() {
+    without_lock_fd command git "$@"
+}
+
 run_with_timeout() {
     local seconds="$1"
     shift
+
+    # Run the command without the project lock's fd: see without_lock_fd.
+    # shellcheck disable=SC2031  # without_lock_fd clears it in a subshell
+    if [ -n "$LOCK_FD" ]; then
+        without_lock_fd run_with_timeout "$seconds" "$@"
+        return
+    fi
 
     if command -v timeout > /dev/null 2>&1; then
         timeout --foreground "${seconds}s" "$@"

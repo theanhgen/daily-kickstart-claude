@@ -121,6 +121,13 @@ case "$mode" in
         printf 'stubbed claude failure\n' >&2
         exit 1
         ;;
+    hangwithchild)
+        # Starts a helper that outlives the CLI, then hangs until the
+        # timeout kills the CLI itself (but not the helper).
+        sleep 30 > /dev/null 2>&1 &
+        printf '%s\n' "$!" > "$CLAUDE_STUB_CHILD_PID"
+        wait
+        ;;
     authfail)
         # Mirrors the real CLI's auth-failure shape: empty stderr, the
         # actual reason buried in the JSON on stdout.
@@ -525,6 +532,94 @@ test_run_with_timeout_without_gnu_timeout() {
     RUN_STATUS=$?
     set -e
     assert_eq "124" "$RUN_STATUS" "portable timeout should stop a hanging child"
+}
+
+test_timed_out_cli_child_does_not_hold_lock() {
+    local project_dir
+    local run_path="$PATH"
+
+    project_dir="$(setup_project)"
+    trap "kill \"\$(cat '$project_dir/child.pid' 2> /dev/null)\" 2> /dev/null || true; rm -rf '$project_dir'" EXIT
+
+    # The bug needs the flock backend. flock(1) is Linux-only, so elsewhere
+    # stand in a shim with its `flock -n FD` semantics: the lock belongs to
+    # the open file, which the shell that passed FD keeps holding.
+    if ! command -v flock > /dev/null 2>&1; then
+        if [ "${BASH_VERSINFO[0]}" -lt 4 ]; then
+            printf 'note: no flock and bash %s cannot open {fd}; not checked\n' "$BASH_VERSION" >&2
+            return 0
+        fi
+        mkdir -p "$project_dir/flock-shim"
+        cat > "$project_dir/flock-shim/flock" <<'EOF'
+#!/usr/bin/env bash
+exec python3 -c 'import fcntl, sys; fcntl.flock(int(sys.argv[1]), fcntl.LOCK_EX | fcntl.LOCK_NB)' "${@: -1}" 2> /dev/null
+EOF
+        chmod +x "$project_dir/flock-shim/flock"
+        run_path="$project_dir/flock-shim:$PATH"
+    fi
+
+    run_generate "$project_dir" PATH="$run_path" GENERATE_STUB_MODE=hangwithchild \
+        CLAUDE_TIMEOUT_SECONDS=1 CLAUDE_STUB_CHILD_PID="$project_dir/child.pid"
+    assert_eq "1" "$RUN_STATUS" "the hanging claude should time out"
+    assert_match '^[0-9]+$' "$(cat "$project_dir/child.pid")" "the stub should have started a helper"
+    kill -0 "$(cat "$project_dir/child.pid")" 2> /dev/null \
+        || assert_eq "running" "gone" "the helper should outlive the timed-out CLI"
+
+    run_generate "$project_dir" PATH="$run_path"
+    assert_eq "0" "$RUN_STATUS" "a child left by a timed-out CLI must not hold the run lock: $RUN_OUTPUT"
+}
+
+test_git_child_does_not_hold_lock() {
+    local project_dir
+    local run_path
+
+    project_dir="$(setup_project)"
+    trap "kill \"\$(cat '$project_dir/child.pid' 2> /dev/null)\" 2> /dev/null || true; rm -rf '$project_dir'" EXIT
+
+    # A stub git that leaves a detached child behind, like `git gc --auto`.
+    mkdir -p "$project_dir/git-stub"
+    cat > "$project_dir/git-stub/git" <<'EOF'
+#!/usr/bin/env bash
+sleep 30 > /dev/null 2>&1 &
+printf '%s\n' "$!" > "$GIT_STUB_CHILD_PID"
+EOF
+    chmod +x "$project_dir/git-stub/git"
+    run_path="$project_dir/git-stub:$PATH"
+
+    if ! command -v flock > /dev/null 2>&1; then
+        if [ "${BASH_VERSINFO[0]}" -lt 4 ]; then
+            printf 'note: no flock and bash %s cannot open {fd}; not checked\n' "$BASH_VERSION" >&2
+            return 0
+        fi
+        mkdir -p "$project_dir/flock-shim"
+        cat > "$project_dir/flock-shim/flock" <<'EOF'
+#!/usr/bin/env bash
+exec python3 -c 'import fcntl, sys; fcntl.flock(int(sys.argv[1]), fcntl.LOCK_EX | fcntl.LOCK_NB)' "${@: -1}" 2> /dev/null
+EOF
+        chmod +x "$project_dir/flock-shim/flock"
+        run_path="$project_dir/flock-shim:$run_path"
+    fi
+
+    set +e
+    # The inner scripts must receive $1 from bash -c, not expand it here.
+    # shellcheck disable=SC2016
+    RUN_OUTPUT="$(env PATH="$run_path" LOCK_FILE="$project_dir/.runtime/kickstart.lock" \
+        GIT_STUB_CHILD_PID="$project_dir/child.pid" \
+        bash -c '. "$1/scripts/lib.sh"; mkdir -p "$(dirname "$LOCK_FILE")"; acquire_project_lock || exit 3; git commit -q; release_project_lock' \
+        bash "$project_dir" 2>&1)"
+    RUN_STATUS=$?
+    set -e
+    assert_eq "0" "$RUN_STATUS" "the first run should take the lock: $RUN_OUTPUT"
+    kill -0 "$(cat "$project_dir/child.pid")" 2> /dev/null \
+        || assert_eq "running" "gone" "the git child should outlive its parent"
+
+    set +e
+    # shellcheck disable=SC2016
+    RUN_OUTPUT="$(env PATH="$run_path" LOCK_FILE="$project_dir/.runtime/kickstart.lock" \
+        bash -c '. "$1/scripts/lib.sh"; acquire_project_lock' bash "$project_dir" 2>&1)"
+    RUN_STATUS=$?
+    set -e
+    assert_eq "0" "$RUN_STATUS" "a child left by git must not hold the run lock: $RUN_OUTPUT"
 }
 
 test_agy_unauthenticated() {
@@ -1152,6 +1247,8 @@ main() {
     run_test test_weekly_push_index_lock_alerts
     run_test test_weekly_push_commits_and_pushes
     run_test test_run_with_timeout_without_gnu_timeout
+    run_test test_timed_out_cli_child_does_not_hold_lock
+    run_test test_git_child_does_not_hold_lock
 
     printf '\nTest summary: %d passed, %d failed\n' "$PASS_COUNT" "$FAIL_COUNT"
 
