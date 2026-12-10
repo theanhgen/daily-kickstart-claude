@@ -100,6 +100,20 @@ run_with_timeout() {
     local seconds="$1"
     shift
 
+    # Run the command without the project lock's fd. Bash `exec {fd}>` fds
+    # are not close-on-exec, so anything the command leaves running (a CLI
+    # helper, or a grandchild that outlives the timeout: --foreground signals
+    # only the direct child) would inherit the fd and keep holding the flock
+    # after this script exits, refusing every later run as already running.
+    if [ -n "$LOCK_FD" ]; then
+        (
+            eval "exec ${LOCK_FD}>&-"
+            LOCK_FD=""
+            run_with_timeout "$seconds" "$@"
+        )
+        return
+    fi
+
     if command -v timeout > /dev/null 2>&1; then
         timeout --foreground "${seconds}s" "$@"
     elif command -v gtimeout > /dev/null 2>&1; then
