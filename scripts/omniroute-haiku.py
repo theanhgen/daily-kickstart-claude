@@ -83,6 +83,10 @@ RETRYABLE = re.compile(r"\b(429|503)\b|rate.?limit|too many requests|admission",
 DEAD_AFTER = 3
 DEAD_LOOKBACK = 12            # attempts read per model before rate limits are dropped
 PROBE_TIMEOUT_S = 20
+# A probed model that has answered at least once gets the full CALL_TIMEOUT_S. On 20s a
+# model that is merely slow times out on every probe and stays demoted for good: on
+# 2026-12-10, 397 of the 2,696 answers from such models took longer than 20s (#53). Ids
+# that never answered keep the short probe, so they still cannot stretch the run.
 RATE_LIMITED = re.compile(r"\b429\b|rate.?limit|too many requests|quota", re.I)
 # OmniRoute serves effort variants as separate ids (gemini-3.7-flash-high); nothing is
 # requested on top, so the id is the whole record. Checked before a ":free" tag.
@@ -296,8 +300,9 @@ def call_model(entry, system, user, timeout=CALL_TIMEOUT_S):
 
 
 def call_with_retry(entry, system, user, probe=False):
-    if probe:   # presumed dead: one short call, no waiting on a retry it will fail anyway
-        return call_model(entry, system, user, timeout=PROBE_TIMEOUT_S) | {"attempts": 1}
+    if probe:   # presumed dead: one call, no waiting on a retry it will fail anyway
+        timeout = entry.get("probe_timeout", PROBE_TIMEOUT_S)
+        return call_model(entry, system, user, timeout=timeout) | {"attempts": 1}
     wait = RETRY_WAIT_S.get(entry["provider"], DEFAULT_RETRY_WAIT_S)
     for attempt in range(1, MAX_RETRIES + 2):
         row = call_model(entry, system, user)
@@ -344,7 +349,12 @@ def split_probes(db, roster):
         tried = [status for status, error in recent
                  if not (status == "error" and RATE_LIMITED.search(error or ""))]
         dead = len(tried) >= DEAD_AFTER and all(s == "error" for s in tried[:DEAD_AFTER])
-        (probes if dead else normal).append(entry)
+        if not dead:
+            normal.append(entry)
+            continue
+        answered = db.execute("SELECT 1 FROM attempts WHERE model = ? AND status = 'ok' LIMIT 1",
+                              (entry["id"],)).fetchone()
+        probes.append(entry | {"probe_timeout": CALL_TIMEOUT_S if answered else PROBE_TIMEOUT_S})
     return normal, probes
 
 
@@ -612,8 +622,9 @@ def main():
         roster, probes = split_probes(db, roster)
         log(f"Asking {len(roster) + len(probes)} free models "
             f"across {len({m['provider'] for m in roster + probes})} providers "
-            f"({len(probes)} probed on {PROBE_TIMEOUT_S}s after "
-            f"{DEAD_AFTER} errors running)...")
+            f"({len(probes)} probed after {DEAD_AFTER} errors running, "
+            f"{sum(p['probe_timeout'] == PROBE_TIMEOUT_S for p in probes)} of them "
+            f"never answered and on {PROBE_TIMEOUT_S}s)...")
         run_id, counts, failures = run(roster, db, SYSTEM_PROMPT, user, probes)
         log(f"run {run_id}: {counts['ok']} ok, {counts['failed']} failed -> {DB_PATH}")
         if failures:
