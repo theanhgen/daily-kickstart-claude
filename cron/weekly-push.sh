@@ -35,7 +35,9 @@ trap release_project_lock EXIT
 # Stash uncommitted haiku + model-log changes before syncing
 STASHED=0
 if ! git diff --quiet -- haiku.txt model.log 2>/dev/null; then
-    git stash push -q -m "weekly-pre-sync" -- haiku.txt model.log
+    if ! git stash push -q -m "weekly-pre-sync" -- haiku.txt model.log; then
+        finish 1 "stash_failed" "ERROR: Git stash failed before sync"
+    fi
     STASHED=1
 fi
 
@@ -80,7 +82,9 @@ else
     COMMIT_MSG="Weekly haiku batch ($(date -u '+%Y-%m-%d'))"
 fi
 
-git add haiku.txt model.log
+if ! git add haiku.txt model.log; then
+    finish 1 "add_failed" "ERROR: Git add failed; new haikus left uncommitted in the worktree"
+fi
 # Decide "nothing to commit" from the index, so a commit git refuses (missing
 # identity, a hook, a full disk, a stale index.lock) alerts instead of passing
 # as a no-op. Unstage on failure: a staged haiku.txt is invisible to the next

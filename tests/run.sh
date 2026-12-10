@@ -1040,6 +1040,31 @@ test_weekly_push_commit_failure_alerts() {
     assert_eq " M haiku.txt" "$(git -C "$project_dir" status --porcelain --untracked-files=no)" "the new haiku should stay in the worktree"
 }
 
+test_weekly_push_index_lock_alerts() {
+    local base_dir
+    local project_dir
+    local status_file
+
+    base_dir="$(setup_weekly_repo)"
+    project_dir="$base_dir/clone"
+    trap "rm -rf '$base_dir'" EXIT
+    stub_notify "$project_dir"
+
+    # A stale index.lock makes git stash/add fail; under set -e that used to
+    # end the run before finish(), with no status and no alert.
+    printf '2026-01-02 08:00 | second haiku\n' >> "$project_dir/haiku.txt"
+    : > "$project_dir/.git/index.lock"
+
+    run_weekly_push "$project_dir"
+    assert_eq "1" "$RUN_STATUS" "a git index failure should fail the run"
+
+    status_file="$project_dir/.runtime/last_run.env"
+    # shellcheck source=/dev/null
+    . "$status_file"
+    assert_eq "stash_failed" "$LAST_RUN_STATUS" "a refused stash should be reported"
+    assert_file_exists "$project_dir/notify.calls" "a git index failure should send an alert"
+}
+
 test_weekly_push_commits_and_pushes() {
     local base_dir
     local project_dir
@@ -1123,6 +1148,7 @@ main() {
     run_test test_sync_refuses_lookalike_rename
     run_test test_sync_allows_dirty_outputs
     run_test test_weekly_push_commit_failure_alerts
+    run_test test_weekly_push_index_lock_alerts
     run_test test_weekly_push_commits_and_pushes
     run_test test_run_with_timeout_without_gnu_timeout
 
