@@ -81,8 +81,16 @@ else
 fi
 
 git add haiku.txt model.log
-if ! git commit -m "$COMMIT_MSG" > /dev/null 2>&1; then
+# Decide "nothing to commit" from the index, so a commit git refuses (missing
+# identity, a hook, a full disk, a stale index.lock) alerts instead of passing
+# as a no-op. Unstage on failure: a staged haiku.txt is invisible to the next
+# run's stash check and would make its rebase fail.
+if git diff --cached --quiet; then
     finish 0 "noop" "Nothing to commit after staging"
+fi
+if ! git commit -m "$COMMIT_MSG" > /dev/null 2>&1; then
+    git reset -q -- haiku.txt model.log > /dev/null 2>&1 || true
+    finish 1 "commit_failed" "ERROR: Git commit failed; new haikus left uncommitted in the worktree"
 fi
 
 log "Committed: $COMMIT_MSG"

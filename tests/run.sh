@@ -965,6 +965,104 @@ test_sync_allows_dirty_outputs() {
     assert_eq "sync_fetch_failed" "$LAST_RUN_STATUS" "dirty haiku.txt/model.log alone must pass the foreign-changes gate"
 }
 
+setup_weekly_repo() {
+    local base_dir
+    local project_dir
+    base_dir="$(mktemp -d)"
+    project_dir="$base_dir/clone"
+
+    git init -q --bare "$base_dir/remote.git"
+    git -C "$base_dir/remote.git" symbolic-ref HEAD refs/heads/main
+    git init -q -b main "$project_dir"
+    git -C "$project_dir" config user.email "tests@example.invalid"
+    git -C "$project_dir" config user.name "weekly tests"
+    git -C "$project_dir" remote add origin "$base_dir/remote.git"
+
+    mkdir -p "$project_dir/scripts" "$project_dir/cron"
+    cp "$REPO_DIR/cron/weekly-push.sh" "$project_dir/cron/weekly-push.sh"
+    cp "$REPO_DIR/scripts/lib.sh" "$project_dir/scripts/lib.sh"
+    printf '2026-01-01 08:00 | first haiku\n' > "$project_dir/haiku.txt"
+    printf 'model\n' > "$project_dir/model.log"
+    # -f: a global excludes file may ignore *.log; the real repo tracks it.
+    git -C "$project_dir" add -f haiku.txt model.log cron scripts > /dev/null
+    git -C "$project_dir" commit -qm "init" > /dev/null
+    git -C "$project_dir" push -q origin main > /dev/null 2>&1
+
+    printf '%s\n' "$base_dir"
+}
+
+run_weekly_push() {
+    local project_dir="$1"
+
+    set +e
+    RUN_OUTPUT="$(
+        env \
+            PROJECT_DIR="$project_dir" \
+            STATE_DIR="$project_dir/.runtime" \
+            STATUS_FILE="$project_dir/.runtime/last_run.env" \
+            LOCK_FILE="$project_dir/.runtime/kickstart.lock" \
+            NOTIFY_CONFIG_FILE="$project_dir/.notify.env" \
+            MAX_RETRIES=1 \
+            RETRY_DELAY=0 \
+            bash "$project_dir/cron/weekly-push.sh" 2>&1
+    )"
+    RUN_STATUS=$?
+    set -e
+}
+
+test_weekly_push_commit_failure_alerts() {
+    local base_dir
+    local project_dir
+    local status_file
+
+    base_dir="$(setup_weekly_repo)"
+    project_dir="$base_dir/clone"
+    trap "rm -rf '$base_dir'" EXIT
+    stub_notify "$project_dir"
+
+    # A refused commit (here a hook; in life a missing identity, a full disk,
+    # a stale index.lock) used to exit 0 as "noop" with no alert, and left
+    # haiku.txt staged, which then broke the next run's rebase.
+    printf '#!/bin/sh\nexit 1\n' > "$project_dir/.git/hooks/pre-commit"
+    chmod +x "$project_dir/.git/hooks/pre-commit"
+    printf '2026-01-02 08:00 | second haiku\n' >> "$project_dir/haiku.txt"
+
+    run_weekly_push "$project_dir"
+    assert_eq "1" "$RUN_STATUS" "a failed commit should fail the run"
+
+    status_file="$project_dir/.runtime/last_run.env"
+    # shellcheck source=/dev/null
+    . "$status_file"
+    assert_eq "commit_failed" "$LAST_RUN_STATUS" "a failed commit must not be reported as a no-op"
+    assert_file_exists "$project_dir/notify.calls" "a failed commit should send an alert"
+    assert_file_contains "$project_dir/notify.calls" "error|" "the alert should be an error"
+    assert_eq "" "$(git -C "$project_dir" diff --cached --name-only)" "a failed commit should leave nothing staged"
+    assert_eq " M haiku.txt" "$(git -C "$project_dir" status --porcelain --untracked-files=no)" "the new haiku should stay in the worktree"
+}
+
+test_weekly_push_commits_and_pushes() {
+    local base_dir
+    local project_dir
+    local status_file
+
+    base_dir="$(setup_weekly_repo)"
+    project_dir="$base_dir/clone"
+    trap "rm -rf '$base_dir'" EXIT
+    stub_notify "$project_dir"
+
+    printf '2026-01-02 08:00 | second haiku\n' >> "$project_dir/haiku.txt"
+
+    run_weekly_push "$project_dir"
+    assert_eq "0" "$RUN_STATUS" "a normal week should commit and push"
+
+    status_file="$project_dir/.runtime/last_run.env"
+    # shellcheck source=/dev/null
+    . "$status_file"
+    assert_eq "success" "$LAST_RUN_STATUS" "a pushed batch should report success"
+    assert_eq "Weekly haiku: 2026-01-02 to 2026-01-02 (1 new)" "$(git -C "$base_dir/remote.git" log -1 --format=%s main)" "the batch should reach the remote"
+    assert_file_missing "$project_dir/notify.calls" "a successful push should not alert"
+}
+
 run_test() {
     local name="$1"
     local label="${name#test_}"
@@ -1024,6 +1122,8 @@ main() {
     run_test test_sync_refuses_lookalike_dirty_path
     run_test test_sync_refuses_lookalike_rename
     run_test test_sync_allows_dirty_outputs
+    run_test test_weekly_push_commit_failure_alerts
+    run_test test_weekly_push_commits_and_pushes
     run_test test_run_with_timeout_without_gnu_timeout
 
     printf '\nTest summary: %d passed, %d failed\n' "$PASS_COUNT" "$FAIL_COUNT"
