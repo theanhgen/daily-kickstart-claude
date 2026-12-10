@@ -35,7 +35,9 @@ trap release_project_lock EXIT
 # Stash uncommitted haiku + model-log changes before syncing
 STASHED=0
 if ! git diff --quiet -- haiku.txt model.log 2>/dev/null; then
-    git stash push -q -m "weekly-pre-sync" -- haiku.txt model.log
+    if ! git stash push -q -m "weekly-pre-sync" -- haiku.txt model.log; then
+        finish 1 "stash_failed" "ERROR: Git stash failed before sync"
+    fi
     STASHED=1
 fi
 
@@ -80,9 +82,25 @@ else
     COMMIT_MSG="Weekly haiku batch ($(date -u '+%Y-%m-%d'))"
 fi
 
-git add haiku.txt model.log
-if ! git commit -m "$COMMIT_MSG" > /dev/null 2>&1; then
+if ! git add haiku.txt model.log; then
+    finish 1 "add_failed" "ERROR: Git add failed; new haikus left uncommitted in the worktree"
+fi
+# Decide "nothing to commit" from the index, so a commit git refuses (missing
+# identity, a hook, a full disk, a stale index.lock) alerts instead of passing
+# as a no-op. Unstage on failure: a staged haiku.txt is invisible to the next
+# run's stash check and would make its rebase fail.
+if git diff --cached --quiet; then
     finish 0 "noop" "Nothing to commit after staging"
+fi
+if ! COMMIT_OUTPUT="$(git commit -m "$COMMIT_MSG" 2>&1)"; then
+    COMMIT_REASON="$(printf '%s\n' "$COMMIT_OUTPUT" | grep -v '^[[:space:]]*$' | tail -1 || true)"
+    COMMIT_REASON="${COMMIT_REASON:-git printed no reason}"
+    if git reset -q -- haiku.txt model.log > /dev/null 2>&1; then
+        LEFT="new haikus left uncommitted in the worktree"
+    else
+        LEFT="unstaging also failed, haiku.txt may still be staged"
+    fi
+    finish 1 "commit_failed" "ERROR: Git commit failed ($COMMIT_REASON); $LEFT"
 fi
 
 log "Committed: $COMMIT_MSG"
