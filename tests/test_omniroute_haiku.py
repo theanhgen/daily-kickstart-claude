@@ -165,10 +165,13 @@ class RunTest(unittest.TestCase):
             for model, history in (("slow/answered", ("ok", "error", "error", "error")),
                                    ("slow/never", ("error", "error", "error"))):
                 for status in history:
+                    # Probe timeouts, as the db records them: errors at the probe timeout.
                     self.db.execute("INSERT INTO attempts (run_id, created_utc, model, provider, "
-                                    "status, error, attempts) VALUES (1, '2026-12-01 00:00:00', "
-                                    "?, 'slow', ?, ?, 1)", (model, status,
-                                    "TimeoutError: timed out" if status == "error" else None))
+                                    "status, error, latency_ms, attempts) VALUES "
+                                    "(1, ?, ?, 'slow', ?, ?, ?, 1)",
+                                    (oh.utc_now(), model, status,
+                                     "TimeoutError: timed out" if status == "error" else None,
+                                     int(oh.PROBE_TIMEOUT_S * 1000) if status == "error" else 600))
             roster = [{"id": m, "provider": "slow", "cap": 2} for m in ("slow/answered", "slow/never")]
             normal, probes = oh.split_probes(self.db, roster)
             self.assertEqual((normal, [p["id"] for p in probes]), ([], ["slow/answered", "slow/never"]))
@@ -221,18 +224,27 @@ class SplitProbesTest(unittest.TestCase):
         self.history("two/errors", ("error", 10), ("error", 5))
         self.history("malformed/among", ("error", 15), ("malformed", 10), ("error", 5))
         self.history("revived", ("error", 15), ("error", 10), ("ok", 5))
-        self.history("hung", ("ok", 30), ("error", 15), ("error", 10), ("error", 5))
-        self.db.execute("UPDATE attempts SET error = 'TimeoutError: timed out', latency_ms = ? "
-                        "WHERE model = 'hung' AND status = 'error'", (oh.CALL_TIMEOUT_S * 1000,))
+        # Answered once, then failed slowly: the hang 30h ago is outside LONG_PROBE_EVERY_H,
+        # the one 5h ago is not. Any slow failure counts, not just a TimeoutError.
+        self.history("hung/yesterday", ("ok", 50), ("error", 40), ("error", 35), ("error", 30))
+        self.history("hung/today", ("ok", 50), ("error", 15), ("error", 10), ("error", 5))
+        self.db.execute("UPDATE attempts SET error = 'URLError: <urlopen error timed out>', "
+                        "latency_ms = ? WHERE model LIKE 'hung/%' AND status = 'error'",
+                        (oh.CALL_TIMEOUT_S * 1000,))
+        self.db.execute("UPDATE attempts SET latency_ms = ? WHERE status = 'error' AND "
+                        "model NOT LIKE 'hung/%'", (oh.PROBE_TIMEOUT_S * 1000,))
         roster = [{"id": m} for m in ("dead/recent", "dead/stale", "two/errors",
-                                      "malformed/among", "revived", "brand/new", "hung")]
-        normal, probes = oh.split_probes(self.db, roster)
+                                      "malformed/among", "revived", "brand/new",
+                                      "hung/yesterday", "hung/today")]
+        normal, probes = oh.split_probes(self.db, roster, now=self.NOW)
         # A model with a stale history is probed too: nothing is called on age any more.
-        self.assertEqual([e["id"] for e in probes], ["dead/recent", "dead/stale", "hung"])
+        self.assertEqual([e["id"] for e in probes],
+                         ["dead/recent", "dead/stale", "hung/yesterday", "hung/today"])
         # One that has answered before is probed on the full timeout (#53), unless it has
-        # since hung for the full timeout DEAD_AFTER times.
+        # already spent the full timeout on a failure within LONG_PROBE_EVERY_H.
         self.assertEqual([e["probe_timeout"] for e in probes],
-                         [oh.CALL_TIMEOUT_S, oh.PROBE_TIMEOUT_S, oh.PROBE_TIMEOUT_S])
+                         [oh.CALL_TIMEOUT_S, oh.PROBE_TIMEOUT_S, oh.CALL_TIMEOUT_S,
+                          oh.PROBE_TIMEOUT_S])
         self.assertEqual([e["id"] for e in normal],
                          ["two/errors", "malformed/among", "revived", "brand/new"])
 
