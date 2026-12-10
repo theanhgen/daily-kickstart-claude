@@ -92,9 +92,15 @@ fi
 if git diff --cached --quiet; then
     finish 0 "noop" "Nothing to commit after staging"
 fi
-if ! git commit -m "$COMMIT_MSG" > /dev/null 2>&1; then
-    git reset -q -- haiku.txt model.log > /dev/null 2>&1 || true
-    finish 1 "commit_failed" "ERROR: Git commit failed; new haikus left uncommitted in the worktree"
+if ! COMMIT_OUTPUT="$(git commit -m "$COMMIT_MSG" 2>&1)"; then
+    COMMIT_REASON="$(printf '%s\n' "$COMMIT_OUTPUT" | grep -v '^[[:space:]]*$' | tail -1 || true)"
+    COMMIT_REASON="${COMMIT_REASON:-git printed no reason}"
+    if git reset -q -- haiku.txt model.log > /dev/null 2>&1; then
+        LEFT="new haikus left uncommitted in the worktree"
+    else
+        LEFT="unstaging also failed, haiku.txt may still be staged"
+    fi
+    finish 1 "commit_failed" "ERROR: Git commit failed ($COMMIT_REASON); $LEFT"
 fi
 
 log "Committed: $COMMIT_MSG"

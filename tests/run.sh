@@ -1023,7 +1023,7 @@ test_weekly_push_commit_failure_alerts() {
     # A refused commit (here a hook; in life a missing identity, a full disk,
     # a stale index.lock) used to exit 0 as "noop" with no alert, and left
     # haiku.txt staged, which then broke the next run's rebase.
-    printf '#!/bin/sh\nexit 1\n' > "$project_dir/.git/hooks/pre-commit"
+    printf '#!/bin/sh\necho "hook says no" >&2\nexit 1\n' > "$project_dir/.git/hooks/pre-commit"
     chmod +x "$project_dir/.git/hooks/pre-commit"
     printf '2026-01-02 08:00 | second haiku\n' >> "$project_dir/haiku.txt"
 
@@ -1036,6 +1036,7 @@ test_weekly_push_commit_failure_alerts() {
     assert_eq "commit_failed" "$LAST_RUN_STATUS" "a failed commit must not be reported as a no-op"
     assert_file_exists "$project_dir/notify.calls" "a failed commit should send an alert"
     assert_file_contains "$project_dir/notify.calls" "error|" "the alert should be an error"
+    assert_file_contains "$project_dir/notify.calls" "hook says no" "the alert should say why git refused the commit"
     assert_eq "" "$(git -C "$project_dir" diff --cached --name-only)" "a failed commit should leave nothing staged"
     assert_eq " M haiku.txt" "$(git -C "$project_dir" status --porcelain --untracked-files=no)" "the new haiku should stay in the worktree"
 }
