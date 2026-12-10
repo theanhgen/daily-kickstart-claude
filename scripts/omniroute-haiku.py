@@ -86,7 +86,8 @@ PROBE_TIMEOUT_S = 20
 # A probed model that has answered at least once gets the full CALL_TIMEOUT_S. On 20s a
 # model that is merely slow times out on every probe and stays demoted for good: on
 # 2026-12-10, 397 of the 2,696 answers from such models took longer than 20s (#53). Ids
-# that never answered keep the short probe, so they still cannot stretch the run.
+# that never answered keep the short probe, so they still cannot stretch the run, and so
+# does a model that has hung for the full timeout DEAD_AFTER times since it last answered.
 RATE_LIMITED = re.compile(r"\b429\b|rate.?limit|too many requests|quota", re.I)
 # OmniRoute serves effort variants as separate ids (gemini-3.7-flash-high); nothing is
 # requested on top, so the id is the whole record. Checked before a ":free" tag.
@@ -352,10 +353,21 @@ def split_probes(db, roster):
         if not dead:
             normal.append(entry)
             continue
-        answered = db.execute("SELECT 1 FROM attempts WHERE model = ? AND status = 'ok' LIMIT 1",
-                              (entry["id"],)).fetchone()
-        probes.append(entry | {"probe_timeout": CALL_TIMEOUT_S if answered else PROBE_TIMEOUT_S})
+        probes.append(entry | {"probe_timeout": probe_timeout(db, entry["id"])})
     return normal, probes
+
+
+def probe_timeout(db, model):
+    """CALL_TIMEOUT_S for a probe that may just be slow, PROBE_TIMEOUT_S otherwise."""
+    last_ok = db.execute("SELECT MAX(id) FROM attempts WHERE model = ? AND status = 'ok'",
+                         (model,)).fetchone()[0]
+    if last_ok is None:
+        return PROBE_TIMEOUT_S
+    hung = db.execute(
+        "SELECT COUNT(*) FROM attempts WHERE model = ? AND id > ? "
+        "AND error LIKE 'TimeoutError%' AND latency_ms >= ?",
+        (model, last_ok, CALL_TIMEOUT_S * 900)).fetchone()[0]   # 90% of the full timeout, in ms
+    return PROBE_TIMEOUT_S if hung >= DEAD_AFTER else CALL_TIMEOUT_S
 
 
 def run(roster, db, system, user, probes=()):
@@ -416,7 +428,10 @@ def run(roster, db, system, user, probes=()):
             t.join()
 
     phase(roster, False)
-    phase(probes, True)
+    # Long probes before the short ones, so a slow model that may be back is not queued
+    # behind ids that never answered.
+    phase([p for p in probes if p.get("probe_timeout", PROBE_TIMEOUT_S) > PROBE_TIMEOUT_S], True)
+    phase([p for p in probes if p.get("probe_timeout", PROBE_TIMEOUT_S) <= PROBE_TIMEOUT_S], True)
     db.execute("UPDATE runs SET finished_utc = ?, ok = ?, failed = ? WHERE id = ?",
                (utc_now(), counts["ok"], counts["failed"], run_id))
     db.commit()

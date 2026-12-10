@@ -140,13 +140,17 @@ class RunTest(unittest.TestCase):
     def test_probes_run_after_the_models_that_still_answer(self):
         """Phase 2, never mixed in: probes must not queue ahead of a healthy model."""
         roster = [{"id": "good/model", "provider": "good", "cap": 1}]
-        probes = [{"id": "broken/model", "provider": "broken", "cap": 1}]
+        probes = [{"id": "broken/model", "provider": "broken", "cap": 1},
+                  {"id": "thinker/model", "provider": "thinker", "cap": 1,
+                   "probe_timeout": oh.CALL_TIMEOUT_S}]
         run_id, counts, _ = oh.run(roster, self.db, "s", "u", probes)
-        self.assertEqual([b["model"] for b in Stub.seen], ["good/model", "broken/model"])
-        self.assertEqual(counts, {"ok": 1, "failed": 1})
+        # Long probes (models that may just be slow) go before the short ones.
+        self.assertEqual([b["model"] for b in Stub.seen],
+                         ["good/model", "thinker/model", "broken/model"])
+        self.assertEqual(counts, {"ok": 1, "failed": 2})
         self.assertEqual(self.db.execute(
             "SELECT roster_size, probed, skipped FROM runs WHERE id = ?", (run_id,)).fetchone(),
-            (2, 1, 0))
+            (3, 2, 0))
 
     def test_a_slow_model_that_answered_before_recovers_from_probing(self):
         """#53: a model that answers slower than the probe timeout must get the full
@@ -217,14 +221,18 @@ class SplitProbesTest(unittest.TestCase):
         self.history("two/errors", ("error", 10), ("error", 5))
         self.history("malformed/among", ("error", 15), ("malformed", 10), ("error", 5))
         self.history("revived", ("error", 15), ("error", 10), ("ok", 5))
+        self.history("hung", ("ok", 30), ("error", 15), ("error", 10), ("error", 5))
+        self.db.execute("UPDATE attempts SET error = 'TimeoutError: timed out', latency_ms = ? "
+                        "WHERE model = 'hung' AND status = 'error'", (oh.CALL_TIMEOUT_S * 1000,))
         roster = [{"id": m} for m in ("dead/recent", "dead/stale", "two/errors",
-                                      "malformed/among", "revived", "brand/new")]
+                                      "malformed/among", "revived", "brand/new", "hung")]
         normal, probes = oh.split_probes(self.db, roster)
         # A model with a stale history is probed too: nothing is called on age any more.
-        self.assertEqual([e["id"] for e in probes], ["dead/recent", "dead/stale"])
-        # One that has answered before is probed on the full timeout (#53).
+        self.assertEqual([e["id"] for e in probes], ["dead/recent", "dead/stale", "hung"])
+        # One that has answered before is probed on the full timeout (#53), unless it has
+        # since hung for the full timeout DEAD_AFTER times.
         self.assertEqual([e["probe_timeout"] for e in probes],
-                         [oh.CALL_TIMEOUT_S, oh.PROBE_TIMEOUT_S])
+                         [oh.CALL_TIMEOUT_S, oh.PROBE_TIMEOUT_S, oh.PROBE_TIMEOUT_S])
         self.assertEqual([e["id"] for e in normal],
                          ["two/errors", "malformed/among", "revived", "brand/new"])
 
