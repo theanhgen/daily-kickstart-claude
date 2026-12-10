@@ -239,6 +239,12 @@ write_health_state() {
     } > "$HEALTH_STATE_FILE"
 }
 
+# A failure summary with its numbers taken out, so "805h ago" and "806h ago"
+# compare equal. healthcheck alerts when this changes, not when an age ticks.
+health_summary_key() {
+    printf '%s' "$1" | sed -E 's/[0-9]+/N/g'
+}
+
 load_status_file() {
     if [ -f "$1" ]; then
         # shellcheck source=/dev/null
