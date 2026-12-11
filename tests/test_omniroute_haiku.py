@@ -7,6 +7,7 @@ import sqlite3
 import subprocess
 import tempfile
 import threading
+import time
 import unittest
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -32,6 +33,7 @@ REPLIES = {
                       "message": {"content": "", "reasoning": "hmm..."}}]}),
     "broken/model": (502, {"x-omniroute-request-id": "req-9"}, {"error": {"message": "upstream"}}),
 }
+DELAYS = {}   # model id -> seconds the stub waits before replying
 
 
 class Stub(BaseHTTPRequestHandler):
@@ -41,14 +43,18 @@ class Stub(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers["content-length"])))
         Stub.seen.append(body)
         status, headers, reply = REPLIES[body["model"]]
+        time.sleep(DELAYS.get(body["model"], 0))
         payload = json.dumps(reply).encode()
-        self.send_response(status)
-        for k, v in headers.items():
-            self.send_header(k, v)
-        self.send_header("content-type", "application/json")
-        self.send_header("content-length", str(len(payload)))
-        self.end_headers()
-        self.wfile.write(payload)
+        try:
+            self.send_response(status)
+            for k, v in headers.items():
+                self.send_header(k, v)
+            self.send_header("content-type", "application/json")
+            self.send_header("content-length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+        except (BrokenPipeError, ConnectionResetError):
+            pass   # the caller timed out while a DELAYS reply was waiting
 
     def log_message(self, *args):
         pass
@@ -134,13 +140,55 @@ class RunTest(unittest.TestCase):
     def test_probes_run_after_the_models_that_still_answer(self):
         """Phase 2, never mixed in: probes must not queue ahead of a healthy model."""
         roster = [{"id": "good/model", "provider": "good", "cap": 1}]
-        probes = [{"id": "broken/model", "provider": "broken", "cap": 1}]
+        probes = [{"id": "broken/model", "provider": "broken", "cap": 1},
+                  {"id": "thinker/model", "provider": "thinker", "cap": 1,
+                   "probe_timeout": oh.CALL_TIMEOUT_S}]
         run_id, counts, _ = oh.run(roster, self.db, "s", "u", probes)
-        self.assertEqual([b["model"] for b in Stub.seen], ["good/model", "broken/model"])
-        self.assertEqual(counts, {"ok": 1, "failed": 1})
+        # Long probes (models that may just be slow) go before the short ones.
+        self.assertEqual([b["model"] for b in Stub.seen],
+                         ["good/model", "thinker/model", "broken/model"])
+        self.assertEqual(counts, {"ok": 1, "failed": 2})
         self.assertEqual(self.db.execute(
             "SELECT roster_size, probed, skipped FROM runs WHERE id = ?", (run_id,)).fetchone(),
-            (2, 1, 0))
+            (3, 2, 0))
+
+    def test_a_slow_model_that_answered_before_recovers_from_probing(self):
+        """#53: a model that answers slower than the probe timeout must get the full
+        timeout once demoted, or every probe times out and it stays a probe for good.
+        A model that never answered keeps the short probe."""
+        good = REPLIES["good/model"]
+        REPLIES["slow/answered"] = REPLIES["slow/never"] = good
+        DELAYS["slow/answered"] = DELAYS["slow/never"] = 0.6
+        orig = (oh.PROBE_TIMEOUT_S, oh.CALL_TIMEOUT_S)
+        oh.PROBE_TIMEOUT_S, oh.CALL_TIMEOUT_S = 0.2, 5
+        try:
+            for model, history in (("slow/answered", ("ok", "error", "error", "error")),
+                                   ("slow/never", ("error", "error", "error"))):
+                for status in history:
+                    # Probe timeouts, as the db records them: errors at the probe timeout.
+                    self.db.execute("INSERT INTO attempts (run_id, created_utc, model, provider, "
+                                    "status, error, latency_ms, attempts) VALUES "
+                                    "(1, ?, ?, 'slow', ?, ?, ?, 1)",
+                                    (oh.utc_now(), model, status,
+                                     "TimeoutError: timed out" if status == "error" else None,
+                                     int(oh.PROBE_TIMEOUT_S * 1000) if status == "error" else 600))
+            roster = [{"id": m, "provider": "slow", "cap": 2} for m in ("slow/answered", "slow/never")]
+            normal, probes = oh.split_probes(self.db, roster)
+            self.assertEqual((normal, [p["id"] for p in probes]), ([], ["slow/answered", "slow/never"]))
+
+            run_id, _, _ = oh.run(normal, self.db, "s", "u", probes)
+            status = dict(self.db.execute(
+                "SELECT model, status FROM attempts WHERE run_id = ?", (run_id,)).fetchall())
+            self.assertEqual(status, {"slow/answered": "ok", "slow/never": "error"})
+
+            normal, probes = oh.split_probes(self.db, roster)
+            self.assertEqual([e["id"] for e in normal], ["slow/answered"])
+            self.assertEqual([p["id"] for p in probes], ["slow/never"])
+        finally:
+            oh.PROBE_TIMEOUT_S, oh.CALL_TIMEOUT_S = orig
+            for m in ("slow/answered", "slow/never"):
+                REPLIES.pop(m, None)
+                DELAYS.pop(m, None)
 
     def test_rate_limit_is_retried(self):
         REPLIES["limited/model"] = (429, {}, {"error": {"message": "rate limited"}})
@@ -176,11 +224,38 @@ class SplitProbesTest(unittest.TestCase):
         self.history("two/errors", ("error", 10), ("error", 5))
         self.history("malformed/among", ("error", 15), ("malformed", 10), ("error", 5))
         self.history("revived", ("error", 15), ("error", 10), ("ok", 5))
+        # Answered once, then failed slowly: the hang 30h ago is outside LONG_PROBE_EVERY_H,
+        # the one 5h ago is not. Any slow failure counts, not just a TimeoutError.
+        self.history("hung/yesterday", ("ok", 50), ("error", 40), ("error", 35), ("error", 30))
+        self.history("hung/today", ("ok", 50), ("error", 15), ("error", 10), ("error", 5))
+        self.db.execute("UPDATE attempts SET error = 'URLError: <urlopen error timed out>', "
+                        "latency_ms = ? WHERE model LIKE 'hung/%' AND status = 'error'",
+                        (oh.CALL_TIMEOUT_S * 1000,))
+        # A gateway 504 at 60s is a hang too; a hang from before the last answer is not.
+        self.history("gateway/504", ("ok", 50), ("error", 15), ("error", 10), ("error", 5))
+        self.db.execute("UPDATE attempts SET error = 'HTTP 504: gateway timeout', latency_ms = "
+                        "60000 WHERE model = 'gateway/504' AND status = 'error'")
+        self.history("hung/then-ok", ("error", 12), ("ok", 11), ("error", 9), ("error", 8),
+                     ("error", 7))
+        self.db.execute("UPDATE attempts SET latency_ms = ? WHERE model = 'hung/then-ok' AND "
+                        "status = 'error' AND created_utc < '2026-09-18 01:00:00'",
+                        (oh.CALL_TIMEOUT_S * 1000,))
+        self.db.execute("UPDATE attempts SET latency_ms = ? WHERE status = 'error' AND "
+                        "latency_ms IS NULL", (oh.PROBE_TIMEOUT_S * 1000,))
         roster = [{"id": m} for m in ("dead/recent", "dead/stale", "two/errors",
-                                      "malformed/among", "revived", "brand/new")]
-        normal, probes = oh.split_probes(self.db, roster)
+                                      "malformed/among", "revived", "brand/new",
+                                      "hung/yesterday", "hung/today", "gateway/504",
+                                      "hung/then-ok")]
+        normal, probes = oh.split_probes(self.db, roster, now=self.NOW)
         # A model with a stale history is probed too: nothing is called on age any more.
-        self.assertEqual([e["id"] for e in probes], ["dead/recent", "dead/stale"])
+        self.assertEqual([e["id"] for e in probes],
+                         ["dead/recent", "dead/stale", "hung/yesterday", "hung/today",
+                          "gateway/504", "hung/then-ok"])
+        # One that has answered before is probed on the full timeout (#53), unless it has
+        # already spent the full timeout on a failure within LONG_PROBE_EVERY_H.
+        self.assertEqual([e["probe_timeout"] for e in probes],
+                         [oh.CALL_TIMEOUT_S, oh.PROBE_TIMEOUT_S, oh.CALL_TIMEOUT_S,
+                          oh.PROBE_TIMEOUT_S, oh.PROBE_TIMEOUT_S, oh.CALL_TIMEOUT_S])
         self.assertEqual([e["id"] for e in normal],
                          ["two/errors", "malformed/among", "revived", "brand/new"])
 
