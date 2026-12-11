@@ -231,20 +231,31 @@ class SplitProbesTest(unittest.TestCase):
         self.db.execute("UPDATE attempts SET error = 'URLError: <urlopen error timed out>', "
                         "latency_ms = ? WHERE model LIKE 'hung/%' AND status = 'error'",
                         (oh.CALL_TIMEOUT_S * 1000,))
+        # A gateway 504 at 60s is a hang too; a hang from before the last answer is not.
+        self.history("gateway/504", ("ok", 50), ("error", 15), ("error", 10), ("error", 5))
+        self.db.execute("UPDATE attempts SET error = 'HTTP 504: gateway timeout', latency_ms = "
+                        "60000 WHERE model = 'gateway/504' AND status = 'error'")
+        self.history("hung/then-ok", ("error", 12), ("ok", 11), ("error", 9), ("error", 8),
+                     ("error", 7))
+        self.db.execute("UPDATE attempts SET latency_ms = ? WHERE model = 'hung/then-ok' AND "
+                        "status = 'error' AND created_utc < '2026-09-18 01:00:00'",
+                        (oh.CALL_TIMEOUT_S * 1000,))
         self.db.execute("UPDATE attempts SET latency_ms = ? WHERE status = 'error' AND "
-                        "model NOT LIKE 'hung/%'", (oh.PROBE_TIMEOUT_S * 1000,))
+                        "latency_ms IS NULL", (oh.PROBE_TIMEOUT_S * 1000,))
         roster = [{"id": m} for m in ("dead/recent", "dead/stale", "two/errors",
                                       "malformed/among", "revived", "brand/new",
-                                      "hung/yesterday", "hung/today")]
+                                      "hung/yesterday", "hung/today", "gateway/504",
+                                      "hung/then-ok")]
         normal, probes = oh.split_probes(self.db, roster, now=self.NOW)
         # A model with a stale history is probed too: nothing is called on age any more.
         self.assertEqual([e["id"] for e in probes],
-                         ["dead/recent", "dead/stale", "hung/yesterday", "hung/today"])
+                         ["dead/recent", "dead/stale", "hung/yesterday", "hung/today",
+                          "gateway/504", "hung/then-ok"])
         # One that has answered before is probed on the full timeout (#53), unless it has
         # already spent the full timeout on a failure within LONG_PROBE_EVERY_H.
         self.assertEqual([e["probe_timeout"] for e in probes],
                          [oh.CALL_TIMEOUT_S, oh.PROBE_TIMEOUT_S, oh.CALL_TIMEOUT_S,
-                          oh.PROBE_TIMEOUT_S])
+                          oh.PROBE_TIMEOUT_S, oh.PROBE_TIMEOUT_S, oh.CALL_TIMEOUT_S])
         self.assertEqual([e["id"] for e in normal],
                          ["two/errors", "malformed/among", "revived", "brand/new"])
 

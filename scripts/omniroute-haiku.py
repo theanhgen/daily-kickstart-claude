@@ -87,8 +87,8 @@ PROBE_TIMEOUT_S = 20
 # model that is merely slow times out on every probe and stays demoted for good: on
 # 2026-12-10, 397 of the 2,696 answers from such models took longer than 20s (#53). Ids
 # that never answered keep the short probe, so they still cannot stretch the run. A model
-# that has spent the full timeout on a failed call in the last LONG_PROBE_EVERY_H hours
-# also gets the short one: a model that hangs costs at most one long probe a day (four
+# that has hung since it last answered (a failed call that took over twice the probe
+# timeout) in the last LONG_PROBE_EVERY_H hours also gets the short one: a model that hangs costs at most one long probe a day (four
 # runs a day), and a slow one that comes back is found within a day.
 LONG_PROBE_EVERY_H = 20
 RATE_LIMITED = re.compile(r"\b429\b|rate.?limit|too many requests|quota", re.I)
@@ -363,16 +363,18 @@ def split_probes(db, roster, now=None):
 def probe_timeout(db, model, now=None):
     """CALL_TIMEOUT_S for a probe that may just be slow, PROBE_TIMEOUT_S otherwise.
     A failure counts as a hang by how long it took, whatever the error said (a timeout,
-    a URLError, a gateway 504)."""
-    if not db.execute("SELECT 1 FROM attempts WHERE model = ? AND status = 'ok' LIMIT 1",
-                      (model,)).fetchone():
+    a URLError, a gateway 504 at 60s). Twice the probe timeout, so the short probes a
+    model already failed (about PROBE_TIMEOUT_S each) are not hangs."""
+    last_ok = db.execute("SELECT MAX(id) FROM attempts WHERE model = ? AND status = 'ok'",
+                         (model,)).fetchone()[0]
+    if last_ok is None:
         return PROBE_TIMEOUT_S
     since = ((now or datetime.now(timezone.utc)) - timedelta(hours=LONG_PROBE_EVERY_H)
              ).strftime("%Y-%m-%d %H:%M:%S")
     hung = db.execute(
-        "SELECT 1 FROM attempts WHERE model = ? AND status = 'error' AND created_utc > ? "
-        "AND latency_ms >= ? LIMIT 1",
-        (model, since, CALL_TIMEOUT_S * 900)).fetchone()   # 90% of the full timeout, in ms
+        "SELECT 1 FROM attempts WHERE model = ? AND id > ? AND status = 'error' "
+        "AND created_utc > ? AND latency_ms >= ? LIMIT 1",
+        (model, last_ok, since, PROBE_TIMEOUT_S * 2000)).fetchone()
     return PROBE_TIMEOUT_S if hung else CALL_TIMEOUT_S
 
 
