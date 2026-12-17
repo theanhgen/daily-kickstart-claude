@@ -54,9 +54,21 @@ PROMPT_FILE = os.path.join(PROJECT_DIR, "scripts", "session_prompt.txt")
 DB_PATH = os.environ.get("OMNIROUTE_HAIKU_DB", os.path.join(PROJECT_DIR, "omniroute-haiku.db"))
 LOCK_PATH = DB_PATH + ".lock"
 BASE_URL = os.environ.get("OMNIROUTE_BASE_URL", "http://localhost:20128/v1").rstrip("/")
-RUNNER = os.environ.get("MULTIREVIEW_RUNNER", os.path.expanduser(
-    "~/Desktop/bitbybit/00-agent-plugins/marketplaces/local-agents/plugins/"
-    "local-agents/scripts/multireview-runner.mjs"))
+def _default_runner() -> str:
+    """Resolve multireview-runner.mjs across Elaeis (~/code) and Lansium (~/Desktop/bitbybit)."""
+    candidates = (
+        "~/.claude/plugins/marketplaces/local-agents/plugins/local-agents/scripts/multireview-runner.mjs",
+        "~/code/00-agent-plugins/marketplaces/local-agents/plugins/local-agents/scripts/multireview-runner.mjs",
+        "~/Desktop/bitbybit/00-agent-plugins/marketplaces/local-agents/plugins/local-agents/scripts/multireview-runner.mjs",
+    )
+    for rel in candidates:
+        path = os.path.expanduser(rel)
+        if os.path.exists(path):
+            return path
+    return os.path.expanduser(candidates[0])
+
+
+RUNNER = os.environ.get("MULTIREVIEW_RUNNER") or _default_runner()
 NODE_BIN = os.environ.get("NODE_BIN", "node")
 
 # Same instruction the three CLI engines get (scripts/generate.sh), so answers compare.

@@ -147,11 +147,8 @@ case "$ENGINE" in
             -c include_permissions_instructions=false
             -c include_environment_context=false
             -c include_apps_instructions=false
-            -c include_skills_usage_instructions=false
             -c include_collaboration_mode_instructions=false
             -c skills.include_instructions=false
-            -c include_apply_patch_tool=false
-            -c include_plan_tool=false
             -c web_search=disabled
         )
         for _feature in memories multi_agent plugins apps tool_suggest skill_search goals \
@@ -192,7 +189,7 @@ case "$ENGINE" in
                 CODEX_USED_MODEL="$_model"
                 break
             fi
-            while grep -qi 'Error loading config' "$HAIKU_ERROR"; do
+            while grep -qiE 'Error loading config|unknown configuration field' "$HAIKU_ERROR"; do
                 if [ "${#CODEX_AGENT_TRIM_ARGS[@]}" -gt 0 ]; then
                     CODEX_AGENT_TRIM_ARGS=()
                     CODEX_TRIM_DROPPED="the multi_agent_v2 fields"
@@ -362,8 +359,50 @@ case "$ENGINE" in
         # the agy default — rather than implying a reading we never took.
         ;;
 
+    omniroute)
+        # OpenAI-compatible chat call against local OmniRoute or the tailnet proxy.
+        _omni_url="${OMNIROUTE_BASE_URL%/}/chat/completions"
+        _omni_payload="$(python3 -c '
+import json, sys
+print(json.dumps({
+    "model": sys.argv[1],
+    "max_tokens": 4096,
+    "messages": [
+        {"role": "system", "content": "Output only the haiku, nothing else. No preamble, no explanation, just three lines."},
+        {"role": "user", "content": sys.argv[2]},
+    ],
+}))
+' "$OMNIROUTE_MODEL" "$USER_PROMPT")"
+        _omni_curl_args=(-sS --fail-with-body --max-time "$OMNIROUTE_TIMEOUT_SECONDS"
+            -H "Content-Type: application/json")
+        [ -n "$OMNIROUTE_API_KEY" ] && _omni_curl_args+=(-H "Authorization: Bearer $OMNIROUTE_API_KEY")
+        if ! curl "${_omni_curl_args[@]}" -d "$_omni_payload" "$_omni_url" > "$HAIKU_RAW" 2> "$HAIKU_ERROR"; then
+            log "ERROR: OmniRoute request failed (model $OMNIROUTE_MODEL)"
+            cat "$HAIKU_ERROR" >&2
+            cat "$HAIKU_RAW" >&2
+            finish 1 "omniroute_failed" "ERROR: OmniRoute request failed for $OMNIROUTE_MODEL"
+        fi
+        python3 -c '
+import json, re, sys
+d = json.load(sys.stdin)
+txt = ((d.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+txt = re.sub(r"<think>.*?</think>", "", txt, flags=re.S | re.I).strip()
+txt = re.sub(r"^```[^\n]*\n|\n```$", "", txt).strip()
+sys.stdout.write(txt + "\n")
+' < "$HAIKU_RAW" > "$HAIKU_OUTPUT" 2> "$HAIKU_ERROR"
+        HAIKU_MODEL="$(python3 -c '
+import json, sys
+try:
+    d = json.load(sys.stdin)
+    print(d.get("model") or sys.argv[1])
+except Exception:
+    print(sys.argv[1])
+' "$OMNIROUTE_MODEL" < "$HAIKU_RAW" 2>/dev/null || echo "$OMNIROUTE_MODEL")"
+        HAIKU_EFFORT="$(effort_from_id "$HAIKU_MODEL")"
+        ;;
+
     *)
-        finish 1 "invalid_engine" "ERROR: Unknown ENGINE=$ENGINE (use claude, codex, or agy)"
+        finish 1 "invalid_engine" "ERROR: Unknown ENGINE=$ENGINE (use claude, codex, agy, or omniroute)"
         ;;
 esac
 

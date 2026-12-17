@@ -344,7 +344,7 @@ test_invalid_engine() {
     # shellcheck source=/dev/null
     . "$status_file"
     assert_eq "invalid_engine" "$LAST_RUN_STATUS" "invalid ENGINE should record invalid_engine"
-    assert_eq "ERROR: Unknown ENGINE=bogus (use claude, codex, or agy)" "$LAST_RUN_MESSAGE" "invalid ENGINE should explain the accepted values"
+    assert_eq "ERROR: Unknown ENGINE=bogus (use claude, codex, agy, or omniroute)" "$LAST_RUN_MESSAGE" "invalid ENGINE should explain the accepted values"
     assert_file_missing "$project_dir/haiku.txt" "invalid ENGINE should not create haiku output"
 }
 
