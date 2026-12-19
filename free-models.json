@@ -1,0 +1,3124 @@
+{
+ "generated": "2026-12-19 20:30:10 UTC",
+ "window_days": 14,
+ "runs_in_window": 29,
+ "latest_run": {
+  "started": "2026-12-19 20:02:07 UTC",
+  "listed": 102,
+  "skipped": 0,
+  "probed": 48,
+  "ok": 38,
+  "failed": 64
+ },
+ "haikus": [
+  {
+   "model": "agnes/agnes-2.5-flash",
+   "provider": "agnes",
+   "effort": "default",
+   "lineage": "agnes",
+   "served_provider": "agnes",
+   "served_model": "agnes-2.5-flash",
+   "timestamp": "2026-12-19 20:02:11 UTC",
+   "lines": [
+    "Still morning mist lifts",
+    "the pine forest holds its breath",
+    "sunlight finds the path"
+   ]
+  },
+  {
+   "model": "agnes/agnes-3.0-flash",
+   "provider": "agnes",
+   "effort": "default",
+   "lineage": "agnes",
+   "served_provider": "agnes",
+   "served_model": "agnes-3.0-flash",
+   "timestamp": "2026-12-19 20:02:12 UTC",
+   "lines": [
+    "morning frost fades slow",
+    "dew drops cling to grass blades still",
+    "the sun begins to rise"
+   ]
+  },
+  {
+   "model": "agy/gemini-3-flash",
+   "provider": "agy",
+   "effort": "default",
+   "lineage": "gemini",
+   "served_provider": "antigravity",
+   "served_model": "gemini-3-flash",
+   "timestamp": "2026-12-19 20:02:13 UTC",
+   "lines": [
+    "Lines of silent code,",
+    "Logic wakes the sleeping screen,",
+    "Worlds are built anew."
+   ]
+  },
+  {
+   "model": "agy/gemini-3.1-flash-lite",
+   "provider": "agy",
+   "effort": "default",
+   "lineage": "gemini",
+   "served_provider": "antigravity",
+   "served_model": "gemini-3.1-flash-lite",
+   "timestamp": "2026-12-19 20:02:12 UTC",
+   "lines": [
+    "Lines of quiet text,",
+    "Sleeping logic starts to wake,",
+    "World within the screen."
+   ]
+  },
+  {
+   "model": "agy/gemini-3.5-flash-lite",
+   "provider": "agy",
+   "effort": "default",
+   "lineage": "gemini",
+   "served_provider": "antigravity",
+   "served_model": "gemini-3.5-flash-lite",
+   "timestamp": "2026-12-19 20:02:12 UTC",
+   "lines": [
+    "Silent lines of code,",
+    "Logic flows in steady streams,",
+    "Bugs dissolve away."
+   ]
+  },
+  {
+   "model": "agy/gemini-helium-high",
+   "provider": "agy",
+   "effort": "high",
+   "lineage": "gemini",
+   "served_provider": "antigravity",
+   "served_model": "gemini-helium-high",
+   "timestamp": "2026-12-19 20:02:10 UTC",
+   "lines": [
+    "Soft winds start to blow",
+    "Falling leaves drift to the ground",
+    "Winter is now near"
+   ]
+  },
+  {
+   "model": "agy/gemini-helium-tiered-high",
+   "provider": "agy",
+   "effort": "high",
+   "lineage": "gemini",
+   "served_provider": "antigravity",
+   "served_model": "gemini-helium-tiered-high",
+   "timestamp": "2026-12-19 20:02:16 UTC",
+   "lines": [
+    "Silent autumn wind",
+    "Drifting through the golden leaves",
+    "Winter waits nearby"
+   ]
+  },
+  {
+   "model": "bazaarlink/auto:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "other",
+   "served_provider": "bzl",
+   "served_model": "auto:free",
+   "timestamp": "2026-12-19 20:02:16 UTC",
+   "lines": [
+    "Old pond still and deep",
+    "A frog jumps in with a splash",
+    "Water sound echoes"
+   ]
+  },
+  {
+   "model": "bazaarlink/deepseek/deepseek-flash-free:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "deepseek",
+   "served_provider": "bzl",
+   "served_model": "deepseek/deepseek-flash-free:free",
+   "timestamp": "2026-12-19 20:02:14 UTC",
+   "lines": [
+    "Morning dew glistens",
+    "On a silent spider's web",
+    "World wakes up anew"
+   ]
+  },
+  {
+   "model": "bazaarlink/nvidia/nemotron-3.5-lightning-free:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "bzl",
+   "served_model": "nvidia/nemotron-3.5-lightning-free:free",
+   "timestamp": "2026-12-19 20:02:32 UTC",
+   "lines": [
+    "Misty mountain dawn",
+    "Soft winds carry morning songs",
+    "Light breaks the quiet"
+   ]
+  },
+  {
+   "model": "bazaarlink/qwen/qwen3.7-flash:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "qwen",
+   "served_provider": "bzl",
+   "served_model": "qwen/qwen3.7-flash:free",
+   "timestamp": "2026-12-19 20:02:11 UTC",
+   "lines": [
+    "Soft moonlight descends,",
+    "Silent shadows touch the ground,",
+    "Night whispers to us."
+   ]
+  },
+  {
+   "model": "cloudflare-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "llama",
+   "served_provider": "cf",
+   "served_model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "timestamp": "2026-12-19 20:02:12 UTC",
+   "lines": [
+    "Snowflakes gently fall",
+    "Blanketing the winter scene",
+    "Frosty peaceful hush"
+   ]
+  },
+  {
+   "model": "cloudflare-ai/@cf/mistral/mistral-7b-instruct-v0.2-lora",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "mistral",
+   "served_provider": "cf",
+   "served_model": "@cf/mistral/mistral-7b-instruct-v0.2-lora",
+   "timestamp": "2026-12-19 20:02:11 UTC",
+   "lines": [
+    "Cherry blossoms bloom,",
+    "Silence whispers in wind,",
+    "Spring's gentle secret."
+   ]
+  },
+  {
+   "model": "cloudflare-ai/@cf/qwen/qwen2.5-coder-32b-instruct",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "qwen",
+   "served_provider": "cf",
+   "served_model": "@cf/qwen/qwen2.5-coder-32b-instruct",
+   "timestamp": "2026-12-19 20:02:14 UTC",
+   "lines": [
+    "Morning dew glistens,",
+    "Cherry blossoms whisper peace,",
+    "Sunrise paints the sky."
+   ]
+  },
+  {
+   "model": "cloudflare-ai/@cf/zai-org/glm-4.7-flash",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "glm",
+   "served_provider": "cf",
+   "served_model": "@cf/zai-org/glm-4.7-flash",
+   "timestamp": "2026-12-19 20:02:15 UTC",
+   "lines": [
+    "Pink petals drift and fall,",
+    "Soft wind across the garden,",
+    "Spring returns once more."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-r1-distill-qwen-32b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "served_provider": "cfp",
+   "served_model": "deepseek-ai/deepseek-r1-distill-qwen-32b",
+   "timestamp": "2026-12-19 20:02:20 UTC",
+   "lines": [
+    "Snow falls on the ground,",
+    "White covers all the trees,",
+    "Winter is here now."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-v4-flash-0731",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "served_provider": "cfp",
+   "served_model": "deepseek-ai/deepseek-v4-flash-0731",
+   "timestamp": "2026-12-19 20:02:24 UTC",
+   "lines": [
+    "Starlight fades away,",
+    "Shadows stretch across the floor,",
+    "Silence fills the room."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-v4-pro-0813",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "served_provider": "cfp",
+   "served_model": "deepseek-ai/deepseek-v4-pro-0813",
+   "timestamp": "2026-12-19 20:02:26 UTC",
+   "lines": [
+    "Quiet evening light,",
+    "Stars shine bright above the trees,",
+    "Dreams drift on the breeze."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/meta/llama-3.1-8b-instruct-fp8",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "llama",
+   "served_provider": "cfp",
+   "served_model": "meta/llama-3.1-8b-instruct-fp8",
+   "timestamp": "2026-12-19 20:02:31 UTC",
+   "lines": [
+    "Silent snow falls gently,",
+    "Blanketing the world in white,",
+    "Winter's quiet breath."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/meta/llama-4-scout-17b-16e-instruct",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "llama",
+   "served_provider": "cfp",
+   "served_model": "meta/llama-4-scout-17b-16e-instruct",
+   "timestamp": "2026-12-19 20:02:35 UTC",
+   "lines": [
+    "SnowSnowflflakesakes gently gently fall fall",
+    "BlankBlanketingeting the the winter winter scene scene",
+    "FFrostrostyy peaceful peaceful hush hush"
+   ]
+  },
+  {
+   "model": "cloudflare-playground/moonshotai/kimi-k2.6",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "kimi",
+   "served_provider": "cfp",
+   "served_model": "moonshotai/kimi-k2.6",
+   "timestamp": "2026-12-19 20:02:41 UTC",
+   "lines": [
+    "Stars shine in the sky,",
+    "Moonlight touches the grass,",
+    "Peace is in the air."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/moonshotai/kimi-k2.7-code",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "kimi",
+   "served_provider": "cfp",
+   "served_model": "moonshotai/kimi-k2.7-code",
+   "timestamp": "2026-12-19 20:02:42 UTC",
+   "lines": [
+    "Snow falls gently down,",
+    "Blanketing the world in white,",
+    "Peace rests on the land."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/nvidia/nemotron-3-120b-a12b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "cfp",
+   "served_model": "nvidia/nemotron-3-120b-a12b",
+   "timestamp": "2026-12-19 20:02:54 UTC",
+   "lines": [
+    "Silent moonlight falls,",
+    "Stars like diamonds in the sky,",
+    "Peaceful and still."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/qwen/qwen3-30b-a3b-fp8",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "qwen",
+   "served_provider": "cfp",
+   "served_model": "qwen/qwen3-30b-a3b-fp8",
+   "timestamp": "2026-12-19 20:02:47 UTC",
+   "lines": [
+    "Golden sun shines,",
+    "Warm breeze through the trees so green,",
+    "Summer days are here."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/qwen/qwq-32b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "qwen",
+   "served_provider": "cfp",
+   "served_model": "qwen/qwq-32b",
+   "timestamp": "2026-12-19 20:02:49 UTC",
+   "lines": [
+    "Leaves turn gold and red,",
+    "Autumn breeze whispers through the trees,",
+    "Winter starts soon."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/zai-org/glm-5.2",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "glm",
+   "served_provider": "cfp",
+   "served_model": "zai-org/glm-5.2",
+   "timestamp": "2026-12-19 20:02:53 UTC",
+   "lines": [
+    "Snow falls soft and white,",
+    "Covering paths of stone and dust,",
+    "Winter brings a hush."
+   ]
+  },
+  {
+   "model": "gemini/gemini-2.5-flash",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "served_provider": "gemini",
+   "served_model": "gemini-2.5-flash",
+   "timestamp": "2026-12-19 20:02:14 UTC",
+   "lines": [
+    "Silent winter snow,",
+    "Blankets all the sleeping earth,",
+    "Peaceful morning light."
+   ]
+  },
+  {
+   "model": "gemini/gemini-3-flash-preview",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "served_provider": "gemini",
+   "served_model": "gemini-3-flash-preview",
+   "timestamp": "2026-12-19 20:02:11 UTC",
+   "lines": [
+    "Golden sun descends",
+    "Shadows stretch across the field",
+    "Night begins to fall"
+   ]
+  },
+  {
+   "model": "mistral/codestral-latest",
+   "provider": "mistral",
+   "effort": "default",
+   "lineage": "mistral",
+   "served_provider": "mistral",
+   "served_model": "codestral-latest",
+   "timestamp": "2026-12-19 20:02:12 UTC",
+   "lines": [
+    "Autumn leaves fall down,",
+    "rustling whispers of the wind,",
+    "crimson dance on ground."
+   ]
+  },
+  {
+   "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "provider": "nvidia",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "nvidia",
+   "served_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "timestamp": "2026-12-19 20:02:17 UTC",
+   "lines": [
+    "Soft snow falls gently",
+    "Covering the sleeping ground",
+    "Winter hush surrounds"
+   ]
+  },
+  {
+   "model": "openrouter/liquid/lfm-3-1.7b:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "liquid",
+   "served_provider": "openrouter",
+   "served_model": "liquid/lfm-3-1.7b:free",
+   "timestamp": "2026-12-19 20:03:29 UTC",
+   "lines": [
+    "Autumn leaves descend",
+    "Golden light paints the river",
+    "Night sighs into dreams"
+   ]
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "openrouter",
+   "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "timestamp": "2026-12-19 20:03:29 UTC",
+   "lines": [
+    "Morning light on pond",
+    "ripples whisper soft and slow",
+    "sunrise sings in gold"
+   ]
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "openrouter",
+   "served_model": "nvidia/nemotron-3.5-lightning:free",
+   "timestamp": "2026-12-19 20:03:43 UTC",
+   "lines": [
+    "Red leaves drifting down",
+    "Wind softly whispers through trees",
+    "Night sky stars appear"
+   ]
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "openrouter",
+   "served_model": "nvidia/nemotron-3.5-super-vl:free",
+   "timestamp": "2026-12-19 20:03:32 UTC",
+   "lines": [
+    "Soft snow falls tonight,",
+    "Moonlight paints the garden white,",
+    "Silence fills the air."
+   ]
+  },
+  {
+   "model": "openrouter/prime-intellect/intellect-4:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "served_provider": "openrouter",
+   "served_model": "prime-intellect/intellect-4:free",
+   "timestamp": "2026-12-19 20:03:50 UTC",
+   "lines": [
+    "cherry blossoms fall",
+    "petals drift on still water",
+    "spring whispers goodbye"
+   ]
+  },
+  {
+   "model": "openrouter/prime-intellect/intellect-4:free-max",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "served_provider": "openrouter",
+   "served_model": "prime-intellect/intellect-4:free",
+   "timestamp": "2026-12-19 20:03:39 UTC",
+   "lines": [
+    "The autumn wind blows",
+    "crimson leaves fall softly down",
+    "rivers turn to ice"
+   ]
+  },
+  {
+   "model": "openrouter/recursive/flint-v1.1:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "served_provider": "openrouter",
+   "served_model": "recursive/flint-v1.1:free",
+   "timestamp": "2026-12-19 20:04:22 UTC",
+   "lines": [
+    "Wind moves the tall grass",
+    "A soft breeze rustles the leaves",
+    "Night comes with cool stars"
+   ]
+  },
+  {
+   "model": "openrouter/~recursive/flint-latest:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "served_provider": "openrouter",
+   "served_model": "~recursive/flint-latest:free",
+   "timestamp": "2026-12-19 20:02:53 UTC",
+   "lines": [
+    "Autumn leaves descend",
+    "Softly to the quiet ground",
+    "Wind breathes through the trees"
+   ]
+  }
+ ],
+ "models": [
+  {
+   "model": "agnes/agnes-2.5-flash",
+   "provider": "agnes",
+   "effort": "default",
+   "lineage": "agnes",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:11 UTC"
+  },
+  {
+   "model": "agy/gemini-3-flash",
+   "provider": "agy",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:13 UTC"
+  },
+  {
+   "model": "agy/gemini-3.1-flash-lite",
+   "provider": "agy",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:12 UTC"
+  },
+  {
+   "model": "agy/gemini-3.5-flash-lite",
+   "provider": "agy",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:12 UTC"
+  },
+  {
+   "model": "cloudflare-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "llama",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:12 UTC"
+  },
+  {
+   "model": "cloudflare-ai/@cf/mistral/mistral-7b-instruct-v0.2-lora",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "mistral",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:11 UTC"
+  },
+  {
+   "model": "cloudflare-ai/@cf/qwen/qwen2.5-coder-32b-instruct",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:14 UTC"
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-r1-distill-qwen-32b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:20 UTC"
+  },
+  {
+   "model": "cloudflare-playground/moonshotai/kimi-k2.6",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "kimi",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:41 UTC"
+  },
+  {
+   "model": "cloudflare-playground/qwen/qwen3-30b-a3b-fp8",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:47 UTC"
+  },
+  {
+   "model": "cloudflare-playground/zai-org/glm-5.2",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "glm",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:53 UTC"
+  },
+  {
+   "model": "gemini/gemini-2.5-flash",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:14 UTC"
+  },
+  {
+   "model": "mistral/codestral-latest",
+   "provider": "mistral",
+   "effort": "default",
+   "lineage": "mistral",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:12 UTC"
+  },
+  {
+   "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "provider": "nvidia",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:17 UTC"
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:03:29 UTC"
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:03:32 UTC"
+  },
+  {
+   "model": "openrouter/recursive/flint-v1.1:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:04:22 UTC"
+  },
+  {
+   "model": "openrouter/~recursive/flint-latest:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 29,
+   "last_ok": "2026-12-19 20:02:53 UTC"
+  },
+  {
+   "model": "agy/gemini-helium-high",
+   "provider": "agy",
+   "effort": "high",
+   "lineage": "gemini",
+   "asked": 4,
+   "ok": 4,
+   "last_ok": "2026-12-19 20:02:10 UTC"
+  },
+  {
+   "model": "agy/gemini-helium-tiered-high",
+   "provider": "agy",
+   "effort": "high",
+   "lineage": "gemini",
+   "asked": 4,
+   "ok": 4,
+   "last_ok": "2026-12-19 20:02:16 UTC"
+  },
+  {
+   "model": "openrouter/prime-intellect/intellect-4:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 3,
+   "ok": 3,
+   "last_ok": "2026-12-19 20:03:50 UTC"
+  },
+  {
+   "model": "openrouter/prime-intellect/intellect-4:free-max",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 3,
+   "ok": 3,
+   "last_ok": "2026-12-19 20:03:39 UTC"
+  },
+  {
+   "model": "cloudflare-ai/@cf/zai-org/glm-4.7-flash",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "glm",
+   "asked": 29,
+   "ok": 28,
+   "last_ok": "2026-12-19 20:02:15 UTC"
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-v4-flash-0731",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "asked": 29,
+   "ok": 28,
+   "last_ok": "2026-12-19 20:02:24 UTC"
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-v4-pro-0813",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "asked": 29,
+   "ok": 28,
+   "last_ok": "2026-12-19 20:02:26 UTC"
+  },
+  {
+   "model": "cloudflare-playground/meta/llama-3.1-8b-instruct-fp8",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "llama",
+   "asked": 29,
+   "ok": 28,
+   "last_ok": "2026-12-19 20:02:31 UTC"
+  },
+  {
+   "model": "cloudflare-playground/nvidia/nemotron-3-120b-a12b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 29,
+   "ok": 28,
+   "last_ok": "2026-12-19 20:02:54 UTC"
+  },
+  {
+   "model": "cloudflare-playground/qwen/qwq-32b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 28,
+   "last_ok": "2026-12-19 20:02:49 UTC"
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 29,
+   "ok": 28,
+   "last_ok": "2026-12-19 15:02:27 UTC"
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 29,
+   "ok": 28,
+   "last_ok": "2026-12-19 20:03:43 UTC"
+  },
+  {
+   "model": "agnes/agnes-3.0-flash",
+   "provider": "agnes",
+   "effort": "default",
+   "lineage": "agnes",
+   "asked": 29,
+   "ok": 27,
+   "last_ok": "2026-12-19 20:02:12 UTC"
+  },
+  {
+   "model": "cloudflare-playground/meta/llama-4-scout-17b-16e-instruct",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "llama",
+   "asked": 29,
+   "ok": 27,
+   "last_ok": "2026-12-19 20:02:35 UTC"
+  },
+  {
+   "model": "openrouter/liquid/lfm-3-1.7b:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "liquid",
+   "asked": 29,
+   "ok": 27,
+   "last_ok": "2026-12-19 20:03:29 UTC"
+  },
+  {
+   "model": "cloudflare-playground/moonshotai/kimi-k2.7-code",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "kimi",
+   "asked": 29,
+   "ok": 26,
+   "last_ok": "2026-12-19 20:02:42 UTC"
+  },
+  {
+   "model": "gemini/gemini-3-flash-preview",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 25,
+   "last_ok": "2026-12-19 20:02:11 UTC"
+  },
+  {
+   "model": "bazaarlink/auto:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 24,
+   "last_ok": "2026-12-19 20:02:16 UTC"
+  },
+  {
+   "model": "bazaarlink/nvidia/nemotron-3.5-lightning-free:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 29,
+   "ok": 24,
+   "last_ok": "2026-12-19 20:02:32 UTC"
+  },
+  {
+   "model": "bazaarlink/deepseek/deepseek-flash-free:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "deepseek",
+   "asked": 29,
+   "ok": 21,
+   "last_ok": "2026-12-19 20:02:14 UTC"
+  },
+  {
+   "model": "bazaarlink/stealth/glyph-cluster:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 17,
+   "last_ok": "2026-12-19 15:01:53 UTC"
+  },
+  {
+   "model": "openrouter/z-ai/glm-5.3:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "glm",
+   "asked": 9,
+   "ok": 5,
+   "last_ok": "2026-12-19 05:00:17 UTC"
+  },
+  {
+   "model": "openrouter/z-ai/glm-5.3:free-max",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "glm",
+   "asked": 9,
+   "ok": 5,
+   "last_ok": "2026-12-19 05:00:14 UTC"
+  },
+  {
+   "model": "openrouter/~z-ai/glm-latest:free-max",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "glm",
+   "asked": 9,
+   "ok": 5,
+   "last_ok": "2026-12-19 04:59:28 UTC"
+  },
+  {
+   "model": "bazaarlink/qwen/qwen3.7-flash:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 16,
+   "last_ok": "2026-12-19 20:02:11 UTC"
+  },
+  {
+   "model": "bazaarlink/reflection/beam-contributor:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 13,
+   "last_ok": "2026-12-19 15:01:43 UTC"
+  },
+  {
+   "model": "openrouter/~z-ai/glm-latest:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "glm",
+   "asked": 9,
+   "ok": 3,
+   "last_ok": "2026-12-19 04:59:34 UTC"
+  },
+  {
+   "model": "agy/claude-opus-5-5-high",
+   "provider": "agy",
+   "effort": "high",
+   "lineage": "claude",
+   "asked": 29,
+   "ok": 8,
+   "last_ok": "2026-12-11 04:59:10 UTC"
+  },
+  {
+   "model": "agy/claude-sonnet-5-5-high",
+   "provider": "agy",
+   "effort": "high",
+   "lineage": "claude",
+   "asked": 29,
+   "ok": 8,
+   "last_ok": "2026-12-11 04:59:08 UTC"
+  },
+  {
+   "model": "cloudflare-playground/mistralai/mistral-small-3.1-24b-instruct",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "mistral",
+   "asked": 29,
+   "ok": 6,
+   "last_ok": "2026-12-10 20:02:40 UTC"
+  },
+  {
+   "model": "openrouter/google/gemma-4-31b-it:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 6,
+   "last_ok": "2026-12-10 10:04:02 UTC"
+  },
+  {
+   "model": "cloudflare-playground/ibm-granite/granite-4.0-h-micro",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "granite",
+   "asked": 29,
+   "ok": 4,
+   "last_ok": "2026-12-18 15:01:21 UTC"
+  },
+  {
+   "model": "openrouter/google/gemma-4-26b-a4b-it:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 4,
+   "last_ok": "2026-12-10 10:05:07 UTC"
+  },
+  {
+   "model": "agy/gemini-nano-banana-3",
+   "provider": "agy",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 18,
+   "ok": 1,
+   "last_ok": "2026-12-08 20:02:10 UTC"
+  },
+  {
+   "model": "agy/claude-opus-4-6-thinking",
+   "provider": "agy",
+   "effort": "default",
+   "lineage": "claude",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "agy/claude-sonnet-4-6",
+   "provider": "agy",
+   "effort": "default",
+   "lineage": "claude",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "agy/gemini-3.6-flash-low",
+   "provider": "agy",
+   "effort": "low",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "agy/gemini-3.8-flash-tiered",
+   "provider": "agy",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "agy/gemini-pro-agent",
+   "provider": "agy",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "cloudflare-playground/aisingapore/gemma-sea-lion-v4-27b-it",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "cohere/cohere-transcribe-03-2026",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "cohere/command-a-03-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "cohere/command-a-reasoning-08-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "cohere/command-a-vision-07-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "cohere/command-r-08-2024",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "cohere/command-r-plus-08-2024",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "cohere/command-r7b-12-2024",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "gemini/gemini-2.5-flash-lite",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "gemini/gemini-3.5-transcribe-live",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "gemini/lyria-3-clip-preview",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "gemini/lyria-3-pro-preview",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "gemini/lyria-3.5",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "groq/allam-2-7b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "groq/groq/compound",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "groq/openai/gpt-oss-120b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "gpt-oss",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "groq/openai/gpt-oss-20b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "gpt-oss",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "groq/qwen/qwen3.6-27b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "groq/qwen/qwen3.8-27b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/CohereLabs/c4ai-command-r7b-12-2024",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/MiniMaxAI/MiniMax-M3",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "minimax",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/Qwen/Qwen3.5-122B-A10B",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/Qwen/Qwen3.5-397B-A17B",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/Qwen/Qwen3.6-35B-A3B",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/XiaomiMiMo/MiMo-V2.5-Pro",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/baidu/ERNIE-4.5-VL-424B-A47B-Base-PT",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/deepseek-ai/DeepSeek-V4-Flash",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "deepseek",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/deepseek-ai/DeepSeek-V4-Pro",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "deepseek",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/inclusionAI/Ling-2.6-1T",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "ling",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "llama",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "huggingchat/stepfun-ai/Step-3.7-Flash",
+   "provider": "huggingchat",
+   "effort": "default",
+   "lineage": "stepfun",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "mistral/mistral-medium-3-5",
+   "provider": "mistral",
+   "effort": "default",
+   "lineage": "mistral",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "mistral/mistral-small-latest",
+   "provider": "mistral",
+   "effort": "default",
+   "lineage": "mistral",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "openrouter/cohere/north-mini-code:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "openrouter/dots-studio/dots-3-note-preview:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "dots",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "openrouter/liquid/lfm-2.5-2.6b:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "liquid",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "openrouter/recursive/flint-v1.0:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "openrouter/scaledown/toolcall-fast:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 9,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "openrouter/scaledown/toolcall:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "qoder/kimi-k3",
+   "provider": "qoder",
+   "effort": "default",
+   "lineage": "kimi",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "qoder/qwen3.7-max",
+   "provider": "qoder",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "qoder/qwen3.7-plus",
+   "provider": "qoder",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "qoder/qwen3.8-max-preview",
+   "provider": "qoder",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "uncloseai/turboderp/Qwen3.8-27B-exl3",
+   "provider": "uncloseai",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 29,
+   "ok": 0,
+   "last_ok": null
+  }
+ ],
+ "cloud": {
+  "haikus": 1131,
+  "words": [
+   {
+    "word": "leaves",
+    "uses": 318,
+    "weight": 32.124,
+    "owner": null,
+    "families": [
+     [
+      "mistral",
+      48
+     ],
+     [
+      "nemotron",
+      64
+     ],
+     [
+      "other",
+      58
+     ]
+    ],
+    "models": 43
+   },
+   {
+    "word": "falls",
+    "uses": 249,
+    "weight": 25.785,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      53
+     ],
+     [
+      "kimi",
+      31
+     ],
+     [
+      "qwen",
+      42
+     ]
+    ],
+    "models": 31
+   },
+   {
+    "word": "soft",
+    "uses": 274,
+    "weight": 25.601,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      82
+     ],
+     [
+      "other",
+      57
+     ],
+     [
+      "qwen",
+      32
+     ]
+    ],
+    "models": 42
+   },
+   {
+    "word": "winter",
+    "uses": 242,
+    "weight": 24.179,
+    "owner": null,
+    "families": [
+     [
+      "llama",
+      51
+     ],
+     [
+      "deepseek",
+      42
+     ],
+     [
+      "kimi",
+      25
+     ]
+    ],
+    "models": 33
+   },
+   {
+    "word": "silent",
+    "uses": 257,
+    "weight": 23.29,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      92
+     ],
+     [
+      "qwen",
+      35
+     ],
+     [
+      "deepseek",
+      34
+     ]
+    ],
+    "models": 43
+   },
+   {
+    "word": "fall",
+    "uses": 215,
+    "weight": 22.977,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      70
+     ],
+     [
+      "mistral",
+      40
+     ],
+     [
+      "agnes",
+      16
+     ]
+    ],
+    "models": 40
+   },
+   {
+    "word": "quiet",
+    "uses": 214,
+    "weight": 21.265,
+    "owner": null,
+    "families": [
+     [
+      "other",
+      60
+     ],
+     [
+      "agnes",
+      21
+     ],
+     [
+      "nemotron",
+      36
+     ]
+    ],
+    "models": 45
+   },
+   {
+    "word": "snow",
+    "uses": 202,
+    "weight": 20.906,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      44
+     ],
+     [
+      "qwen",
+      36
+     ],
+     [
+      "kimi",
+      26
+     ]
+    ],
+    "models": 32
+   },
+   {
+    "word": "morning",
+    "uses": 216,
+    "weight": 20.556,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      70
+     ],
+     [
+      "other",
+      57
+     ],
+     [
+      "liquid",
+      11
+     ]
+    ],
+    "models": 39
+   },
+   {
+    "word": "wind",
+    "uses": 205,
+    "weight": 19.52,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      57
+     ],
+     [
+      "other",
+      41
+     ],
+     [
+      "mistral",
+      21
+     ]
+    ],
+    "models": 39
+   },
+   {
+    "word": "autumn",
+    "uses": 178,
+    "weight": 18.826,
+    "owner": "mistral",
+    "families": [
+     [
+      "mistral",
+      57
+     ],
+     [
+      "other",
+      38
+     ],
+     [
+      "agnes",
+      14
+     ]
+    ],
+    "models": 34
+   },
+   {
+    "word": "light",
+    "uses": 181,
+    "weight": 17.507,
+    "owner": null,
+    "families": [
+     [
+      "other",
+      45
+     ],
+     [
+      "nemotron",
+      43
+     ],
+     [
+      "gemini",
+      27
+     ]
+    ],
+    "models": 42
+   },
+   {
+    "word": "down",
+    "uses": 148,
+    "weight": 16.499,
+    "owner": null,
+    "families": [
+     [
+      "mistral",
+      29
+     ],
+     [
+      "liquid",
+      10
+     ],
+     [
+      "kimi",
+      13
+     ]
+    ],
+    "models": 31
+   },
+   {
+    "word": "white",
+    "uses": 158,
+    "weight": 16.415,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      39
+     ],
+     [
+      "kimi",
+      25
+     ],
+     [
+      "deepseek",
+      31
+     ]
+    ],
+    "models": 22
+   },
+   {
+    "word": "whispers",
+    "uses": 149,
+    "weight": 15.766,
+    "owner": null,
+    "families": [
+     [
+      "mistral",
+      31
+     ],
+     [
+      "qwen",
+      32
+     ],
+     [
+      "other",
+      22
+     ]
+    ],
+    "models": 35
+   },
+   {
+    "word": "night",
+    "uses": 158,
+    "weight": 15.631,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      32
+     ],
+     [
+      "gemini",
+      26
+     ],
+     [
+      "kimi",
+      15
+     ]
+    ],
+    "models": 40
+   },
+   {
+    "word": "through",
+    "uses": 167,
+    "weight": 15.501,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      43
+     ],
+     [
+      "gemini",
+      35
+     ],
+     [
+      "other",
+      34
+     ]
+    ],
+    "models": 44
+   },
+   {
+    "word": "softly",
+    "uses": 138,
+    "weight": 13.92,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      22
+     ],
+     [
+      "other",
+      25
+     ],
+     [
+      "kimi",
+      14
+     ]
+    ],
+    "models": 36
+   },
+   {
+    "word": "world",
+    "uses": 135,
+    "weight": 13.729,
+    "owner": null,
+    "families": [
+     [
+      "kimi",
+      17
+     ],
+     [
+      "deepseek",
+      23
+     ],
+     [
+      "qwen",
+      20
+     ]
+    ],
+    "models": 33
+   },
+   {
+    "word": "peace",
+    "uses": 126,
+    "weight": 13.725,
+    "owner": null,
+    "families": [
+     [
+      "kimi",
+      18
+     ],
+     [
+      "deepseek",
+      26
+     ],
+     [
+      "qwen",
+      23
+     ]
+    ],
+    "models": 25
+   },
+   {
+    "word": "gently",
+    "uses": 115,
+    "weight": 12.443,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      69
+     ],
+     [
+      "qwen",
+      13
+     ],
+     [
+      "liquid",
+      6
+     ]
+    ],
+    "models": 21
+   },
+   {
+    "word": "cold",
+    "uses": 120,
+    "weight": 11.63,
+    "owner": null,
+    "families": [
+     [
+      "other",
+      36
+     ],
+     [
+      "deepseek",
+      21
+     ],
+     [
+      "glm",
+      12
+     ]
+    ],
+    "models": 31
+   },
+   {
+    "word": "gentle",
+    "uses": 96,
+    "weight": 11.024,
+    "owner": "mistral",
+    "families": [
+     [
+      "mistral",
+      35
+     ],
+     [
+      "llama",
+      10
+     ],
+     [
+      "deepseek",
+      10
+     ]
+    ],
+    "models": 29
+   },
+   {
+    "word": "air",
+    "uses": 96,
+    "weight": 10.968,
+    "owner": null,
+    "families": [
+     [
+      "mistral",
+      19
+     ],
+     [
+      "qwen",
+      16
+     ],
+     [
+      "liquid",
+      8
+     ]
+    ],
+    "models": 28
+   },
+   {
+    "word": "ground",
+    "uses": 107,
+    "weight": 10.584,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      23
+     ],
+     [
+      "kimi",
+      13
+     ],
+     [
+      "qwen",
+      16
+     ]
+    ],
+    "models": 27
+   },
+   {
+    "word": "peaceful",
+    "uses": 95,
+    "weight": 10.346,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      67
+     ],
+     [
+      "mistral",
+      9
+     ],
+     [
+      "deepseek",
+      6
+     ]
+    ],
+    "models": 12
+   },
+   {
+    "word": "drift",
+    "uses": 81,
+    "weight": 8.475,
+    "owner": null,
+    "families": [
+     [
+      "agnes",
+      15
+     ],
+     [
+      "nemotron",
+      18
+     ],
+     [
+      "other",
+      15
+     ]
+    ],
+    "models": 32
+   },
+   {
+    "word": "earth",
+    "uses": 90,
+    "weight": 8.451,
+    "owner": null,
+    "families": [
+     [
+      "gemini",
+      20
+     ],
+     [
+      "nemotron",
+      19
+     ],
+     [
+      "other",
+      15
+     ]
+    ],
+    "models": 35
+   },
+   {
+    "word": "green",
+    "uses": 82,
+    "weight": 8.092,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      27
+     ],
+     [
+      "nemotron",
+      23
+     ],
+     [
+      "claude",
+      5
+     ]
+    ],
+    "models": 23
+   },
+   {
+    "word": "hush",
+    "uses": 73,
+    "weight": 7.998,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      64
+     ],
+     [
+      "agnes",
+      2
+     ],
+     [
+      "liquid",
+      1
+     ]
+    ],
+    "models": 11
+   },
+   {
+    "word": "dew",
+    "uses": 72,
+    "weight": 7.927,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      23
+     ],
+     [
+      "liquid",
+      8
+     ],
+     [
+      "claude",
+      6
+     ]
+    ],
+    "models": 23
+   },
+   {
+    "word": "spring",
+    "uses": 79,
+    "weight": 7.89,
+    "owner": "agnes",
+    "families": [
+     [
+      "agnes",
+      15
+     ],
+     [
+      "nemotron",
+      16
+     ],
+     [
+      "glm",
+      9
+     ]
+    ],
+    "models": 35
+   },
+   {
+    "word": "silence",
+    "uses": 77,
+    "weight": 7.878,
+    "owner": null,
+    "families": [
+     [
+      "other",
+      19
+     ],
+     [
+      "deepseek",
+      12
+     ],
+     [
+      "glm",
+      9
+     ]
+    ],
+    "models": 31
+   },
+   {
+    "word": "winter's",
+    "uses": 64,
+    "weight": 7.633,
+    "owner": "mistral",
+    "families": [
+     [
+      "mistral",
+      19
+     ],
+     [
+      "deepseek",
+      12
+     ],
+     [
+      "granite",
+      2
+     ]
+    ],
+    "models": 18
+   },
+   {
+    "word": "golden",
+    "uses": 82,
+    "weight": 7.63,
+    "owner": null,
+    "families": [
+     [
+      "gemini",
+      21
+     ],
+     [
+      "nemotron",
+      21
+     ],
+     [
+      "kimi",
+      6
+     ]
+    ],
+    "models": 30
+   },
+   {
+    "word": "trees",
+    "uses": 75,
+    "weight": 7.443,
+    "owner": null,
+    "families": [
+     [
+      "other",
+      17
+     ],
+     [
+      "nemotron",
+      17
+     ],
+     [
+      "deepseek",
+      9
+     ]
+    ],
+    "models": 32
+   },
+   {
+    "word": "rain",
+    "uses": 75,
+    "weight": 7.324,
+    "owner": "liquid",
+    "families": [
+     [
+      "liquid",
+      10
+     ],
+     [
+      "other",
+      22
+     ],
+     [
+      "nemotron",
+      14
+     ]
+    ],
+    "models": 23
+   },
+   {
+    "word": "blanketing",
+    "uses": 68,
+    "weight": 7.207,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      33
+     ],
+     [
+      "deepseek",
+      13
+     ],
+     [
+      "kimi",
+      7
+     ]
+    ],
+    "models": 12
+   },
+   {
+    "word": "breeze",
+    "uses": 80,
+    "weight": 7.042,
+    "owner": null,
+    "families": [
+     [
+      "qwen",
+      14
+     ],
+     [
+      "gemini",
+      17
+     ],
+     [
+      "nemotron",
+      16
+     ]
+    ],
+    "models": 29
+   },
+   {
+    "word": "breath",
+    "uses": 64,
+    "weight": 6.889,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      13
+     ],
+     [
+      "other",
+      14
+     ],
+     [
+      "agnes",
+      7
+     ]
+    ],
+    "models": 31
+   },
+   {
+    "word": "still",
+    "uses": 66,
+    "weight": 6.701,
+    "owner": "agnes",
+    "families": [
+     [
+      "agnes",
+      17
+     ],
+     [
+      "other",
+      23
+     ],
+     [
+      "deepseek",
+      9
+     ]
+    ],
+    "models": 27
+   },
+   {
+    "word": "code",
+    "uses": 84,
+    "weight": 6.641,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      84
+     ]
+    ],
+    "models": 3
+   },
+   {
+    "word": "cherry",
+    "uses": 62,
+    "weight": 6.42,
+    "owner": "agnes",
+    "families": [
+     [
+      "agnes",
+      17
+     ],
+     [
+      "qwen",
+      13
+     ],
+     [
+      "nemotron",
+      10
+     ]
+    ],
+    "models": 24
+   },
+   {
+    "word": "logic",
+    "uses": 81,
+    "weight": 6.404,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      81
+     ]
+    ],
+    "models": 3
+   },
+   {
+    "word": "sunlight",
+    "uses": 74,
+    "weight": 6.376,
+    "owner": "nemotron",
+    "families": [
+     [
+      "nemotron",
+      41
+     ],
+     [
+      "liquid",
+      4
+     ],
+     [
+      "other",
+      10
+     ]
+    ],
+    "models": 24
+   },
+   {
+    "word": "pond",
+    "uses": 74,
+    "weight": 6.314,
+    "owner": "other",
+    "families": [
+     [
+      "other",
+      25
+     ],
+     [
+      "nemotron",
+      25
+     ],
+     [
+      "agnes",
+      8
+     ]
+    ],
+    "models": 19
+   },
+   {
+    "word": "stars",
+    "uses": 60,
+    "weight": 6.23,
+    "owner": "deepseek",
+    "families": [
+     [
+      "deepseek",
+      19
+     ],
+     [
+      "kimi",
+      8
+     ],
+     [
+      "qwen",
+      9
+     ]
+    ],
+    "models": 20
+   },
+   {
+    "word": "sky",
+    "uses": 59,
+    "weight": 6.21,
+    "owner": null,
+    "families": [
+     [
+      "qwen",
+      14
+     ],
+     [
+      "nemotron",
+      13
+     ],
+     [
+      "glm",
+      7
+     ]
+    ],
+    "models": 21
+   },
+   {
+    "word": "begins",
+    "uses": 65,
+    "weight": 6.167,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      26
+     ],
+     [
+      "nemotron",
+      11
+     ],
+     [
+      "agnes",
+      4
+     ]
+    ],
+    "models": 27
+   },
+   {
+    "word": "blossoms",
+    "uses": 59,
+    "weight": 6.156,
+    "owner": "agnes",
+    "families": [
+     [
+      "agnes",
+      17
+     ],
+     [
+      "qwen",
+      13
+     ],
+     [
+      "nemotron",
+      9
+     ]
+    ],
+    "models": 22
+   },
+   {
+    "word": "grass",
+    "uses": 65,
+    "weight": 5.887,
+    "owner": "nemotron",
+    "families": [
+     [
+      "nemotron",
+      30
+     ],
+     [
+      "llama",
+      8
+     ],
+     [
+      "gemini",
+      7
+     ]
+    ],
+    "models": 23
+   },
+   {
+    "word": "dance",
+    "uses": 58,
+    "weight": 5.85,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      17
+     ],
+     [
+      "qwen",
+      10
+     ],
+     [
+      "deepseek",
+      9
+     ]
+    ],
+    "models": 26
+   },
+   {
+    "word": "gold",
+    "uses": 62,
+    "weight": 5.792,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      20
+     ],
+     [
+      "mistral",
+      9
+     ],
+     [
+      "qwen",
+      9
+     ]
+    ],
+    "models": 21
+   },
+   {
+    "word": "day",
+    "uses": 69,
+    "weight": 5.714,
+    "owner": "nemotron",
+    "families": [
+     [
+      "nemotron",
+      29
+     ],
+     [
+      "other",
+      14
+     ],
+     [
+      "gemini",
+      12
+     ]
+    ],
+    "models": 28
+   },
+   {
+    "word": "flows",
+    "uses": 72,
+    "weight": 5.683,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      68
+     ],
+     [
+      "other",
+      4
+     ]
+    ],
+    "models": 6
+   },
+   {
+    "word": "sun",
+    "uses": 65,
+    "weight": 5.655,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      22
+     ],
+     [
+      "nemotron",
+      16
+     ],
+     [
+      "glm",
+      7
+     ]
+    ],
+    "models": 26
+   },
+   {
+    "word": "now",
+    "uses": 62,
+    "weight": 5.586,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      18
+     ],
+     [
+      "deepseek",
+      12
+     ],
+     [
+      "other",
+      9
+     ]
+    ],
+    "models": 28
+   },
+   {
+    "word": "moonlight",
+    "uses": 55,
+    "weight": 5.213,
+    "owner": "other",
+    "families": [
+     [
+      "other",
+      18
+     ],
+     [
+      "kimi",
+      6
+     ],
+     [
+      "deepseek",
+      7
+     ]
+    ],
+    "models": 28
+   },
+   {
+    "word": "moon",
+    "uses": 48,
+    "weight": 4.898,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      14
+     ],
+     [
+      "other",
+      12
+     ],
+     [
+      "mistral",
+      7
+     ]
+    ],
+    "models": 23
+   },
+   {
+    "word": "deep",
+    "uses": 51,
+    "weight": 4.837,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      12
+     ],
+     [
+      "deepseek",
+      8
+     ],
+     [
+      "llama",
+      6
+     ]
+    ],
+    "models": 26
+   },
+   {
+    "word": "fills",
+    "uses": 44,
+    "weight": 4.807,
+    "owner": null,
+    "families": [
+     [
+      "liquid",
+      6
+     ],
+     [
+      "kimi",
+      5
+     ],
+     [
+      "nemotron",
+      8
+     ]
+    ],
+    "models": 21
+   },
+   {
+    "word": "slow",
+    "uses": 50,
+    "weight": 4.784,
+    "owner": "nemotron",
+    "families": [
+     [
+      "nemotron",
+      24
+     ],
+     [
+      "mistral",
+      11
+     ],
+     [
+      "other",
+      6
+     ]
+    ],
+    "models": 15
+   },
+   {
+    "word": "falling",
+    "uses": 49,
+    "weight": 4.751,
+    "owner": "glm",
+    "families": [
+     [
+      "glm",
+      11
+     ],
+     [
+      "other",
+      16
+     ],
+     [
+      "qwen",
+      6
+     ]
+    ],
+    "models": 23
+   },
+   {
+    "word": "dark",
+    "uses": 50,
+    "weight": 4.636,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      25
+     ],
+     [
+      "nemotron",
+      8
+     ],
+     [
+      "claude",
+      2
+     ]
+    ],
+    "models": 21
+   },
+   {
+    "word": "blows",
+    "uses": 49,
+    "weight": 4.553,
+    "owner": "nemotron",
+    "families": [
+     [
+      "nemotron",
+      17
+     ],
+     [
+      "deepseek",
+      13
+     ],
+     [
+      "kimi",
+      4
+     ]
+    ],
+    "models": 20
+   },
+   {
+    "word": "snowflakes",
+    "uses": 43,
+    "weight": 4.549,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      30
+     ],
+     [
+      "deepseek",
+      5
+     ],
+     [
+      "kimi",
+      3
+     ]
+    ],
+    "models": 11
+   },
+   {
+    "word": "crisp",
+    "uses": 42,
+    "weight": 4.52,
+    "owner": "mistral",
+    "families": [
+     [
+      "mistral",
+      21
+     ],
+     [
+      "qwen",
+      7
+     ],
+     [
+      "nemotron",
+      6
+     ]
+    ],
+    "models": 15
+   },
+   {
+    "word": "across",
+    "uses": 48,
+    "weight": 4.508,
+    "owner": null,
+    "families": [
+     [
+      "other",
+      14
+     ],
+     [
+      "agnes",
+      7
+     ],
+     [
+      "deepseek",
+      10
+     ]
+    ],
+    "models": 21
+   },
+   {
+    "word": "mist",
+    "uses": 47,
+    "weight": 4.479,
+    "owner": "nemotron",
+    "families": [
+     [
+      "nemotron",
+      19
+     ],
+     [
+      "liquid",
+      4
+     ],
+     [
+      "other",
+      10
+     ]
+    ],
+    "models": 17
+   },
+   {
+    "word": "dawn",
+    "uses": 37,
+    "weight": 4.294,
+    "owner": "claude",
+    "families": [
+     [
+      "claude",
+      7
+     ],
+     [
+      "gemini",
+      11
+     ],
+     [
+      "other",
+      8
+     ]
+    ],
+    "models": 21
+   },
+   {
+    "word": "breathes",
+    "uses": 46,
+    "weight": 4.293,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      14
+     ],
+     [
+      "other",
+      12
+     ],
+     [
+      "qwen",
+      9
+     ]
+    ],
+    "models": 24
+   },
+   {
+    "word": "settles",
+    "uses": 41,
+    "weight": 4.256,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      8
+     ],
+     [
+      "nemotron",
+      10
+     ],
+     [
+      "kimi",
+      5
+     ]
+    ],
+    "models": 16
+   },
+   {
+    "word": "nature's",
+    "uses": 22,
+    "weight": 4.164,
+    "owner": "granite",
+    "families": [
+     [
+      "granite",
+      4
+     ],
+     [
+      "mistral",
+      11
+     ],
+     [
+      "qwen",
+      3
+     ]
+    ],
+    "models": 6
+   },
+   {
+    "word": "upon",
+    "uses": 40,
+    "weight": 4.114,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      13
+     ],
+     [
+      "agnes",
+      6
+     ],
+     [
+      "glm",
+      5
+     ]
+    ],
+    "models": 19
+   },
+   {
+    "word": "scene",
+    "uses": 37,
+    "weight": 4.037,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      37
+     ]
+    ],
+    "models": 2
+   },
+   {
+    "word": "holds",
+    "uses": 41,
+    "weight": 4.012,
+    "owner": "other",
+    "families": [
+     [
+      "other",
+      17
+     ],
+     [
+      "agnes",
+      8
+     ],
+     [
+      "deepseek",
+      4
+     ]
+    ],
+    "models": 19
+   },
+   {
+    "word": "wakes",
+    "uses": 48,
+    "weight": 3.994,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      18
+     ],
+     [
+      "other",
+      15
+     ],
+     [
+      "nemotron",
+      10
+     ]
+    ],
+    "models": 17
+   },
+   {
+    "word": "bright",
+    "uses": 41,
+    "weight": 3.895,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      10
+     ],
+     [
+      "nemotron",
+      12
+     ],
+     [
+      "qwen",
+      6
+     ]
+    ],
+    "models": 16
+   },
+   {
+    "word": "petals",
+    "uses": 39,
+    "weight": 3.808,
+    "owner": "agnes",
+    "families": [
+     [
+      "agnes",
+      8
+     ],
+     [
+      "nemotron",
+      10
+     ],
+     [
+      "other",
+      8
+     ]
+    ],
+    "models": 20
+   },
+   {
+    "word": "blanket",
+    "uses": 36,
+    "weight": 3.759,
+    "owner": null,
+    "families": [
+     [
+      "kimi",
+      6
+     ],
+     [
+      "llama",
+      7
+     ],
+     [
+      "deepseek",
+      8
+     ]
+    ],
+    "models": 11
+   }
+  ]
+ }
+}
