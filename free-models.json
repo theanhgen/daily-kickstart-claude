@@ -1,0 +1,3075 @@
+{
+ "generated": "2027-01-01 20:30:06 UTC",
+ "window_days": 14,
+ "runs_in_window": 54,
+ "latest_run": {
+  "started": "2027-01-01 20:02:03 UTC",
+  "listed": 75,
+  "skipped": 0,
+  "probed": 15,
+  "ok": 51,
+  "failed": 24
+ },
+ "haikus": [
+  {
+   "model": "agnes/agnes-3.0-flash",
+   "provider": "agnes",
+   "effort": "default",
+   "lineage": "agnes",
+   "served_provider": "agnes",
+   "served_model": "agnes-3.0-flash",
+   "timestamp": "2027-01-01 20:02:05 UTC",
+   "lines": [
+    "Cherry blossoms drift",
+    "Across the still morning sky",
+    "Spring breathes soft again"
+   ]
+  },
+  {
+   "model": "bazaarlink/deepseek/deepseek-flash-free:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "deepseek",
+   "served_provider": "bzl",
+   "served_model": "deepseek/deepseek-flash-free:free",
+   "timestamp": "2027-01-01 20:02:06 UTC",
+   "lines": [
+    "Autumn wind blows cold\u2014",
+    "the scarecrow's shadow stretches",
+    "across empty fields."
+   ]
+  },
+  {
+   "model": "bazaarlink/nvidia/nemotron-3.5-lightning-free:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "bzl",
+   "served_model": "nvidia/nemotron-3.5-lightning-free:free",
+   "timestamp": "2027-01-01 20:02:31 UTC",
+   "lines": [
+    "Gentle wind sighs soft",
+    "Through the still deep green forest",
+    "Moonlight fills the sky"
+   ]
+  },
+  {
+   "model": "bazaarlink/stealth/glyph-cluster:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "other",
+   "served_provider": "bzl",
+   "served_model": "stealth/glyph-cluster:free",
+   "timestamp": "2027-01-01 20:03:10 UTC",
+   "lines": [
+    "Soft rain on the leaves",
+    "Whispers through the quiet trees",
+    "Morning light returns"
+   ]
+  },
+  {
+   "model": "cloudflare-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "llama",
+   "served_provider": "cf",
+   "served_model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "timestamp": "2027-01-01 20:02:04 UTC",
+   "lines": [
+    "Snowflakes gently fall",
+    "Blanketing the winter scene",
+    "Frozen peaceful hush"
+   ]
+  },
+  {
+   "model": "cloudflare-ai/@cf/mistral/mistral-7b-instruct-v0.2-lora",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "mistral",
+   "served_provider": "cf",
+   "served_model": "@cf/mistral/mistral-7b-instruct-v0.2-lora",
+   "timestamp": "2027-01-01 20:02:06 UTC",
+   "lines": [
+    "Autumn leaves fall gently",
+    "Whispers of crimson hues",
+    "Nature's symphony"
+   ]
+  },
+  {
+   "model": "cloudflare-ai/@cf/qwen/qwen2.5-coder-32b-instruct",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "qwen",
+   "served_provider": "cf",
+   "served_model": "@cf/qwen/qwen2.5-coder-32b-instruct",
+   "timestamp": "2027-01-01 20:02:05 UTC",
+   "lines": [
+    "Whispers in the breeze,",
+    "Leaves dance under moonlit sky,",
+    "Silence speaks in light."
+   ]
+  },
+  {
+   "model": "cloudflare-ai/@cf/zai-org/glm-4.7-flash",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "glm",
+   "served_provider": "cf",
+   "served_model": "@cf/zai-org/glm-4.7-flash",
+   "timestamp": "2027-01-01 20:02:15 UTC",
+   "lines": [
+    "Simple thoughts arise",
+    "Five and seven to the page",
+    "Poem lives now"
+   ]
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-r1-distill-qwen-32b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "served_provider": "cfp",
+   "served_model": "deepseek-ai/deepseek-r1-distill-qwen-32b",
+   "timestamp": "2027-01-01 20:02:09 UTC",
+   "lines": [
+    "Stars shine bright tonight,",
+    "Silent moonlight on the lake,",
+    "Dreams take flight away."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-v4-flash-0731",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "served_provider": "cfp",
+   "served_model": "deepseek-ai/deepseek-v4-flash-0731",
+   "timestamp": "2027-01-01 20:02:09 UTC",
+   "lines": [
+    "Morning light breaks,",
+    "Dewdrops sparkle on the grass,",
+    "Birds begin to sing."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-v4-pro-0813",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "served_provider": "cfp",
+   "served_model": "deepseek-ai/deepseek-v4-pro-0813",
+   "timestamp": "2027-01-01 20:02:18 UTC",
+   "lines": [
+    "Soft rain falls down,",
+    "Cov-er-ing the dry, dusty earth,",
+    "Flow-ers bloom again."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/ibm-granite/granite-4.0-h-micro",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "granite",
+   "served_provider": "cfp",
+   "served_model": "ibm-granite/granite-4.0-h-micro",
+   "timestamp": "2027-01-01 20:02:19 UTC",
+   "lines": [
+    "Bamboo sways gently,",
+    "Moon reflects on tranquil pond,",
+    "Nature's quiet song."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/meta/llama-3.1-8b-instruct-fp8",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "llama",
+   "served_provider": "cfp",
+   "served_model": "meta/llama-3.1-8b-instruct-fp8",
+   "timestamp": "2027-01-01 20:02:12 UTC",
+   "lines": [
+    "Silent snow falls down,",
+    "Covering the world in white,",
+    "Winter brings us peace."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/meta/llama-4-scout-17b-16e-instruct",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "llama",
+   "served_provider": "cfp",
+   "served_model": "meta/llama-4-scout-17b-16e-instruct",
+   "timestamp": "2027-01-01 20:02:14 UTC",
+   "lines": [
+    "SnowSnowflflakesakes gently gently fall fall",
+    "BlankBlanketingeting the the winter winter scene scene",
+    "FFrostrostyy peaceful peaceful hush hush"
+   ]
+  },
+  {
+   "model": "cloudflare-playground/moonshotai/kimi-k2.6",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "kimi",
+   "served_provider": "cfp",
+   "served_model": "moonshotai/kimi-k2.6",
+   "timestamp": "2027-01-01 20:02:21 UTC",
+   "lines": [
+    "White snow falls,",
+    "Quietly covering the ground,",
+    "World sleeps in peace."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/moonshotai/kimi-k2.7-code",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "kimi",
+   "served_provider": "cfp",
+   "served_model": "moonshotai/kimi-k2.7-code",
+   "timestamp": "2027-01-01 20:02:22 UTC",
+   "lines": [
+    "Golden leaves drift down,",
+    "Dancing upon the ground,",
+    "Winter waits ahead."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/nvidia/nemotron-3-120b-a12b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "cfp",
+   "served_model": "nvidia/nemotron-3-120b-a12b",
+   "timestamp": "2027-01-01 20:02:22 UTC",
+   "lines": [
+    "Soft white snow falls,",
+    "Quiet world is covered now,",
+    "Peaceful winter day."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/qwen/qwen3-30b-a3b-fp8",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "qwen",
+   "served_provider": "cfp",
+   "served_model": "qwen/qwen3-30b-a3b-fp8",
+   "timestamp": "2027-01-01 20:02:25 UTC",
+   "lines": [
+    "Green leaves fall down,",
+    "Autumn wind blows cold and deep,",
+    "Winter snows arrive."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/qwen/qwq-32b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "qwen",
+   "served_provider": "cfp",
+   "served_model": "qwen/qwq-32b",
+   "timestamp": "2027-01-01 20:02:26 UTC",
+   "lines": [
+    "White snow falls softly,",
+    "Blanket covers the cold ground,",
+    "Winter settles in."
+   ]
+  },
+  {
+   "model": "cloudflare-playground/zai-org/glm-5.2",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "glm",
+   "served_provider": "cfp",
+   "served_model": "zai-org/glm-5.2",
+   "timestamp": "2027-01-01 20:02:26 UTC",
+   "lines": [
+    "Snow falls on the roof,",
+    "Quiet peace fills the room,",
+    "Winter settles in."
+   ]
+  },
+  {
+   "model": "cohere/c4ai-aya-expanse-32b",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "served_provider": "cohere",
+   "served_model": "c4ai-aya-expanse-32b",
+   "timestamp": "2027-01-01 20:02:05 UTC",
+   "lines": [
+    "Whispers in the breeze,",
+    "Leaves dance under moonlit skies,",
+    "Nature's soft embrace."
+   ]
+  },
+  {
+   "model": "cohere/c4ai-aya-vision-32b",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "served_provider": "cohere",
+   "served_model": "c4ai-aya-vision-32b",
+   "timestamp": "2027-01-01 20:02:05 UTC",
+   "lines": [
+    "Whispers in the breeze",
+    "Leaves dance, a gentle symphony",
+    "Nature's soft embrace"
+   ]
+  },
+  {
+   "model": "cohere/command-a-03-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "served_provider": "cohere",
+   "served_model": "command-a-03-2025",
+   "timestamp": "2027-01-01 20:02:05 UTC",
+   "lines": [
+    "Silent night's embrace,",
+    "Moonlight paints the sleeping world,",
+    "Dreams in silver hues."
+   ]
+  },
+  {
+   "model": "cohere/command-a-plus-05-2026",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "served_provider": "cohere",
+   "served_model": "command-a-plus-05-2026",
+   "timestamp": "2027-01-01 20:02:06 UTC",
+   "lines": [
+    "Morning mist lifts slow",
+    "Sunlit dew on spider webs",
+    "Day awakens bright"
+   ]
+  },
+  {
+   "model": "cohere/command-a-reasoning-08-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "served_provider": "cohere",
+   "served_model": "command-a-reasoning-08-2025",
+   "timestamp": "2027-01-01 20:02:08 UTC",
+   "lines": [
+    "Petals softly fall,",
+    "Cherry blooms in the breeze\u2014",
+    "Spring's quiet embrace."
+   ]
+  },
+  {
+   "model": "cohere/command-a-translate-08-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "served_provider": "cohere",
+   "served_model": "command-a-translate-08-2025",
+   "timestamp": "2027-01-01 20:02:07 UTC",
+   "lines": [
+    "Moonlight on the lake",
+    "Ripples shimmer, a soft breeze",
+    "Night's serene embrace"
+   ]
+  },
+  {
+   "model": "cohere/command-a-vision-07-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "served_provider": "cohere",
+   "served_model": "command-a-vision-07-2025",
+   "timestamp": "2027-01-01 20:02:09 UTC",
+   "lines": [
+    "Summer breeze whispers",
+    "Through leaves of ancient trees",
+    "Nature's gentle song"
+   ]
+  },
+  {
+   "model": "cohere/command-r-08-2024",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "served_provider": "cohere",
+   "served_model": "command-r-08-2024",
+   "timestamp": "2027-01-01 20:02:09 UTC",
+   "lines": [
+    "Spring rain on my face",
+    "Nature's shower, fresh and new",
+    "Bloom, little flowers."
+   ]
+  },
+  {
+   "model": "cohere/command-r-plus-08-2024",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "served_provider": "cohere",
+   "served_model": "command-r-plus-08-2024",
+   "timestamp": "2027-01-01 20:02:10 UTC",
+   "lines": [
+    "The morning dew drops,",
+    "Nature's silent symphony,",
+    "A new day begins."
+   ]
+  },
+  {
+   "model": "cohere/command-r7b-12-2024",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "served_provider": "cohere",
+   "served_model": "command-r7b-12-2024",
+   "timestamp": "2027-01-01 20:02:09 UTC",
+   "lines": [
+    "Whispers of the wind,",
+    "A lone flower blooms in the mist,",
+    "Nature's quiet song."
+   ]
+  },
+  {
+   "model": "cohere/command-r7b-arabic-02-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "served_provider": "cohere",
+   "served_model": "command-r7b-arabic-02-2025",
+   "timestamp": "2027-01-01 20:02:10 UTC",
+   "lines": [
+    "Morning dew sparkles",
+    "A lone bird sings sweetly",
+    "Spring's gentle touch."
+   ]
+  },
+  {
+   "model": "gemini/gemini-2.5-flash",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "served_provider": "gemini",
+   "served_model": "gemini-2.5-flash",
+   "timestamp": "2027-01-01 20:02:07 UTC",
+   "lines": [
+    "Green leaves on the branch,",
+    "Gentle breeze stirs up the air,",
+    "Sunlight warms the earth."
+   ]
+  },
+  {
+   "model": "gemini/gemini-3-flash-preview",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "served_provider": "gemini",
+   "served_model": "gemini-3-flash-preview",
+   "timestamp": "2027-01-01 20:02:06 UTC",
+   "lines": [
+    "Gold leaves drift away",
+    "Winter whispers in the air",
+    "Cold moon rises high"
+   ]
+  },
+  {
+   "model": "gemini/gemini-3.1-flash-lite",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "served_provider": "gemini",
+   "served_model": "gemini-3.1-flash-lite",
+   "timestamp": "2027-01-01 20:02:09 UTC",
+   "lines": [
+    "Gold sun warms the earth,",
+    "Soft breeze whispers through the trees,",
+    "Day fades into night."
+   ]
+  },
+  {
+   "model": "groq/allam-2-7b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "other",
+   "served_provider": "groq",
+   "served_model": "allam-2-7b",
+   "timestamp": "2027-01-01 20:02:04 UTC",
+   "lines": [
+    "Ancient pines whisper",
+    "Nature's \u0627\u0644\u0647\u0627\u062f\u0626\u0629 \u0633\u064a\u0645\u0641\u0648\u0646\u064a\u0629",
+    "Eternal balance"
+   ]
+  },
+  {
+   "model": "groq/openai/gpt-oss-120b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "gpt-oss",
+   "served_provider": "groq",
+   "served_model": "openai/gpt-oss-120b",
+   "timestamp": "2027-01-01 20:02:05 UTC",
+   "lines": [
+    "Morning mist lifts slow",
+    "River mirrors quiet sky",
+    "Leaves whisper sunrise"
+   ]
+  },
+  {
+   "model": "groq/openai/gpt-oss-20b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "gpt-oss",
+   "served_provider": "groq",
+   "served_model": "openai/gpt-oss-20b",
+   "timestamp": "2027-01-01 20:02:04 UTC",
+   "lines": [
+    "Autumn wind whispers,",
+    "Leaves paint the path in gold hues,",
+    "Silence falls like snow."
+   ]
+  },
+  {
+   "model": "groq/qwen/qwen3.8-27b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "qwen",
+   "served_provider": "groq",
+   "served_model": "qwen/qwen3.8-27b",
+   "timestamp": "2027-01-01 20:02:05 UTC",
+   "lines": [
+    "Morning mist in the",
+    "rose bushes glistens, dew held",
+    "still, time has no sound"
+   ]
+  },
+  {
+   "model": "mistral/codestral-latest",
+   "provider": "mistral",
+   "effort": "default",
+   "lineage": "mistral",
+   "served_provider": "mistral",
+   "served_model": "codestral-latest",
+   "timestamp": "2027-01-01 20:02:04 UTC",
+   "lines": [
+    "Autumn leaves fall down,",
+    "rustling in the crisp air,",
+    "winter's gentle call."
+   ]
+  },
+  {
+   "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "provider": "nvidia",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "nvidia",
+   "served_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "timestamp": "2027-01-01 20:02:10 UTC",
+   "lines": [
+    "Green leaves shake in wind",
+    "Summer rain falls on the grass",
+    "Earth drinks deep and slow"
+   ]
+  },
+  {
+   "model": "openrouter/liquid/lfm-3-1.7b:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "liquid",
+   "served_provider": "openrouter",
+   "served_model": "liquid/lfm-3-1.7b:free",
+   "timestamp": "2027-01-01 20:02:20 UTC",
+   "lines": [
+    "Soft rain falls on leaves",
+    "Dew sparkles in the cool air",
+    "Silence wraps the world"
+   ]
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "openrouter",
+   "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "timestamp": "2027-01-01 20:02:22 UTC",
+   "lines": [
+    "Morning light on pond",
+    "ripples whisper soft and slow",
+    "sunrise breathes in gold"
+   ]
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "openrouter",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "timestamp": "2027-01-01 20:02:21 UTC",
+   "lines": [
+    "Soft morning light breaks",
+    "Birdsong fills the quiet air",
+    "New day begins now"
+   ]
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "openrouter",
+   "served_model": "nvidia/nemotron-3.5-lightning:free",
+   "timestamp": "2027-01-01 20:03:01 UTC",
+   "lines": [
+    "Golden sun rises",
+    "Morning sun warms the wet earth",
+    "Birds sing in the dawn"
+   ]
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "served_provider": "openrouter",
+   "served_model": "nvidia/nemotron-3.5-super-vl:free",
+   "timestamp": "2027-01-01 20:02:25 UTC",
+   "lines": [
+    "White snow falls gently,",
+    "Covering the sleeping earth,",
+    "Winter night descends."
+   ]
+  },
+  {
+   "model": "openrouter/particle-ai/particle-1:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "served_provider": "openrouter",
+   "served_model": "particle-ai/particle-1:free",
+   "timestamp": "2027-01-01 20:02:30 UTC",
+   "lines": [
+    "Soft wind stirs the leaves",
+    "Moonlight rests upon the lake",
+    "Night breathes quietly"
+   ]
+  },
+  {
+   "model": "openrouter/prime-intellect/intellect-4:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "served_provider": "openrouter",
+   "served_model": "prime-intellect/intellect-4:free",
+   "timestamp": "2027-01-01 20:02:36 UTC",
+   "lines": [
+    "Old barn owl watches",
+    "moonlight spill across the wheat\u2014",
+    "a mouse stirs below"
+   ]
+  },
+  {
+   "model": "openrouter/recursive/flint-v1.1:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "recursive",
+   "served_provider": "openrouter",
+   "served_model": "recursive/flint-v1.1:free",
+   "timestamp": "2027-01-01 20:02:48 UTC",
+   "lines": [
+    "Winter wind blows cold",
+    "Snow falls softly on the stones",
+    "Silence holds the world"
+   ]
+  },
+  {
+   "model": "openrouter/z-ai/glm-5.3:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "glm",
+   "served_provider": "openrouter",
+   "served_model": "z-ai/glm-5.3:free",
+   "timestamp": "2027-01-01 20:03:13 UTC",
+   "lines": [
+    "Morning mist rises",
+    "Over the sleeping mountain",
+    "Birds greet the new sun"
+   ]
+  },
+  {
+   "model": "openrouter/~recursive/flint-latest:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "recursive",
+   "served_provider": "openrouter",
+   "served_model": "~recursive/flint-latest:free",
+   "timestamp": "2027-01-01 20:02:19 UTC",
+   "lines": [
+    "Cold rain falls softly",
+    "Wetting thirsty dusty earth",
+    "Puddles mirror sky"
+   ]
+  },
+  {
+   "model": "openrouter/~z-ai/glm-latest:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "glm",
+   "served_provider": "openrouter",
+   "served_model": "~z-ai/glm-latest:free",
+   "timestamp": "2027-01-01 20:02:17 UTC",
+   "lines": [
+    "Autumn leaves falling",
+    "Whispers of wind through branches",
+    "Silence holds the earth"
+   ]
+  }
+ ],
+ "models": [
+  {
+   "model": "cloudflare-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "llama",
+   "asked": 54,
+   "ok": 54,
+   "last_ok": "2027-01-01 20:02:04 UTC"
+  },
+  {
+   "model": "cloudflare-ai/@cf/qwen/qwen2.5-coder-32b-instruct",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 54,
+   "ok": 54,
+   "last_ok": "2027-01-01 20:02:05 UTC"
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-v4-flash-0731",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "asked": 54,
+   "ok": 54,
+   "last_ok": "2027-01-01 20:02:09 UTC"
+  },
+  {
+   "model": "cloudflare-playground/meta/llama-3.1-8b-instruct-fp8",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "llama",
+   "asked": 54,
+   "ok": 54,
+   "last_ok": "2027-01-01 20:02:12 UTC"
+  },
+  {
+   "model": "cloudflare-playground/meta/llama-4-scout-17b-16e-instruct",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "llama",
+   "asked": 54,
+   "ok": 54,
+   "last_ok": "2027-01-01 20:02:14 UTC"
+  },
+  {
+   "model": "cloudflare-playground/qwen/qwq-32b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 54,
+   "ok": 54,
+   "last_ok": "2027-01-01 20:02:26 UTC"
+  },
+  {
+   "model": "mistral/codestral-latest",
+   "provider": "mistral",
+   "effort": "default",
+   "lineage": "mistral",
+   "asked": 54,
+   "ok": 54,
+   "last_ok": "2027-01-01 20:02:04 UTC"
+  },
+  {
+   "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "provider": "nvidia",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 54,
+   "ok": 54,
+   "last_ok": "2027-01-01 20:02:10 UTC"
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 54,
+   "ok": 54,
+   "last_ok": "2027-01-01 20:02:22 UTC"
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 54,
+   "ok": 54,
+   "last_ok": "2027-01-01 20:02:25 UTC"
+  },
+  {
+   "model": "cohere/c4ai-aya-expanse-32b",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 37,
+   "ok": 37,
+   "last_ok": "2027-01-01 20:02:05 UTC"
+  },
+  {
+   "model": "cohere/c4ai-aya-vision-32b",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 37,
+   "ok": 37,
+   "last_ok": "2027-01-01 20:02:05 UTC"
+  },
+  {
+   "model": "cohere/command-a-plus-05-2026",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 37,
+   "ok": 37,
+   "last_ok": "2027-01-01 20:02:06 UTC"
+  },
+  {
+   "model": "cohere/command-a-translate-08-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 37,
+   "ok": 37,
+   "last_ok": "2027-01-01 20:02:07 UTC"
+  },
+  {
+   "model": "cohere/command-r7b-arabic-02-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 37,
+   "ok": 37,
+   "last_ok": "2027-01-01 20:02:10 UTC"
+  },
+  {
+   "model": "gemini/gemini-3.1-flash-lite",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 8,
+   "ok": 8,
+   "last_ok": "2027-01-01 20:02:09 UTC"
+  },
+  {
+   "model": "cloudflare-ai/@cf/mistral/mistral-7b-instruct-v0.2-lora",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "mistral",
+   "asked": 54,
+   "ok": 53,
+   "last_ok": "2027-01-01 20:02:06 UTC"
+  },
+  {
+   "model": "cloudflare-ai/@cf/zai-org/glm-4.7-flash",
+   "provider": "cloudflare-ai",
+   "effort": "default",
+   "lineage": "glm",
+   "asked": 54,
+   "ok": 53,
+   "last_ok": "2027-01-01 20:02:15 UTC"
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-r1-distill-qwen-32b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "asked": 54,
+   "ok": 53,
+   "last_ok": "2027-01-01 20:02:09 UTC"
+  },
+  {
+   "model": "cloudflare-playground/deepseek-ai/deepseek-v4-pro-0813",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "deepseek",
+   "asked": 54,
+   "ok": 53,
+   "last_ok": "2027-01-01 20:02:18 UTC"
+  },
+  {
+   "model": "cloudflare-playground/moonshotai/kimi-k2.7-code",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "kimi",
+   "asked": 54,
+   "ok": 53,
+   "last_ok": "2027-01-01 20:02:22 UTC"
+  },
+  {
+   "model": "cloudflare-playground/qwen/qwen3-30b-a3b-fp8",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 54,
+   "ok": 53,
+   "last_ok": "2027-01-01 20:02:25 UTC"
+  },
+  {
+   "model": "openrouter/liquid/lfm-3-1.7b:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "liquid",
+   "asked": 54,
+   "ok": 53,
+   "last_ok": "2027-01-01 20:02:20 UTC"
+  },
+  {
+   "model": "openrouter/recursive/flint-v1.1:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "recursive",
+   "asked": 54,
+   "ok": 53,
+   "last_ok": "2027-01-01 20:02:48 UTC"
+  },
+  {
+   "model": "openrouter/~recursive/flint-latest:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "recursive",
+   "asked": 54,
+   "ok": 53,
+   "last_ok": "2027-01-01 20:02:19 UTC"
+  },
+  {
+   "model": "cloudflare-playground/moonshotai/kimi-k2.6",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "kimi",
+   "asked": 54,
+   "ok": 52,
+   "last_ok": "2027-01-01 20:02:21 UTC"
+  },
+  {
+   "model": "cloudflare-playground/nvidia/nemotron-3-120b-a12b",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 54,
+   "ok": 52,
+   "last_ok": "2027-01-01 20:02:22 UTC"
+  },
+  {
+   "model": "cloudflare-playground/zai-org/glm-5.2",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "glm",
+   "asked": 54,
+   "ok": 52,
+   "last_ok": "2027-01-01 20:02:26 UTC"
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 54,
+   "ok": 52,
+   "last_ok": "2027-01-01 20:03:01 UTC"
+  },
+  {
+   "model": "openrouter/particle-ai/particle-1:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 40,
+   "ok": 38,
+   "last_ok": "2027-01-01 20:02:30 UTC"
+  },
+  {
+   "model": "agnes/agnes-3.0-flash",
+   "provider": "agnes",
+   "effort": "default",
+   "lineage": "agnes",
+   "asked": 54,
+   "ok": 51,
+   "last_ok": "2027-01-01 20:02:05 UTC"
+  },
+  {
+   "model": "gemini/gemini-2.5-flash",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 54,
+   "ok": 51,
+   "last_ok": "2027-01-01 20:02:07 UTC"
+  },
+  {
+   "model": "gemini/gemini-3-flash-preview",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 54,
+   "ok": 49,
+   "last_ok": "2027-01-01 20:02:06 UTC"
+  },
+  {
+   "model": "groq/allam-2-7b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 53,
+   "ok": 42,
+   "last_ok": "2027-01-01 20:02:04 UTC"
+  },
+  {
+   "model": "groq/openai/gpt-oss-120b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "gpt-oss",
+   "asked": 53,
+   "ok": 42,
+   "last_ok": "2027-01-01 20:02:05 UTC"
+  },
+  {
+   "model": "groq/openai/gpt-oss-20b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "gpt-oss",
+   "asked": 53,
+   "ok": 42,
+   "last_ok": "2027-01-01 20:02:04 UTC"
+  },
+  {
+   "model": "groq/qwen/qwen3.8-27b",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 53,
+   "ok": 42,
+   "last_ok": "2027-01-01 20:02:05 UTC"
+  },
+  {
+   "model": "cohere/command-a-03-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 54,
+   "ok": 38,
+   "last_ok": "2027-01-01 20:02:05 UTC"
+  },
+  {
+   "model": "cohere/command-a-reasoning-08-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 54,
+   "ok": 38,
+   "last_ok": "2027-01-01 20:02:08 UTC"
+  },
+  {
+   "model": "cohere/command-a-vision-07-2025",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 54,
+   "ok": 38,
+   "last_ok": "2027-01-01 20:02:09 UTC"
+  },
+  {
+   "model": "cohere/command-r-08-2024",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 54,
+   "ok": 38,
+   "last_ok": "2027-01-01 20:02:09 UTC"
+  },
+  {
+   "model": "cohere/command-r-plus-08-2024",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 54,
+   "ok": 38,
+   "last_ok": "2027-01-01 20:02:10 UTC"
+  },
+  {
+   "model": "cohere/command-r7b-12-2024",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 54,
+   "ok": 38,
+   "last_ok": "2027-01-01 20:02:09 UTC"
+  },
+  {
+   "model": "openrouter/prime-intellect/intellect-4:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 53,
+   "ok": 32,
+   "last_ok": "2027-01-01 20:02:36 UTC"
+  },
+  {
+   "model": "bazaarlink/qwen/qwen3.7-flash:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 54,
+   "ok": 32,
+   "last_ok": "2027-01-01 15:01:05 UTC"
+  },
+  {
+   "model": "bazaarlink/auto:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 54,
+   "ok": 31,
+   "last_ok": "2027-01-01 15:01:37 UTC"
+  },
+  {
+   "model": "bazaarlink/deepseek/deepseek-flash-free:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "deepseek",
+   "asked": 54,
+   "ok": 30,
+   "last_ok": "2027-01-01 20:02:06 UTC"
+  },
+  {
+   "model": "bazaarlink/nvidia/nemotron-3.5-lightning-free:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 54,
+   "ok": 28,
+   "last_ok": "2027-01-01 20:02:31 UTC"
+  },
+  {
+   "model": "bazaarlink/stealth/glyph-cluster:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 54,
+   "ok": 28,
+   "last_ok": "2027-01-01 20:03:10 UTC"
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "nemotron",
+   "asked": 53,
+   "ok": 22,
+   "last_ok": "2027-01-01 20:02:21 UTC"
+  },
+  {
+   "model": "openrouter/~z-ai/glm-latest:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "glm",
+   "asked": 54,
+   "ok": 16,
+   "last_ok": "2027-01-01 20:02:17 UTC"
+  },
+  {
+   "model": "openrouter/z-ai/glm-5.3:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "glm",
+   "asked": 54,
+   "ok": 13,
+   "last_ok": "2027-01-01 20:03:13 UTC"
+  },
+  {
+   "model": "cloudflare-playground/ibm-granite/granite-4.0-h-micro",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "granite",
+   "asked": 54,
+   "ok": 9,
+   "last_ok": "2027-01-01 20:02:19 UTC"
+  },
+  {
+   "model": "cloudflare-playground/mistralai/mistral-small-3.1-24b-instruct",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "mistral",
+   "asked": 54,
+   "ok": 6,
+   "last_ok": "2026-12-30 20:02:16 UTC"
+  },
+  {
+   "model": "openrouter/google/gemma-4-26b-a4b-it:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 54,
+   "ok": 6,
+   "last_ok": "2026-12-31 15:01:10 UTC"
+  },
+  {
+   "model": "bazaarlink/reflection/beam-contributor:free",
+   "provider": "bazaarlink",
+   "effort": "default",
+   "lineage": "reflection",
+   "asked": 54,
+   "ok": 4,
+   "last_ok": "2026-12-27 15:01:54 UTC"
+  },
+  {
+   "model": "openrouter/google/gemma-4-31b-it:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 54,
+   "ok": 2,
+   "last_ok": "2026-12-23 15:01:43 UTC"
+  },
+  {
+   "model": "mistral/mistral-medium-3-5",
+   "provider": "mistral",
+   "effort": "default",
+   "lineage": "mistral",
+   "asked": 54,
+   "ok": 1,
+   "last_ok": "2026-12-27 10:02:57 UTC"
+  },
+  {
+   "model": "cloudflare-playground/aisingapore/gemma-sea-lion-v4-27b-it",
+   "provider": "cloudflare-playground",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 54,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "cohere/cohere-transcribe-03-2026",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 53,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "cohere/cohere-transcribe-2.0",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 37,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "cohere/cohere-transcribe-2.0-nano",
+   "provider": "cohere",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 37,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "gemini/gemini-2.5-flash-lite",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 54,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "gemini/gemini-3.5-transcribe-live",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 53,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "gemini/lyria-3-clip-preview",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 53,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "gemini/lyria-3-pro-preview",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 53,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "gemini/lyria-3.5",
+   "provider": "gemini",
+   "effort": "default",
+   "lineage": "gemini",
+   "asked": 54,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "groq/canopylabs/orpheus-arabic-saudi",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 42,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "groq/canopylabs/orpheus-v1-english",
+   "provider": "groq",
+   "effort": "default",
+   "lineage": "other",
+   "asked": 42,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "mistral/mistral-small-latest",
+   "provider": "mistral",
+   "effort": "default",
+   "lineage": "mistral",
+   "asked": 53,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "openrouter/cohere/north-mini-code:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "cohere",
+   "asked": 53,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "openrouter/dots-studio/dots-3-note-preview:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "dots",
+   "asked": 53,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "openrouter/liquid/lfm-2.5-2.6b:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "liquid",
+   "asked": 53,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "openrouter/recursive/flint-v1.0:free",
+   "provider": "openrouter",
+   "effort": "default",
+   "lineage": "recursive",
+   "asked": 53,
+   "ok": 0,
+   "last_ok": null
+  },
+  {
+   "model": "uncloseai/turboderp/Qwen3.8-27B-exl3",
+   "provider": "uncloseai",
+   "effort": "default",
+   "lineage": "qwen",
+   "asked": 53,
+   "ok": 0,
+   "last_ok": null
+  }
+ ],
+ "cloud": {
+  "haikus": 2620,
+  "words": [
+   {
+    "word": "leaves",
+    "uses": 744,
+    "weight": 55.172,
+    "owner": null,
+    "families": [
+     [
+      "mistral",
+      89
+     ],
+     [
+      "cohere",
+      164
+     ],
+     [
+      "recursive",
+      53
+     ]
+    ],
+    "models": 59
+   },
+   {
+    "word": "soft",
+    "uses": 661,
+    "weight": 47.67,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      131
+     ],
+     [
+      "cohere",
+      112
+     ],
+     [
+      "other",
+      77
+     ]
+    ],
+    "models": 57
+   },
+   {
+    "word": "morning",
+    "uses": 600,
+    "weight": 45.813,
+    "owner": null,
+    "families": [
+     [
+      "gpt-oss",
+      74
+     ],
+     [
+      "nemotron",
+      114
+     ],
+     [
+      "cohere",
+      111
+     ]
+    ],
+    "models": 55
+   },
+   {
+    "word": "winter",
+    "uses": 570,
+    "weight": 43.103,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      144
+     ],
+     [
+      "deepseek",
+      91
+     ],
+     [
+      "qwen",
+      84
+     ]
+    ],
+    "models": 38
+   },
+   {
+    "word": "silent",
+    "uses": 582,
+    "weight": 40.503,
+    "owner": null,
+    "families": [
+     [
+      "gemini",
+      158
+     ],
+     [
+      "qwen",
+      75
+     ],
+     [
+      "cohere",
+      83
+     ]
+    ],
+    "models": 52
+   },
+   {
+    "word": "falls",
+    "uses": 519,
+    "weight": 39.807,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      112
+     ],
+     [
+      "qwen",
+      106
+     ],
+     [
+      "kimi",
+      61
+     ]
+    ],
+    "models": 37
+   },
+   {
+    "word": "whispers",
+    "uses": 528,
+    "weight": 36.279,
+    "owner": "cohere",
+    "families": [
+     [
+      "cohere",
+      195
+     ],
+     [
+      "mistral",
+      61
+     ],
+     [
+      "other",
+      62
+     ]
+    ],
+    "models": 57
+   },
+   {
+    "word": "quiet",
+    "uses": 470,
+    "weight": 35.67,
+    "owner": null,
+    "families": [
+     [
+      "gemini",
+      69
+     ],
+     [
+      "nemotron",
+      65
+     ],
+     [
+      "other",
+      50
+     ]
+    ],
+    "models": 54
+   },
+   {
+    "word": "fall",
+    "uses": 431,
+    "weight": 33.189,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      149
+     ],
+     [
+      "mistral",
+      71
+     ],
+     [
+      "qwen",
+      40
+     ]
+    ],
+    "models": 45
+   },
+   {
+    "word": "snow",
+    "uses": 445,
+    "weight": 32.885,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      107
+     ],
+     [
+      "kimi",
+      63
+     ],
+     [
+      "qwen",
+      90
+     ]
+    ],
+    "models": 37
+   },
+   {
+    "word": "wind",
+    "uses": 412,
+    "weight": 30.485,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      80
+     ],
+     [
+      "recursive",
+      41
+     ],
+     [
+      "other",
+      47
+     ]
+    ],
+    "models": 45
+   },
+   {
+    "word": "autumn",
+    "uses": 354,
+    "weight": 29.839,
+    "owner": "mistral",
+    "families": [
+     [
+      "mistral",
+      94
+     ],
+     [
+      "recursive",
+      49
+     ],
+     [
+      "agnes",
+      28
+     ]
+    ],
+    "models": 42
+   },
+   {
+    "word": "down",
+    "uses": 343,
+    "weight": 28.137,
+    "owner": null,
+    "families": [
+     [
+      "mistral",
+      54
+     ],
+     [
+      "deepseek",
+      53
+     ],
+     [
+      "qwen",
+      53
+     ]
+    ],
+    "models": 35
+   },
+   {
+    "word": "light",
+    "uses": 321,
+    "weight": 26.259,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      64
+     ],
+     [
+      "other",
+      49
+     ],
+     [
+      "claude",
+      23
+     ]
+    ],
+    "models": 51
+   },
+   {
+    "word": "white",
+    "uses": 331,
+    "weight": 24.92,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      81
+     ],
+     [
+      "kimi",
+      53
+     ],
+     [
+      "llama",
+      49
+     ]
+    ],
+    "models": 27
+   },
+   {
+    "word": "world",
+    "uses": 330,
+    "weight": 24.72,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      61
+     ],
+     [
+      "kimi",
+      37
+     ],
+     [
+      "qwen",
+      47
+     ]
+    ],
+    "models": 40
+   },
+   {
+    "word": "through",
+    "uses": 330,
+    "weight": 23.1,
+    "owner": null,
+    "families": [
+     [
+      "gemini",
+      81
+     ],
+     [
+      "other",
+      55
+     ],
+     [
+      "nemotron",
+      57
+     ]
+    ],
+    "models": 50
+   },
+   {
+    "word": "night",
+    "uses": 287,
+    "weight": 21.138,
+    "owner": null,
+    "families": [
+     [
+      "gemini",
+      65
+     ],
+     [
+      "nemotron",
+      49
+     ],
+     [
+      "liquid",
+      15
+     ]
+    ],
+    "models": 50
+   },
+   {
+    "word": "breeze",
+    "uses": 338,
+    "weight": 20.942,
+    "owner": "cohere",
+    "families": [
+     [
+      "cohere",
+      158
+     ],
+     [
+      "gemini",
+      55
+     ],
+     [
+      "other",
+      35
+     ]
+    ],
+    "models": 44
+   },
+   {
+    "word": "dew",
+    "uses": 266,
+    "weight": 20.74,
+    "owner": null,
+    "families": [
+     [
+      "cohere",
+      76
+     ],
+     [
+      "claude",
+      23
+     ],
+     [
+      "liquid",
+      21
+     ]
+    ],
+    "models": 39
+   },
+   {
+    "word": "peace",
+    "uses": 274,
+    "weight": 20.368,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      55
+     ],
+     [
+      "kimi",
+      32
+     ],
+     [
+      "qwen",
+      45
+     ]
+    ],
+    "models": 38
+   },
+   {
+    "word": "gently",
+    "uses": 245,
+    "weight": 19.26,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      153
+     ],
+     [
+      "qwen",
+      22
+     ],
+     [
+      "deepseek",
+      16
+     ]
+    ],
+    "models": 34
+   },
+   {
+    "word": "cold",
+    "uses": 238,
+    "weight": 19.147,
+    "owner": "recursive",
+    "families": [
+     [
+      "recursive",
+      50
+     ],
+     [
+      "nemotron",
+      49
+     ],
+     [
+      "deepseek",
+      37
+     ]
+    ],
+    "models": 27
+   },
+   {
+    "word": "gentle",
+    "uses": 289,
+    "weight": 19.013,
+    "owner": "cohere",
+    "families": [
+     [
+      "cohere",
+      136
+     ],
+     [
+      "mistral",
+      49
+     ],
+     [
+      "nemotron",
+      23
+     ]
+    ],
+    "models": 40
+   },
+   {
+    "word": "softly",
+    "uses": 224,
+    "weight": 17.389,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      38
+     ],
+     [
+      "kimi",
+      22
+     ],
+     [
+      "qwen",
+      30
+     ]
+    ],
+    "models": 45
+   },
+   {
+    "word": "nature's",
+    "uses": 286,
+    "weight": 17.338,
+    "owner": "cohere",
+    "families": [
+     [
+      "cohere",
+      232
+     ],
+     [
+      "granite",
+      6
+     ],
+     [
+      "mistral",
+      20
+     ]
+    ],
+    "models": 15
+   },
+   {
+    "word": "ground",
+    "uses": 224,
+    "weight": 17.112,
+    "owner": null,
+    "families": [
+     [
+      "deepseek",
+      48
+     ],
+     [
+      "kimi",
+      30
+     ],
+     [
+      "qwen",
+      32
+     ]
+    ],
+    "models": 31
+   },
+   {
+    "word": "peaceful",
+    "uses": 217,
+    "weight": 16.664,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      148
+     ],
+     [
+      "deepseek",
+      15
+     ],
+     [
+      "qwen",
+      15
+     ]
+    ],
+    "models": 18
+   },
+   {
+    "word": "mist",
+    "uses": 209,
+    "weight": 16.45,
+    "owner": "gpt-oss",
+    "families": [
+     [
+      "gpt-oss",
+      53
+     ],
+     [
+      "nemotron",
+      38
+     ],
+     [
+      "cohere",
+      41
+     ]
+    ],
+    "models": 34
+   },
+   {
+    "word": "dance",
+    "uses": 245,
+    "weight": 16.045,
+    "owner": "cohere",
+    "families": [
+     [
+      "cohere",
+      96
+     ],
+     [
+      "other",
+      26
+     ],
+     [
+      "nemotron",
+      26
+     ]
+    ],
+    "models": 46
+   },
+   {
+    "word": "rain",
+    "uses": 217,
+    "weight": 16.029,
+    "owner": null,
+    "families": [
+     [
+      "liquid",
+      26
+     ],
+     [
+      "cohere",
+      55
+     ],
+     [
+      "gemini",
+      40
+     ]
+    ],
+    "models": 33
+   },
+   {
+    "word": "air",
+    "uses": 189,
+    "weight": 15.243,
+    "owner": null,
+    "families": [
+     [
+      "mistral",
+      33
+     ],
+     [
+      "qwen",
+      45
+     ],
+     [
+      "liquid",
+      15
+     ]
+    ],
+    "models": 34
+   },
+   {
+    "word": "drift",
+    "uses": 175,
+    "weight": 15.15,
+    "owner": null,
+    "families": [
+     [
+      "agnes",
+      38
+     ],
+     [
+      "recursive",
+      17
+     ],
+     [
+      "nemotron",
+      27
+     ]
+    ],
+    "models": 39
+   },
+   {
+    "word": "spring",
+    "uses": 189,
+    "weight": 13.403,
+    "owner": null,
+    "families": [
+     [
+      "cohere",
+      59
+     ],
+     [
+      "agnes",
+      23
+     ],
+     [
+      "qwen",
+      20
+     ]
+    ],
+    "models": 42
+   },
+   {
+    "word": "hush",
+    "uses": 165,
+    "weight": 13.246,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      145
+     ],
+     [
+      "gpt-oss",
+      9
+     ],
+     [
+      "glm",
+      3
+     ]
+    ],
+    "models": 12
+   },
+   {
+    "word": "silence",
+    "uses": 157,
+    "weight": 12.777,
+    "owner": null,
+    "families": [
+     [
+      "qwen",
+      34
+     ],
+     [
+      "recursive",
+      16
+     ],
+     [
+      "glm",
+      16
+     ]
+    ],
+    "models": 40
+   },
+   {
+    "word": "cherry",
+    "uses": 168,
+    "weight": 12.559,
+    "owner": null,
+    "families": [
+     [
+      "agnes",
+      27
+     ],
+     [
+      "other",
+      37
+     ],
+     [
+      "qwen",
+      33
+     ]
+    ],
+    "models": 27
+   },
+   {
+    "word": "green",
+    "uses": 164,
+    "weight": 12.397,
+    "owner": "claude",
+    "families": [
+     [
+      "claude",
+      31
+     ],
+     [
+      "gemini",
+      56
+     ],
+     [
+      "nemotron",
+      39
+     ]
+    ],
+    "models": 33
+   },
+   {
+    "word": "earth",
+    "uses": 180,
+    "weight": 12.02,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      57
+     ],
+     [
+      "nemotron",
+      34
+     ],
+     [
+      "glm",
+      12
+     ]
+    ],
+    "models": 43
+   },
+   {
+    "word": "breath",
+    "uses": 144,
+    "weight": 11.685,
+    "owner": null,
+    "families": [
+     [
+      "qwen",
+      26
+     ],
+     [
+      "deepseek",
+      22
+     ],
+     [
+      "agnes",
+      14
+     ]
+    ],
+    "models": 42
+   },
+   {
+    "word": "sunlight",
+    "uses": 193,
+    "weight": 11.618,
+    "owner": "cohere",
+    "families": [
+     [
+      "cohere",
+      68
+     ],
+     [
+      "nemotron",
+      48
+     ],
+     [
+      "gemini",
+      39
+     ]
+    ],
+    "models": 33
+   },
+   {
+    "word": "slow",
+    "uses": 151,
+    "weight": 11.574,
+    "owner": null,
+    "families": [
+     [
+      "gpt-oss",
+      23
+     ],
+     [
+      "nemotron",
+      44
+     ],
+     [
+      "cohere",
+      34
+     ]
+    ],
+    "models": 21
+   },
+   {
+    "word": "begins",
+    "uses": 181,
+    "weight": 11.553,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      56
+     ],
+     [
+      "cohere",
+      42
+     ],
+     [
+      "other",
+      15
+     ]
+    ],
+    "models": 40
+   },
+   {
+    "word": "sky",
+    "uses": 148,
+    "weight": 11.317,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      31
+     ],
+     [
+      "qwen",
+      24
+     ],
+     [
+      "liquid",
+      10
+     ]
+    ],
+    "models": 34
+   },
+   {
+    "word": "blossoms",
+    "uses": 149,
+    "weight": 11.091,
+    "owner": null,
+    "families": [
+     [
+      "agnes",
+      25
+     ],
+     [
+      "other",
+      31
+     ],
+     [
+      "qwen",
+      33
+     ]
+    ],
+    "models": 25
+   },
+   {
+    "word": "blanketing",
+    "uses": 143,
+    "weight": 10.881,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      62
+     ],
+     [
+      "deepseek",
+      29
+     ],
+     [
+      "kimi",
+      14
+     ]
+    ],
+    "models": 19
+   },
+   {
+    "word": "trees",
+    "uses": 150,
+    "weight": 10.481,
+    "owner": null,
+    "families": [
+     [
+      "other",
+      18
+     ],
+     [
+      "nemotron",
+      22
+     ],
+     [
+      "gemini",
+      21
+     ]
+    ],
+    "models": 41
+   },
+   {
+    "word": "still",
+    "uses": 116,
+    "weight": 10.414,
+    "owner": "agnes",
+    "families": [
+     [
+      "agnes",
+      31
+     ],
+     [
+      "other",
+      19
+     ],
+     [
+      "deepseek",
+      14
+     ]
+    ],
+    "models": 38
+   },
+   {
+    "word": "pond",
+    "uses": 135,
+    "weight": 10.287,
+    "owner": "nemotron",
+    "families": [
+     [
+      "nemotron",
+      49
+     ],
+     [
+      "recursive",
+      16
+     ],
+     [
+      "gpt-oss",
+      11
+     ]
+    ],
+    "models": 27
+   },
+   {
+    "word": "day",
+    "uses": 160,
+    "weight": 10.202,
+    "owner": "cohere",
+    "families": [
+     [
+      "cohere",
+      58
+     ],
+     [
+      "nemotron",
+      31
+     ],
+     [
+      "gpt-oss",
+      13
+     ]
+    ],
+    "models": 33
+   },
+   {
+    "word": "petals",
+    "uses": 138,
+    "weight": 10.116,
+    "owner": null,
+    "families": [
+     [
+      "cohere",
+      47
+     ],
+     [
+      "agnes",
+      16
+     ],
+     [
+      "other",
+      21
+     ]
+    ],
+    "models": 30
+   },
+   {
+    "word": "gold",
+    "uses": 130,
+    "weight": 9.879,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      42
+     ],
+     [
+      "mistral",
+      18
+     ],
+     [
+      "qwen",
+      17
+     ]
+    ],
+    "models": 30
+   },
+   {
+    "word": "dawn",
+    "uses": 107,
+    "weight": 9.62,
+    "owner": "claude",
+    "families": [
+     [
+      "claude",
+      23
+     ],
+     [
+      "gpt-oss",
+      10
+     ],
+     [
+      "gemini",
+      16
+     ]
+    ],
+    "models": 31
+   },
+   {
+    "word": "whisper",
+    "uses": 126,
+    "weight": 9.551,
+    "owner": "nemotron",
+    "families": [
+     [
+      "nemotron",
+      49
+     ],
+     [
+      "gpt-oss",
+      20
+     ],
+     [
+      "qwen",
+      13
+     ]
+    ],
+    "models": 30
+   },
+   {
+    "word": "sun",
+    "uses": 128,
+    "weight": 9.052,
+    "owner": null,
+    "families": [
+     [
+      "gemini",
+      37
+     ],
+     [
+      "nemotron",
+      23
+     ],
+     [
+      "gpt-oss",
+      11
+     ]
+    ],
+    "models": 37
+   },
+   {
+    "word": "winter's",
+    "uses": 115,
+    "weight": 9.013,
+    "owner": "mistral",
+    "families": [
+     [
+      "mistral",
+      34
+     ],
+     [
+      "deepseek",
+      20
+     ],
+     [
+      "kimi",
+      9
+     ]
+    ],
+    "models": 24
+   },
+   {
+    "word": "golden",
+    "uses": 138,
+    "weight": 9.007,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      52
+     ],
+     [
+      "nemotron",
+      26
+     ],
+     [
+      "kimi",
+      9
+     ]
+    ],
+    "models": 33
+   },
+   {
+    "word": "scene",
+    "uses": 111,
+    "weight": 8.751,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      109
+     ],
+     [
+      "mistral",
+      2
+     ]
+    ],
+    "models": 3
+   },
+   {
+    "word": "grass",
+    "uses": 121,
+    "weight": 8.392,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      35
+     ],
+     [
+      "gemini",
+      18
+     ],
+     [
+      "cohere",
+      16
+     ]
+    ],
+    "models": 35
+   },
+   {
+    "word": "new",
+    "uses": 144,
+    "weight": 8.116,
+    "owner": "cohere",
+    "families": [
+     [
+      "cohere",
+      90
+     ],
+     [
+      "other",
+      11
+     ],
+     [
+      "gemini",
+      14
+     ]
+    ],
+    "models": 30
+   },
+   {
+    "word": "code",
+    "uses": 136,
+    "weight": 7.622,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      132
+     ],
+     [
+      "claude",
+      4
+     ]
+    ],
+    "models": 4
+   },
+   {
+    "word": "breathes",
+    "uses": 94,
+    "weight": 7.505,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      28
+     ],
+     [
+      "claude",
+      10
+     ],
+     [
+      "agnes",
+      8
+     ]
+    ],
+    "models": 28
+   },
+   {
+    "word": "lifts",
+    "uses": 94,
+    "weight": 7.471,
+    "owner": "gpt-oss",
+    "families": [
+     [
+      "gpt-oss",
+      29
+     ],
+     [
+      "cohere",
+      35
+     ],
+     [
+      "claude",
+      8
+     ]
+    ],
+    "models": 12
+   },
+   {
+    "word": "holds",
+    "uses": 88,
+    "weight": 7.421,
+    "owner": null,
+    "families": [
+     [
+      "agnes",
+      17
+     ],
+     [
+      "qwen",
+      23
+     ],
+     [
+      "recursive",
+      9
+     ]
+    ],
+    "models": 29
+   },
+   {
+    "word": "paints",
+    "uses": 99,
+    "weight": 7.33,
+    "owner": "gpt-oss",
+    "families": [
+     [
+      "gpt-oss",
+      19
+     ],
+     [
+      "cohere",
+      39
+     ],
+     [
+      "nemotron",
+      18
+     ]
+    ],
+    "models": 14
+   },
+   {
+    "word": "blows",
+    "uses": 96,
+    "weight": 7.327,
+    "owner": "recursive",
+    "families": [
+     [
+      "recursive",
+      18
+     ],
+     [
+      "nemotron",
+      27
+     ],
+     [
+      "deepseek",
+      14
+     ]
+    ],
+    "models": 25
+   },
+   {
+    "word": "moonlight",
+    "uses": 102,
+    "weight": 7.268,
+    "owner": null,
+    "families": [
+     [
+      "cohere",
+      29
+     ],
+     [
+      "other",
+      16
+     ],
+     [
+      "nemotron",
+      14
+     ]
+    ],
+    "models": 34
+   },
+   {
+    "word": "deep",
+    "uses": 103,
+    "weight": 7.205,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      22
+     ],
+     [
+      "deepseek",
+      14
+     ],
+     [
+      "qwen",
+      14
+     ]
+    ],
+    "models": 32
+   },
+   {
+    "word": "bright",
+    "uses": 94,
+    "weight": 7.178,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      17
+     ],
+     [
+      "cohere",
+      19
+     ],
+     [
+      "gpt-oss",
+      8
+     ]
+    ],
+    "models": 30
+   },
+   {
+    "word": "snowflakes",
+    "uses": 93,
+    "weight": 7.092,
+    "owner": "llama",
+    "families": [
+     [
+      "llama",
+      56
+     ],
+     [
+      "deepseek",
+      11
+     ],
+     [
+      "nemotron",
+      10
+     ]
+    ],
+    "models": 18
+   },
+   {
+    "word": "moon",
+    "uses": 88,
+    "weight": 6.968,
+    "owner": null,
+    "families": [
+     [
+      "llama",
+      12
+     ],
+     [
+      "mistral",
+      9
+     ],
+     [
+      "gemini",
+      12
+     ]
+    ],
+    "models": 32
+   },
+   {
+    "word": "stars",
+    "uses": 97,
+    "weight": 6.931,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      20
+     ],
+     [
+      "deepseek",
+      13
+     ],
+     [
+      "liquid",
+      6
+     ]
+    ],
+    "models": 29
+   },
+   {
+    "word": "now",
+    "uses": 96,
+    "weight": 6.864,
+    "owner": null,
+    "families": [
+     [
+      "nemotron",
+      28
+     ],
+     [
+      "deepseek",
+      17
+     ],
+     [
+      "qwen",
+      13
+     ]
+    ],
+    "models": 27
+   },
+   {
+    "word": "ripples",
+    "uses": 92,
+    "weight": 6.624,
+    "owner": "nemotron",
+    "families": [
+     [
+      "nemotron",
+      45
+     ],
+     [
+      "other",
+      10
+     ],
+     [
+      "reflection",
+      1
+     ]
+    ],
+    "models": 25
+   },
+   {
+    "word": "logic",
+    "uses": 122,
+    "weight": 6.559,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      122
+     ]
+    ],
+    "models": 3
+   },
+   {
+    "word": "embrace",
+    "uses": 127,
+    "weight": 6.543,
+    "owner": "cohere",
+    "families": [
+     [
+      "cohere",
+      112
+     ],
+     [
+      "qwen",
+      9
+     ],
+     [
+      "kimi",
+      1
+     ]
+    ],
+    "models": 15
+   },
+   {
+    "word": "fills",
+    "uses": 83,
+    "weight": 6.497,
+    "owner": null,
+    "families": [
+     [
+      "qwen",
+      15
+     ],
+     [
+      "glm",
+      11
+     ],
+     [
+      "deepseek",
+      10
+     ]
+    ],
+    "models": 30
+   },
+   {
+    "word": "river",
+    "uses": 72,
+    "weight": 6.348,
+    "owner": "gpt-oss",
+    "families": [
+     [
+      "gpt-oss",
+      22
+     ],
+     [
+      "cohere",
+      16
+     ],
+     [
+      "other",
+      11
+     ]
+    ],
+    "models": 19
+   },
+   {
+    "word": "across",
+    "uses": 77,
+    "weight": 6.161,
+    "owner": null,
+    "families": [
+     [
+      "agnes",
+      13
+     ],
+     [
+      "gemini",
+      20
+     ],
+     [
+      "glm",
+      8
+     ]
+    ],
+    "models": 30
+   },
+   {
+    "word": "flows",
+    "uses": 104,
+    "weight": 6.105,
+    "owner": "gemini",
+    "families": [
+     [
+      "gemini",
+      93
+     ],
+     [
+      "granite",
+      1
+     ],
+     [
+      "recursive",
+      2
+     ]
+    ],
+    "models": 12
+   }
+  ]
+ }
+}
